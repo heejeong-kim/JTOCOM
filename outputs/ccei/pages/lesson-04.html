@@ -32,7 +32,7 @@
           </div>
           <div class="hero-goals">
             <h2><svg class="goal-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>이 시간이 끝나면</h2>
-            <ol><li>강사와 함께 PRD.md로 창업 지원사업 레이더의 화면 3개를 가상 데이터 프로토타입으로 만든다.</li><li>CSV를 JSON으로 바꿔 실제 데이터를 연결하고, 키워드 검색·스크랩·마감 계산 기능을 만든다.</li><li>함께 해 본 방법을 내 과제와 내 데이터에 연결해 본다.</li></ol>
+            <ol><li>강사와 함께 PRD.md로 창업 지원사업 레이더의 화면 3개를 가상 데이터 프로토타입으로 만든다.</li><li>CSV를 JSON으로 바꿔 실제 데이터를 연결하고, 키워드 검색·스크랩·마감 계산 기능을 만든다.</li><li>우리 입주기업을 넣어 보고, 실제 공고 API 연결 과정을 함께 본다.</li></ol>
           </div>
         </div>
       </section>
@@ -41,7 +41,7 @@
       <nav class="toc-float dock" aria-label="교안 목차">
       <div class="toc-panel" id="toc-panel" hidden>
       <p>목차</p>
-      <ol><li><a href="#sec-1">가상 데이터로 프로토타입 만들기</a></li><li><a href="#sec-2">실제 데이터 연결과 레이더 기능</a></li><li><a href="#sec-3">내 과제로 연결하기</a></li></ol>
+      <ol><li><a href="#sec-1">가상 데이터로 프로토타입 만들기</a></li><li><a href="#sec-2">실제 데이터 연결과 레이더 기능</a></li></ol>
       </div>
       <div class="toc-panel lesson-panel" id="lesson-panel" hidden>
       <p>교시 이동</p>
@@ -126,72 +126,13 @@
 3. 받아 온 공고를 레이더에 보여 주고, 실패하면 지금 데이터로 보여 줘.
 4. 실패하면 오류 내용을 쉬운 말로 알려줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
           <ul class="checks"><li>인증키는 <b>.env</b> 파일에만 두고, 화면·채팅·공유 파일에 붙여 넣지 않습니다</li><li>브리핑 파일이나 폴더를 줄 때는 <b>.env 파일을 빼고</b> 줍니다</li></ul>
-          <aside class="callout tip"><b>핵심</b> 키워드·스크랩은 <b>로컬 스토리지</b>에 남기고, 마감은 <b>공휴일 파일</b>로 계산하고, 기록은 <b>JSON</b>으로 데이터를 담고 주고받습니다.</aside>
-
-        </section>
-
-        <section id="sec-3" class="block">
-          <span class="block-step bs-solo">각자 실습</span>
-          <h2>내 과제로 연결하기</h2>
-          <h3 class="sub-title"><span class="sub-num">3.1</span>내 데이터 준비 규칙</h3>
-          <p class="desc">표 모양이 깔끔할수록 AI가 데이터를 더 정확히 읽는 경우가 많습니다.</p>
-          <div class="kgrid four rows-align" style="--r:4">
-            <article class="kcard"><span class="kcard-tag">규칙 1</span><h4>첫 줄은 열 이름</h4><dl><div><dt>좋은 예</dt><dd>업무명 · 주기 · 마감일</dd></div><div><dt>피할 것</dt><dd>제목 줄이 2~3줄로 합쳐진 표</dd></div></dl></article><article class="kcard"><span class="kcard-tag">규칙 2</span><h4>한 칸에 값 하나</h4><dl><div><dt>좋은 예</dt><dd>마감일 칸에 날짜만</dd></div><div><dt>피할 것</dt><dd>"12/31 (연장 가능)"처럼 섞기</dd></div></dl></article><article class="kcard"><span class="kcard-tag">규칙 3</span><h4>개인정보는 지우기</h4><dl><div><dt>지울 것</dt><dd>이름, 연락처, 주소, 주민번호</dd></div><div><dt>대신</dt><dd>가짜 이름이나 번호로 바꾸기</dd></div></dl></article><article class="kcard"><span class="kcard-tag">규칙 4</span><h4>파일 이름은 짧게</h4><dl><div><dt>좋은 예</dt><dd>tasks.csv</dd></div><div><dt>피할 것</dt><dd>띄어쓰기·괄호가 많은 이름</dd></div></dl></article>
-          </div>
-          <h3 class="sub-title"><span class="sub-num">3.2</span>내 과제에 연결하기</h3>
-          <p class="desc">함께 해 본 방법을 내 과제와 내 데이터에 연결합니다.</p>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>내 과제 프로젝트를 선택합니다</li><li><b>{내 데이터}</b>와 <b>{필요한 것}</b>을 채워 보냅니다</li><li>AI가 추천한 방법 중 하나를 골라 답합니다</li></ul><div class="prompt"><pre>이 폴더의 PRD.md를 읽고, PRD에 적힌 화면의 뼈대와 화면 이동을 먼저 만들어줘. (PRD.md가 없다면 먼저 알려줘)
-그다음 내 데이터를 연결하고 싶어.
-
-내 데이터: <span class="prompt-placeholder">{파일 이름 또는 쓰고 싶은 공공데이터 이름}</span>
-필요한 것: <span class="prompt-placeholder">{예: 표로 보기, 즐겨찾기 저장, 최신 데이터 받아 오기}</span>
-
-CSV, JSON, 로컬 스토리지, 공공데이터 API 중 무엇이 필요한지 먼저 추천해 주고, 내가 고르면 하나씩 연결해줘.
-원본 파일은 바꾸지 말아줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          <details class="toggle prompt-reference ref-toggle"><summary>[참고] 옵션 B 공고–기업 매칭 도우미 예시</summary><div class="prompt"><pre>이 폴더의 PRD.md를 읽고, PRD에 적힌 화면의 뼈대와 화면 이동을 먼저 만들어줘. (PRD.md가 없다면 먼저 알려줘)
-그다음 내 데이터를 연결하고 싶어.
-
-내 데이터: startup-programs.csv(가상 공고), startups.csv(가상 입주기업)
-필요한 것: 공고를 고르면 맞는 기업과 매칭 이유 보기, 기업별 안내 여부 저장
-
-CSV, JSON, 로컬 스토리지, 공공데이터 API 중 무엇이 필요한지 먼저 추천해 주고, 내가 고르면 하나씩 연결해줘.
-원본 파일은 바꾸지 말아줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></details>
-          <details class="toggle prompt-reference ref-toggle">
-              <summary>[참고] 뜯어본 서비스를 참고해 시작하기</summary>
-              <div class="prompt"><pre>내가 참고한 서비스를 바탕으로, 비슷한 문제를 해결하는 나만의 웹 서비스 첫 화면을 만들고 싶어.
-참고 서비스의 이름·문구·로고·브랜드 디자인은 그대로 베끼지 말고, 사용자에게 필요한 기능과 유저 플로우만 참고해줘.
-
-[참고한 서비스]
-서비스: <span class="prompt-placeholder">{서비스명 또는 URL}</span>
-분석 결과: <span class="prompt-placeholder">{뜯어보기에서 받은 분석 결과를 그대로 붙여 넣기}</span>
-
-[내가 만들 서비스]
-서비스 이름: <span class="prompt-placeholder">{서비스 이름}</span>
-사용자: <span class="prompt-placeholder">{누가 사용하는지}</span>
-해결할 불편: <span class="prompt-placeholder">{어떤 문제를 줄일지}</span>
-사용자가 끝내려는 일: <span class="prompt-placeholder">{핵심 행동 하나}</span>
-
-[참고 서비스에서 가져올 것]
-레이아웃·컴포넌트: <span class="prompt-placeholder">{필요한 화면 영역과 컴포넌트}</span>
-유저 플로우: <span class="prompt-placeholder">{화면 → 화면 순서}</span>
-데이터 항목: <span class="prompt-placeholder">{화면에 표시할 정보}</span>
-
-[만들기 조건]
-- 만들기 전에 어떤 화면을 어떤 순서로 만들지 3줄로 먼저 알려주고 바로 만들어줘.
-- 브라우저에서 바로 열리는 웹(HTML·CSS·JavaScript)으로 만들고, PC와 휴대폰 화면에서 모두 잘 보이게 해줘.
-- 핵심 행동 하나가 작동하는 첫 결과물에 집중해줘.
-- 실제 개인정보 대신 가상의 예시 데이터 5~10개를 넣어줘.
-- 로그인과 실제 데이터 저장은 하지 말고, 우선 화면 안의 예시 데이터로 동작하게 해줘.
-- 버튼과 입력 기능을 직접 확인하고, 작동하지 않는 부분은 고쳐줘.
-- 마지막에 파일을 여는 방법, 만든 기능, 다음에 추가하면 좋을 기능 1가지를 쉬운 말로 알려줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div>
-          </details>
-          <h3 class="sub-title"><span class="sub-num">3.3</span>내 데이터가 없다면 · 레이더에 우리 입주기업 넣어 보기</h3>
+          <h3 class="sub-title"><span class="sub-num">2.7</span>레이더에 우리 입주기업 넣어 보기</h3>
           <p class="desc">가상 이름으로 입주기업 3곳을 레이더에 넣어 봅니다.</p>
           <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>가상 기업명으로 3곳의 정보를 채웁니다</li><li>프롬프트를 보냅니다</li><li>추가한 기업에 맞는 공고 수를 확인합니다</li></ul><div class="prompt"><pre>레이더에 입주기업 3곳을 추가해줘.
 기업 1: <span class="prompt-placeholder">{가상 기업명 / 분야 / 창업 단계 / 지역 / 관심 키워드(; 로 구분)}</span>
 기업 2: <span class="prompt-placeholder">{가상 기업명 / 분야 / 창업 단계 / 지역 / 관심 키워드}</span>
 기업 3: <span class="prompt-placeholder">{가상 기업명 / 분야 / 창업 단계 / 지역 / 관심 키워드}</span>
-data/startups.csv와 data/data.js에 함께 넣고, 이 기업들에 맞는 공고가 몇 건인지 알려줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
+data/data.js의 입주기업에 추가하고(원본 CSV는 그대로 둬), 이 기업들에 맞는 공고가 몇 건인지 알려줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
           <details class="toggle prompt-reference ref-toggle">
               <summary>[참고] 공공데이터 파일로 연습하기</summary>
               <p class="desc">내려받은 파일은 <b>district.csv</b>, <b>senior-center.xlsx</b>처럼 짧은 영문 이름으로 바꿔 data 폴더에 넣습니다.</p>
@@ -201,9 +142,10 @@ data/startups.csv와 data/data.js에 함께 넣고, 이 기업들에 맞는 공�
 2. 정리한 데이터를 data/data.js로 만들어줘. 원본 파일은 그대로 둬.
 3. 위에는 핵심 숫자 카드 3개, 아래에는 표를 보여 줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div>
           </details>
-          <aside class="callout tip"><b>핵심</b> 함께 해 본 <b>네 가지 방법 중 내 과제에 필요한 것만</b> 골라 연결합니다.</aside>
+          <aside class="callout tip"><b>핵심</b> 키워드·스크랩은 <b>로컬 스토리지</b>에 남기고, 마감은 <b>공휴일 파일</b>로 계산하고, 기록은 <b>JSON</b>으로 데이터를 담고 주고받습니다.</aside>
 
         </section>
+
 
 
         <nav class="lesson-pager" aria-label="교시 이동"><a class="pager-link prev" href="lesson-03.html"><span class="pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>이전 교시</span><strong><em>3교시</em>실무 문제 정의와 PRD</strong></a><a class="pager-link next" href="lesson-05.html"><span class="pager-label">다음 교시<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><strong><em>5교시</em>구현 ② 핵심 기능</strong></a></nav>
