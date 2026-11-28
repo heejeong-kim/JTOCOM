@@ -1323,3 +1323,4 @@
 .lesson-page .start-box + .start-box { margin-top: -16px; }
 .lesson-page .start-box.order-note { border-color: #c9a35a; background: #fffdf6; }
 .lesson-page .start-box.order-note .start-label { background: #8a5a10; }
+.lesson-page .lv.lv-demo { background: #3f3c38; }
