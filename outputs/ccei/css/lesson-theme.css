@@ -1465,3 +1465,30 @@
 .lesson-page .tip-hint { margin: -4px 0 14px; color: #6f6a64; font-size: 13.5px; }
 @media (max-width: 640px) { .lesson-page .tip-q::after { position: fixed; left: 16px; right: 16px; top: auto; bottom: 24px; width: auto; max-width: none; z-index: 60; transform: translateY(6px); } .lesson-page .tip-q:hover::after, .lesson-page .tip-q:focus::after { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lesson-page .tip-q::after { transition: none; } }
+
+/* 교시별 히어로 비율 고정: 학습 목표 칸 폭 고정, 목표는 한 줄, 제목도 한 줄 */
+@media (min-width: 901px) {
+  .lesson-page .hero-grid { grid-template-columns: minmax(0, 1fr) 520px; }
+  .lesson-page .hero-goals { width: 520px; box-sizing: border-box; }
+  .lesson-page .hero-goals li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lesson-page .hero-main h1 { white-space: nowrap; font-size: clamp(30px, 2.9vw, 52px); }
+}
+@media (min-width: 901px) and (max-width: 1199px) {
+  .lesson-page .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* 프롬프트 전체 설명 ? 아이콘 (복사 버튼 왼쪽) */
+.lesson-page .prompt .tip-q.prompt-tip { position: absolute; top: 17px; right: 52px; z-index: 3; width: 22px; height: 22px; margin: 0; }
+.lesson-page .prompt .tip-q.prompt-tip::after { left: auto; right: -40px; top: calc(100% + 10px); max-width: min(380px, calc(100vw - 60px)); white-space: pre-line; transform: translateY(-4px); }
+.lesson-page .prompt .tip-q.prompt-tip:hover::after, .lesson-page .prompt .tip-q.prompt-tip:focus::after { transform: none; }
+.lesson-page .prompt pre.has-tips { padding-right: 88px; }
+@media (max-width: 640px) { .lesson-page .prompt .tip-q.prompt-tip::after { z-index: 200; position: fixed; top: auto; bottom: 24px; left: 16px; right: 16px; width: auto; max-width: none; } .lesson-page .prompt pre.has-tips { padding-right: 80px; } }
+/* 휴대폰: 히어로 제목·목표도 한 줄로 고정 */
+@media (max-width: 900px) {
+  .lesson-page .hero-main h1 { white-space: nowrap; font-size: min(34px, calc((100vw - 56px) / 17)); }
+  .lesson-page .hero-goals li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 640px) {
+  body:has(.tip-q:focus) .toc-float, body:has(.tip-q:focus) .to-top { visibility: hidden; }
+  .lesson-page .hero-goals li { font-size: 13.5px; }
+}
