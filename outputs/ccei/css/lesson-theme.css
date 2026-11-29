@@ -1500,3 +1500,4 @@
 /* 결과 예시 안 캡처 간격 */
 .lesson-page .answer-body figure.shot + p.answer-lead { margin-top: 16px; }
 .lesson-page .answer-body .shot.shot-narrow, .shot.shot-narrow { max-width: 340px; }
+.lesson-page .answer-body .shot.shot-mid, .shot.shot-mid { max-width: 560px; }
