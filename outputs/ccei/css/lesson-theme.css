@@ -1418,3 +1418,22 @@
 /* 오늘의 핵심: 번호 없이 */
 .lesson-page .lesson-body > .block.wrap-block { counter-increment: none; }
 .lesson-page .block.wrap-block > .wrapup > h2::before { content: none; }
+
+/* ===== 모바일 정리(2026-11-29) ===== */
+@media (max-width: 640px) {
+  /* 제목이 글자 중간에서 끊기지 않게 */
+  .lesson-page .block > h2, .lesson-page .sub-title, .lesson-page .kcard h4, .lesson-page .hero-main h1 { word-break: keep-all; overflow-wrap: anywhere; }
+  /* '강사 시연'·'빠르게 따라 하기' 배지가 두 줄로 깨지지 않게 */
+  .lesson-page .lv { white-space: nowrap; }
+  /* 프롬프트 첫 줄이 복사 버튼 아래로 들어가지 않게 */
+  .lesson-page .prompt pre { padding-right: 50px; }
+}
+@media (max-width: 600px) {
+  /* 교시 이동 버튼은 상단 교시 칸·하단 이전/다음 버튼과 겹쳐 숨김 */
+  .lesson-page .toc-fab.lesson-fab { display: none; }
+  /* 남은 플로팅 버튼은 작게 해서 본문을 덜 가림 */
+  .dock .toc-fab, .lesson-page .to-top.in-dock, .lesson-page .to-top { width: 40px; height: 40px; }
+  .dock .toc-fab span { font-size: 9px; }
+  .dock .toc-fab svg { width: 16px; height: 16px; }
+  .dock-btns { gap: 6px; }
+}
