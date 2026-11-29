@@ -41,7 +41,7 @@
       <nav class="toc-float dock" aria-label="교안 목차">
       <div class="toc-panel" id="toc-panel" hidden>
       <p>목차</p>
-      <ol><li><a href="#sec-1">나만 쓰는 정보와 안내 기록 저장하기</a></li><li><a href="#sec-2">보안 확인</a></li><li><a href="#sec-3">점검하고 고치기</a></li><li><a href="#sec-summary">스스로 점검</a></li></ol>
+      <ol><li><a href="#sec-1">저장할 곳 나누고 안내 기록 저장하기</a></li><li><a href="#sec-2">보안 확인</a></li><li><a href="#sec-3">점검하고 고치기</a></li><li><a href="#sec-summary">스스로 점검</a></li></ol>
       </div>
       <div class="toc-panel lesson-panel" id="lesson-panel" hidden>
       <p>교시 이동</p>
@@ -60,16 +60,14 @@
 
         <section id="sec-1" class="block">
           <span class="block-step bs-together">함께 실습</span>
-          <h2>나만 쓰는 정보와 안내 기록 저장하기</h2>
+          <h2>저장할 곳 나누고 안내 기록 저장하기</h2>
           <aside class="start-box"><span class="start-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>시작 전</span><p><b>startup-radar</b> 프로젝트에서 5교시 2.4의 <b>안내 완료</b>를 눌러 기록이 남는지 먼저 확인합니다. 이 기록을 구글 시트에 저장합니다.</p></aside>
-          <h3 class="sub-title"><span class="sub-num">1.1</span>나만 쓰는 정보는 로컬 스토리지에 저장하기</h3>
-          <p class="desc">스크랩·비교 담기처럼 <b>공유하지 않아도 되는 나만의 정보</b>는 브라우저의 <b>로컬 스토리지(LocalStorage)</b>에 저장합니다.</p>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>프롬프트를 보내고 지금 저장되는 값 표를 봅니다</li><li>스크랩하고 새로고침해도 그대로 남는지 봅니다</li><li>개발자 도구 &gt; <b>Application &gt; Local Storage</b>에서 저장된 값을 확인합니다</li></ul><div class="prompt"><pre>레이더에서 나만 쓰는 정보는 이 브라우저에만 저장하고 싶어.
-- 지금 로컬 스토리지(LocalStorage)에 저장되는 값이 무엇인지 먼저 표로 보여 줘.
-- 스크랩, 비교 담기, 화면 설정(다크 모드·글자 크기)처럼 나만 쓰는 정보는 로컬 스토리지에 저장해 줘.
-- 안내 완료 기록처럼 팀과 같이 볼 정보는 여기서 빼 줘. 다음 단계에서 구글 시트로 저장할 거야.
-- '내 설정 초기화' 버튼을 만들어서, 누르면 이 브라우저에 저장한 값만 지워지게 해줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          <ul class="checks"><li>로컬 스토리지는 <b>이 컴퓨터·이 브라우저에만</b> 남습니다. 다른 사람이나 다른 컴퓨터에서는 보이지 않습니다</li></ul>
+          <h3 class="sub-title"><span class="sub-num">1.1</span>저장할 곳 나누기</h3>
+          <p class="desc">4교시에서 쓴 <b>로컬 스토리지</b>는 나만 쓰는 정보에만 두고, 팀이 같이 볼 기록은 <b>구글 시트</b>로 옮깁니다.</p>
+          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>프롬프트를 보내고 '나만 쓰는 정보'와 '팀이 같이 볼 정보' 표를 봅니다</li><li><b>내 설정 초기화</b>를 눌러 스크랩·설정만 지워지는지 봅니다</li><li>팀이 같이 볼 정보가 1.2에서 옮길 대상인지 확인합니다</li></ul><div class="prompt"><pre>레이더의 데이터를 어디에 저장할지 나누고 싶어.
+- 지금 레이더 데이터를 '나만 쓰는 정보'와 '팀이 같이 볼 정보'로 나눠 표로 보여 줘.
+- 스크랩·비교 담기·화면 설정처럼 나만 쓰는 정보는 지금처럼 로컬 스토리지에 두고, '내 설정 초기화' 버튼만 더해 줘.
+- 안내 완료 기록처럼 팀이 같이 볼 정보는 다음 단계에서 구글 시트로 옮길 거야. 지금은 표에만 표시해 줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
           <h3 class="sub-title"><span class="sub-num">1.2</span>구글 시트로 저장하기</h3>
           <p class="desc">무엇을 저장할지 정하고 구글 시트를 만든 뒤, Codex에게 받은 <b>Apps Script</b> 코드를 붙여 넣어 웹 앱으로 배포하고 <b>배포 ID</b>를 알려 줍니다.</p>
           <ol class="guide-steps build-steps"><li><h4>① 저장할 항목 정하기</h4><div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>프롬프트를 보내고 Codex가 추천한 항목을 봅니다</li><li>Codex의 질문에 답하며 넣을 것·뺄 것을 정합니다</li><li>시트 첫 줄에 넣을 <b>항목 이름과 순서</b>를 확정합니다</li></ul><div class="prompt"><pre>안내 완료 기록을 구글 시트에 저장해서 팀원들과 같이 보려고 해. 무엇을 저장할지 먼저 같이 정하자.
