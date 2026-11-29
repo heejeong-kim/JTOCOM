@@ -1414,3 +1414,7 @@
 .lesson-page p.desc:has(+ ul.checks) { margin-bottom: 3px; }
 .lesson-page p.desc + ul.checks { margin-top: 3px; }
 @media (max-width: 640px) { .lesson-page .closing-dots i:nth-child(2), .lesson-page .closing-dots i:nth-child(5) { display: none; } }
+
+/* 오늘의 핵심: 번호 없이 */
+.lesson-page .lesson-body > .block.wrap-block { counter-increment: none; }
+.lesson-page .block.wrap-block > .wrapup > h2::before { content: none; }

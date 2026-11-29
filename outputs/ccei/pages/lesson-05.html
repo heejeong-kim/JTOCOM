@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#c98269">
-  <title>5교시 · 구현 ② 핵심 기능 | 실무 중심 바이브코딩 교육</title>
+  <title>5교시 · 구현 ② 핵심 기능 만들기 | 실무 중심 바이브코딩 교육</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@
       <section class="lesson-hero">
         <div class="lesson-inner hero-grid">
           <div class="hero-main">
-            <h1>구현 ② 핵심 기능</h1><nav class="hero-nav" aria-label="교시 이동"><ol class="hero-track"><li class="is-done"><a href="lesson-01.html" aria-label="1교시로 이동"><span>1교시</span></a></li><li class="is-done"><a href="lesson-02.html" aria-label="2교시로 이동"><span>2교시</span></a></li><li class="is-done"><a href="lesson-03.html" aria-label="3교시로 이동"><span>3교시</span></a></li><li class="is-done"><a href="lesson-04.html" aria-label="4교시로 이동"><span>4교시</span></a></li><li class="is-now" aria-current="step"><a href="lesson-05.html" aria-label="5교시로 이동"><span>5교시</span></a></li><li><a href="lesson-06.html" aria-label="6교시로 이동"><span>6교시</span></a></li><li><a href="lesson-07.html" aria-label="7교시로 이동"><span>7교시</span></a></li></ol></nav>
+            <h1>구현 ② 핵심 기능 만들기</h1><nav class="hero-nav" aria-label="교시 이동"><ol class="hero-track"><li class="is-done"><a href="lesson-01.html" aria-label="1교시로 이동"><span>1교시</span></a></li><li class="is-done"><a href="lesson-02.html" aria-label="2교시로 이동"><span>2교시</span></a></li><li class="is-done"><a href="lesson-03.html" aria-label="3교시로 이동"><span>3교시</span></a></li><li class="is-done"><a href="lesson-04.html" aria-label="4교시로 이동"><span>4교시</span></a></li><li class="is-now" aria-current="step"><a href="lesson-05.html" aria-label="5교시로 이동"><span>5교시</span></a></li><li><a href="lesson-06.html" aria-label="6교시로 이동"><span>6교시</span></a></li><li><a href="lesson-07.html" aria-label="7교시로 이동"><span>7교시</span></a></li></ol></nav>
           </div>
           <div class="hero-goals">
             <h2><svg class="goal-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>이 시간이 끝나면</h2>
@@ -41,11 +41,11 @@
       <nav class="toc-float dock" aria-label="교안 목차">
       <div class="toc-panel" id="toc-panel" hidden>
       <p>목차</p>
-      <ol><li><a href="#sec-1">기능 단위로 나누기</a></li><li><a href="#sec-2">핵심 기능과 부가 기능 추가</a></li></ol>
+      <ol><li><a href="#sec-1">기능 단위로 나누기</a></li><li><a href="#sec-2">핵심 기능과 부가 기능 추가</a></li><li><a href="#sec-summary">오늘의 핵심</a></li></ol>
       </div>
       <div class="toc-panel lesson-panel" id="lesson-panel" hidden>
       <p>교시 이동</p>
-      <ol><li><a href="lesson-01.html"><em>1교시</em>바이브코딩과 서비스 기초</a></li><li><a href="lesson-02.html"><em>2교시</em>뜯어보고 말로 만드는 첫 웹</a></li><li><a href="lesson-03.html"><em>3교시</em>실무 문제 정의와 PRD</a></li><li><a href="lesson-04.html"><em>4교시</em>구현 ① 화면과 데이터 불러오기</a></li><li><a href="lesson-05.html" aria-current="page"><em>5교시</em>구현 ② 핵심 기능</a></li><li><a href="lesson-06.html"><em>6교시</em>구현 ③ 기록 저장과 점검</a></li><li><a href="lesson-07.html"><em>7교시</em>시연·회고와 Q&amp;A</a></li></ol>
+      <ol><li><a href="lesson-01.html"><em>1교시</em>바이브코딩과 서비스 기초</a></li><li><a href="lesson-02.html"><em>2교시</em>뜯어보고 말로 만드는 첫 웹</a></li><li><a href="lesson-03.html"><em>3교시</em>실무 문제 정의와 PRD</a></li><li><a href="lesson-04.html"><em>4교시</em>구현 ① 화면과 데이터 불러오기</a></li><li><a href="lesson-05.html" aria-current="page"><em>5교시</em>구현 ② 핵심 기능 만들기</a></li><li><a href="lesson-06.html"><em>6교시</em>구현 ③ 기록 저장과 점검</a></li><li><a href="lesson-07.html"><em>7교시</em>시연·회고와 Q&amp;A</a></li></ol>
       </div>
       <div class="toc-panel help-panel" id="help-panel" hidden>
       <p>막혔을 때</p>
@@ -107,8 +107,8 @@
 메일이나 문자로 보내는 건 필요 없어.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
           <h3 class="sub-title"><span class="sub-num">2.3</span>공고 비교 <small class="lv lv-adv">빠르게 따라 하기</small></h3>
           <p class="desc">비슷한 공고 <b>2~3개를 나란히</b> 놓고 차이를 한눈에 봅니다.</p>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>카드 2~3개에서 즐겨찾기 앞 <b>비교 담기 아이콘</b>을 누릅니다</li><li>아래 비교 바에서 '비교하기'를 누릅니다</li><li>서로 다른 칸이 색으로 표시되는지 봅니다</li></ul><div class="prompt"><pre>공고 카드마다 '비교 담기'를 아이콘으로 넣어 줘. 위치는 즐겨찾기(★) 아이콘 바로 앞이고, 크기·색·모양은 즐겨찾기 아이콘과 같은 스타일로 맞춰 줘.
-마우스를 올리면 '비교 담기'가 뜨고, 담으면 즐겨찾기처럼 아이콘이 채워져 담긴 걸 알 수 있게 하고, 다시 누르면 빠지게 해줘. 3개까지 담을 수 있게 하고, 담은 공고는 화면 아래 비교 바에 보여 줘.
+          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>카드 2~3개에서 스크랩(★) 앞 <b>비교 담기 아이콘</b>을 누릅니다</li><li>아래 비교 바에서 '비교하기'를 누릅니다</li><li>서로 다른 칸이 색으로 표시되는지 봅니다</li></ul><div class="prompt"><pre>공고 카드마다 '비교 담기'를 아이콘으로 넣어 줘. 위치는 스크랩(★) 아이콘 바로 앞이고, 크기·색·모양은 스크랩 아이콘과 같은 스타일로 맞춰 줘.
+마우스를 올리면 '비교 담기'가 뜨고, 담으면 스크랩처럼 아이콘이 채워져 담긴 걸 알 수 있게 하고, 다시 누르면 빠지게 해줘. 3개까지 담을 수 있게 하고, 담은 공고는 화면 아래 비교 바에 보여 줘.
 '비교하기'를 누르면 지원 분야·신청 대상·창업 단계·지역·접수 기간·마감까지 남은 날·지원 내용을 나란히 표로 보여 줘.
 공고마다 서로 다른 칸은 색으로 표시하고, 비교 바에서 X를 누르면 빠지게 해줘.
 담은 공고는 새로고침해도 남게 해줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
@@ -183,6 +183,26 @@ data/startup-programs.csv에 한 줄을 추가하고, data/data.js를 다시 만
 
 
 
+
+        <section id="sec-summary" class="block wrap-block">
+          <span class="block-step bs-wrap">정리</span>
+          <div class="wrapup">
+            <h2>오늘의 핵심</h2>
+            <ul class="summary">
+            <li>큰 요청은 <b>기능 하나씩</b>, 확인 방법까지 담아 요청합니다</li>
+            <li><b>핵심 기능</b>을 먼저 완성하고, 부가 기능은 시간과 필요에 맞게 고릅니다</li>
+            <li>자주 하는 절차는 <b>스킬(Skill)</b>로 묶어 두면 다시 쓰기 쉽습니다</li>
+          </ul>
+            <h3>스스로 점검</h3>
+            <div class="selfcheck">
+            <label><input type="checkbox"> 기능 하나를 10분 안에 만들 크기로 나눌 수 있다</label>
+            <label><input type="checkbox"> 요청에 확인 방법까지 담을 수 있다</label>
+            <label><input type="checkbox"> 검색·필터·마감 임박·공고 비교가 동작하는지 확인할 수 있다</label>
+            <label><input type="checkbox"> 입주기업 매칭과 안내 완료 기록을 남길 수 있다</label>
+            <label><input type="checkbox"> 스킬이 무엇인지 말할 수 있다</label>
+            </div>
+          </div>
+        </section>
 
         <nav class="lesson-pager" aria-label="교시 이동"><a class="pager-link prev" href="lesson-04.html"><span class="pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>이전 교시</span><strong><em>4교시</em>구현 ① 화면과 데이터 불러오기</strong></a><a class="pager-link next" href="lesson-06.html"><span class="pager-label">다음 교시<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><strong><em>6교시</em>구현 ③ 기록 저장과 점검</strong></a></nav>
       </div>

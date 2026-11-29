@@ -41,11 +41,11 @@
       <nav class="toc-float dock" aria-label="교안 목차">
       <div class="toc-panel" id="toc-panel" hidden>
       <p>목차</p>
-      <ol><li><a href="#sec-1">안내 기록 저장하기</a></li><li><a href="#sec-2">보안 확인</a></li><li><a href="#sec-3">점검하고 고치기</a></li></ol>
+      <ol><li><a href="#sec-1">안내 기록 저장하기</a></li><li><a href="#sec-2">보안 확인</a></li><li><a href="#sec-3">점검하고 고치기</a></li><li><a href="#sec-summary">오늘의 핵심</a></li></ol>
       </div>
       <div class="toc-panel lesson-panel" id="lesson-panel" hidden>
       <p>교시 이동</p>
-      <ol><li><a href="lesson-01.html"><em>1교시</em>바이브코딩과 서비스 기초</a></li><li><a href="lesson-02.html"><em>2교시</em>뜯어보고 말로 만드는 첫 웹</a></li><li><a href="lesson-03.html"><em>3교시</em>실무 문제 정의와 PRD</a></li><li><a href="lesson-04.html"><em>4교시</em>구현 ① 화면과 데이터 불러오기</a></li><li><a href="lesson-05.html"><em>5교시</em>구현 ② 핵심 기능</a></li><li><a href="lesson-06.html" aria-current="page"><em>6교시</em>구현 ③ 기록 저장과 점검</a></li><li><a href="lesson-07.html"><em>7교시</em>시연·회고와 Q&amp;A</a></li></ol>
+      <ol><li><a href="lesson-01.html"><em>1교시</em>바이브코딩과 서비스 기초</a></li><li><a href="lesson-02.html"><em>2교시</em>뜯어보고 말로 만드는 첫 웹</a></li><li><a href="lesson-03.html"><em>3교시</em>실무 문제 정의와 PRD</a></li><li><a href="lesson-04.html"><em>4교시</em>구현 ① 화면과 데이터 불러오기</a></li><li><a href="lesson-05.html"><em>5교시</em>구현 ② 핵심 기능 만들기</a></li><li><a href="lesson-06.html" aria-current="page"><em>6교시</em>구현 ③ 기록 저장과 점검</a></li><li><a href="lesson-07.html"><em>7교시</em>시연·회고와 Q&amp;A</a></li></ol>
       </div>
       <div class="toc-panel help-panel" id="help-panel" hidden>
       <p>막혔을 때</p>
@@ -61,6 +61,7 @@
         <section id="sec-1" class="block">
           <span class="block-step bs-together">함께 실습</span>
           <h2>안내 기록 저장하기</h2>
+          <aside class="start-box"><span class="start-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>시작 전</span><p><b>startup-radar</b> 프로젝트에서 5교시 2.4의 <b>안내 완료</b>를 눌러 기록이 남는지 먼저 확인합니다. 이 기록을 구글 시트에 저장합니다.</p></aside>
           <h3 class="sub-title"><span class="sub-num">1.1</span>구글 시트로 저장하기</h3>
           <p class="desc">무엇을 저장할지 정하고 구글 시트를 만든 뒤, Codex에게 받은 <b>Apps Script</b> 코드를 붙여 넣어 웹 앱으로 배포하고 <b>배포 ID</b>를 알려 줍니다.</p>
           <ol class="guide-steps build-steps"><li><h4>① 저장할 항목 정하기</h4><div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>프롬프트를 보내고 Codex가 추천한 항목을 봅니다</li><li>Codex의 질문에 답하며 넣을 것·뺄 것을 정합니다</li><li>시트 첫 줄에 넣을 <b>항목 이름과 순서</b>를 확정합니다</li></ul><div class="prompt"><pre>안내 완료 기록을 구글 시트에 저장해서 팀원들과 같이 보려고 해. 무엇을 저장할지 먼저 같이 정하자.
@@ -135,7 +136,27 @@
         </section>
 
 
-        <nav class="lesson-pager" aria-label="교시 이동"><a class="pager-link prev" href="lesson-05.html"><span class="pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>이전 교시</span><strong><em>5교시</em>구현 ② 핵심 기능</strong></a><a class="pager-link next" href="lesson-07.html"><span class="pager-label">다음 교시<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><strong><em>7교시</em>시연·회고와 Q&amp;A</strong></a></nav>
+        <section id="sec-summary" class="block wrap-block">
+          <span class="block-step bs-wrap">정리</span>
+          <div class="wrapup">
+            <h2>오늘의 핵심</h2>
+            <ul class="summary">
+            <li>혼자 쓰면 <b>브라우저</b>, 팀이 같이 보면 <b>구글 시트</b>, 여러 사람이 쓰면 <b>데이터베이스</b>에 저장합니다</li>
+            <li>키와 주소를 다룬 <b>바로 뒤에 보안</b>을 확인합니다</li>
+            <li>오류는 <b>한 일 · 기대 · 실제 · 오류 메시지</b>를 이어서 말해 고칩니다</li>
+          </ul>
+            <h3>스스로 점검</h3>
+            <div class="selfcheck">
+            <label><input type="checkbox"> 저장할 항목을 정하고 구글 시트를 만들 수 있다</label>
+            <label><input type="checkbox"> Apps Script를 웹 앱으로 배포하고 배포 ID를 전달할 수 있다</label>
+            <label><input type="checkbox"> 공유 전 보안 체크 항목을 확인할 수 있다</label>
+            <label><input type="checkbox"> QA 체크리스트로 직접 점검할 수 있다</label>
+            <label><input type="checkbox"> 콘솔에서 오류 메시지를 찾을 수 있다</label>
+            </div>
+          </div>
+        </section>
+
+        <nav class="lesson-pager" aria-label="교시 이동"><a class="pager-link prev" href="lesson-05.html"><span class="pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>이전 교시</span><strong><em>5교시</em>구현 ② 핵심 기능 만들기</strong></a><a class="pager-link next" href="lesson-07.html"><span class="pager-label">다음 교시<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><strong><em>7교시</em>시연·회고와 Q&amp;A</strong></a></nav>
       </div>
     </main>
 
