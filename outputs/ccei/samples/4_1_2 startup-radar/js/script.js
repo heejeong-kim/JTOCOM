@@ -465,7 +465,7 @@
       <div class="stats"><div class="stat"><b>${programs.length}</b><span>지원사업 공고</span></div><div class="stat"><b>${soon}</b><span>7일 안 마감</span></div><div class="stat"><b>${startups.length}</b><span>입주기업</span></div></div></div>${radarArt}`, ' hero-main');
     const cards = list.length ? `<div class="grid">${list.map((program, i) => `<a class="card" href="#program/${start + i}"><div class="card-top"><span class="agency">${value(program, '주관기관')}</span>${badge(program)}</div><h3>${value(program, '공고명')}</h3>${tags(program)}<div class="card-bottom"><div class="meta"><span>${value(program, '창업 단계')}</span><span>~ ${value(program, '마감일')}</span></div><span class="go" aria-label="상세 보기" title="상세 보기">${arrow}</span></div></a>`).join('')}</div>` :
       '<div class="empty"><h2>공고 데이터를 기다리고 있어요</h2><p>데이터 연결 후 이곳에 공고 카드가 표시됩니다.</p></div>';
-    return top + `<div class="container content"><div class="section-head"><h2>지원사업 공고 <span class="count">${programs.length}</span></h2><span class="muted">${page} / ${total} 페이지 · 카드를 누르면 상세 화면이 열립니다</span></div>${cards}${pager(page, total)}</div>`;
+    return top + `<div class="container content"><div class="section-head"><h2>지원사업 공고 <span class="count">${programs.length}</span></h2></div>${cards}${pager(page, total)}</div>`;
   }
 
   function detail(index) {
