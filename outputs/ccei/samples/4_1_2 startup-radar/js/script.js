@@ -475,9 +475,34 @@
     const back = `#page/${Math.floor(index / PER_PAGE) + 1}`;
     return hero(`<div class="hero-text"><a class="back" href="${back}">${backIcon}레이더</a><div class="detail-head">${intro('공고 상세', value(program, '공고명'), '공고 내용을 확인하고 입주기업 안내를 준비합니다.')}${badge(program)}</div>${tags(program)}</div>`, ' hero-sub') + `<div class="container content">
       <div class="detail-grid"><section class="panel" aria-label="공고 정보"><h2>공고 정보</h2><dl class="details">${fields.map(key => `<div class="${key === '지원 내용' ? 'full' : ''}"><dt>${key}</dt><dd>${value(program, key)}</dd></div>`).join('')}</dl></section>
-      <div class="side"><section class="panel"><h2>입주기업 예시 <span class="count">${startups.length}</span></h2><p class="muted">화면 구성 확인용 목록이며 자동 추천 결과가 아닙니다.</p><div class="sample-companies">${startups.map(company => `<article class="sample-company"><span class="avatar" aria-hidden="true">${escape(String(company['기업명']).replace('가상 ', '').slice(0, 1))}</span><div><h3>${value(company, '기업명')}</h3><p>${value(company, '분야')} · ${value(company, '지역')} · ${value(company, '창업 단계')}</p></div></article>`).join('')}</div></section>
-      <section class="panel note"><h2>안내 문구</h2><p class="muted">예시 문구 · 편집과 발송 기능은 아직 없습니다.</p><p class="placeholder">[가상 안내] ${value(program, '공고명')} 공고를 안내드립니다. 접수 기간은 ${value(program, '시작일')}부터 ${value(program, '마감일')}까지입니다. 신청 대상을 확인해 주세요.</p></section></div></div></div>`;
+      <div class="side">${companyPanel(index, program)}</div></div></div>`;
   }
+
+
+  // 공고 상세: 입주기업을 고르면 아래 안내 문구·메모가 그 기업 기준으로 바뀜 (화면 확인용, 저장·발송 없음)
+  const selectedCompany = {};   // 공고 번호 → 고른 기업 번호
+  const memos = {};             // '공고-기업' → 메모 (새로고침하면 사라짐)
+  function companyPanel(index, program) {
+    if (!startups.length) return `<section class="panel"><h2>입주기업</h2><p class="muted">이 공고에 맞는 입주기업이 없어요.</p></section>`;
+    const sel = selectedCompany[index] ?? 0;
+    const company = startups[sel];
+    const name = value(company, '기업명');
+    const key = `${index}-${sel}`;
+    const list = startups.map((c, i) => `<button type="button" class="sample-company${i === sel ? ' is-selected' : ''}" data-company="${i}" aria-pressed="${i === sel}"><span class="avatar" aria-hidden="true">${escape(String(c['기업명']).replace('가상 ', '').slice(0, 1))}</span><div><h3>${value(c, '기업명')}</h3><p>${value(c, '분야')} · ${value(c, '지역')} · ${value(c, '창업 단계')}</p></div></button>`).join('');
+    return `<section class="panel"><h2>입주기업 <span class="count">${startups.length}</span></h2><p class="muted">기업을 누르면 아래 안내가 그 기업 기준으로 바뀝니다.</p><div class="sample-companies">${list}</div></section>
+      <section class="panel note"><p class="target">선택한 기업 <b>${name}</b></p><h2>안내 문구</h2><p class="placeholder">[가상 안내] ${name} 담당자님, ${value(program, '공고명')} 공고를 안내드립니다. 접수 기간은 ${value(program, '시작일')}부터 ${value(program, '마감일')}까지이며, ${value(company, '분야')} 분야·${value(company, '창업 단계')} 기업에 맞는 공고입니다.</p>
+      <label class="memo-label" for="memo">메모</label><textarea id="memo" class="memo" data-memo="${key}" rows="3" placeholder="${name}에 남길 메모 (예: 12/5 전화 안내 예정)">${escape(memos[key] || '')}</textarea><p class="muted small">화면 확인용 · 메모는 새로고침하면 사라지고, 이메일 발송은 하지 않습니다.</p></section>`;
+  }
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.sample-company[data-company]');
+    if (!btn) return;
+    const m = /^program\/(\d+)$/.exec(location.hash.slice(1));
+    if (!m) return;
+    selectedCompany[Number(m[1])] = Number(btn.dataset.company);
+    render();
+    const again = document.querySelector(`.sample-company[data-company="${btn.dataset.company}"]`); if (again) again.focus();
+  });
+  document.addEventListener('input', (e) => { if (e.target.matches('.memo[data-memo]')) memos[e.target.dataset.memo] = e.target.value; });
 
   function briefing() {
     return hero(`<div class="hero-text">${intro('주간 브리핑', '한 주의 안내를 한눈에', '월~일 활동을 모아 보는 화면 예시입니다. 아래 내용은 실제 스크랩·안내 기록이 아닙니다.')}</div>`, ' hero-sub') +
