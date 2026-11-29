@@ -1335,3 +1335,14 @@
 @media (max-width: 700px) { .lesson-page .demo-block { padding: 16px 14px 4px; } .lesson-page .demo-block .prompt-steps { border-color: #d3cec7; } }
 .lesson-page .demo-block > .sub-title { margin-top: 0 !important; }
 .lesson-page .demo-block p.desc::before { background: #8a847c; }
+/* 강사 시연 블록: 안쪽 제목·블릿이 바깥 소단원과 같은 그리드에 오도록 여백만큼 바깥으로 */
+.lesson-page .demo-block { margin: 8px -24px 28px; padding: 24px 22px 10px; }
+.lesson-page .demo-block > .sub-title ~ .sub-title { margin-top: 36px !important; }
+@media (max-width: 700px) { .lesson-page .demo-block { margin-left: -14px; margin-right: -14px; padding: 16px 12px 4px; } }
+.lesson-page .lesson-body > .block > .demo-block { margin-left: -23.5px !important; margin-right: -23.5px; }
+.lesson-page .demo-block > .sub-title ~ :not(.sub-title) { margin-left: 44px; }
+.lesson-page .demo-block > .sub-title + * { margin-top: 10px; }
+@media (max-width: 700px) {
+  .lesson-page .lesson-body > .block > .demo-block { margin-left: -12px !important; margin-right: -12px; }
+  .lesson-page .demo-block > .sub-title ~ :not(.sub-title) { margin-left: 0; }
+}

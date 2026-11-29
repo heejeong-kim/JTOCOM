@@ -116,6 +116,7 @@
           <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>'내보내기'를 눌러 파일을 받아 봅니다</li><li>받은 <b>radar-briefing.json</b>을 열어 모양을 봅니다</li><li>시크릿 창에서 '불러오기'로 같은 내용이 보이는지 봅니다</li></ul><div class="prompt"><pre>동료에게 넘길 수 있게 '내보내기'와 '불러오기' 버튼을 만들어줘.
 - 내보내기를 누르면 관심 키워드와 스크랩한 공고를 radar-briefing.json 파일로 내려받게 해줘.
 - 불러오기로 그 파일을 고르면 같은 내용이 화면에 보이게 해줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
+          <div class="demo-block">
           <h3 class="sub-title"><span class="sub-num">2.6</span>API 연결 코드 만들기 <small class="lv lv-demo">강사 시연</small></h3>
           <p class="desc">K-Startup 공고 API를 불러오는 <b>server.js</b>를 만드는 과정을 강사가 시연합니다.</p>
           <div class="prompt-flow"><ul class="prompt-steps" aria-label="시연 순서"><li>강사가 미리 받은 인증키를 <b>.env</b> 파일에 넣어 둡니다</li><li>프롬프트를 보내고 AI가 알려 준 <b>내가 할 일</b>을 확인합니다</li><li>폴더에 <b>server.js</b>가 생겼는지 확인합니다</li></ul><div class="prompt"><pre>공공데이터포털의 'K-Startup 사업공고' API로 지금 모집 중인 지원사업 공고를 받아 와서 레이더에 보여 주고 싶어.
@@ -126,7 +127,6 @@
 3. 받아 온 공고를 레이더에 보여 주고, 실패하면 지금 데이터로 보여 줘.
 4. 실패하면 오류 내용을 쉬운 말로 알려줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
           <ul class="checks"><li>인증키는 <b>.env</b> 파일에만 두고, 화면·채팅·공유 파일에 붙여 넣지 않습니다</li><li>브리핑 파일이나 폴더를 줄 때는 <b>.env 파일을 빼고</b> 줍니다</li></ul>
-          <div class="demo-block">
           <h3 class="sub-title"><span class="sub-num">2.7</span>API 연동 실행하고 확인하기 <small class="lv lv-demo">강사 시연</small></h3>
           <p class="desc"><b>server.js</b>를 실행해 지금 모집 중인 실제 공고가 레이더에 들어오는지 확인합니다.</p>
           <div class="prompt-flow"><ul class="prompt-steps" aria-label="시연 순서"><li>프롬프트를 보내 서버를 실행합니다</li><li>알려 준 주소(<b>http://localhost:3000</b>)를 브라우저로 엽니다</li><li>레이더의 공고가 <b>K-Startup 실제 공고</b>로 바뀌었는지 확인합니다</li></ul><div class="prompt"><pre>server.js를 실행해서 실제 K-Startup 공고를 레이더에 보여 줘.
