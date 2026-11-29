@@ -1501,3 +1501,4 @@
 .lesson-page .answer-body figure.shot + p.answer-lead { margin-top: 16px; }
 .lesson-page .answer-body .shot.shot-narrow, .shot.shot-narrow { max-width: 340px; }
 .lesson-page .answer-body .shot.shot-mid, .shot.shot-mid { max-width: 560px; }
+.lesson-page .answer-body .shot.shot-tiny, .shot.shot-tiny { max-width: 160px; }
