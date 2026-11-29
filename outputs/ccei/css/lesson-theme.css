@@ -1350,3 +1350,6 @@
 .lesson-page .demo-block > .mini-title { margin-top: 22px; }
 .lesson-page details.toggle .prompt + .prompt { margin-top: 10px; }
 .lesson-page details.toggle > .file-links { margin: 4px 0 10px; }
+.lesson-page details.option-toggle + details.option-toggle { margin-top: 8px; }
+.lesson-page details.option-toggle > .prompt { margin-top: 10px; }
+.lesson-page .lesson-body > .block > .demo-block { margin-top: 36px; }
