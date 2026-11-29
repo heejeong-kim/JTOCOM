@@ -1372,3 +1372,6 @@
 @media (min-width: 1201px) {
   .lesson-page .req-flow::after { content: "이렇게 요청합니다: 하나씩 나누고, 4가지를 담아, 실제 문장으로"; top: -36px; padding: 0 0 8px; border-top: 0; border-bottom: 2px solid #e3b8a3; }
 }
+@media (min-width: 1201px) {
+  .lesson-page .req-flow::after { content: "이렇게 요청합니다: 4가지를 담아, 기능 하나씩, 실제 문장으로"; }
+}
