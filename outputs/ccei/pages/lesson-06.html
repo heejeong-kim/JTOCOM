@@ -124,14 +124,9 @@
         <section id="sec-3" class="block">
           <span class="block-step bs-together">함께 실습</span>
           <h2>오류·불편 고치기</h2>
-          <h3 class="sub-title"><span class="sub-num">3.1</span>오류 알리기 4줄</h3>
-          <p class="desc">"안 돼요" 대신 4줄로 알려 주면 AI가 원인을 더 빨리 찾는 경우가 많습니다.</p>
-          <div class="kgrid two dt-wide rows-align" style="--r:6">
-            <article class="kcard"><span class="kcard-tag">채우는 칸</span><h4>오류 알리기 4줄</h4><dl><div><dt>한 일</dt><dd>무엇을 했더니</dd></div><div><dt>기대</dt><dd>이렇게 될 줄 알았는데</dd></div><div><dt>실제</dt><dd>이렇게 됩니다</dd></div><div><dt>오류 메시지</dt><dd>화면이나 콘솔에 나온 글</dd></div></dl></article><article class="kcard kcard-main"><span class="kcard-tag">예시</span><h4>검색이 안 될 때</h4><dl><div><dt>한 일</dt><dd>검색창에 "실증"을 입력합니다</dd></div><div><dt>기대</dt><dd>실증 관련 공고 카드만 보입니다</dd></div><div><dt>실제</dt><dd>카드가 모두 사라집니다</dd></div><div><dt>오류 메시지</dt><dd>Uncaught TypeError …</dd></div></dl></article>
-          </div>
-          <h3 class="sub-title"><span class="sub-num">3.2</span>오류 찾아 고치기</h3>
-          <p class="desc">콘솔의 오류 메시지를 찾아 4줄과 함께 전달합니다.</p>
-          <ol class="guide-steps build-steps"><li><h4>① 오류 메시지 찾기</h4><p>개발자 도구(Developer Tools)의 콘솔(Console) 탭에 빨간 글씨로 오류가 나옵니다.</p><div class="terms terms-3"><div><b>Windows</b><span><kbd>F12</kbd> 또는 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></span></div><div><b>Mac</b><span><kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd></span></div><div><b>복사</b><span>빨간 글씨를 그대로 복사해 붙여 넣습니다</span></div></div></li><li><h4>② 고쳐 달라고 하기</h4><div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>네 칸(한 일·기대·실제·오류 메시지)을 채웁니다</li><li>화면 캡처를 함께 첨부해 보냅니다</li><li>고친 뒤 같은 순서로 다시 눌러 봅니다</li></ul><div class="prompt"><pre>아래 문제를 고쳐줘.
+          <h3 class="sub-title"><span class="sub-num">3.1</span>오류 찾아 고치기</h3>
+          <p class="desc">콘솔에서 오류 메시지를 찾아 <b>한 일·기대·실제</b>와 함께 4줄로 알리면 AI가 원인을 더 빨리 찾습니다.</p>
+          <ol class="guide-steps build-steps"><li><h4>① 오류 메시지 찾기</h4><p>화면에서 마우스 오른쪽 버튼 &gt; <b>검사</b>로 개발자 도구(Developer Tools)를 열고, 콘솔(Console) 탭의 빨간 글씨를 찾습니다. 오류가 없으면 "없음"으로 적습니다.</p></li><li><h4>② 4줄로 알리고 고쳐 달라고 하기</h4><div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>네 칸(한 일·기대·실제·오류 메시지)을 채웁니다</li><li>화면 캡처를 함께 첨부해 보냅니다</li><li>고친 뒤 같은 순서로 다시 눌러 봅니다</li></ul><div class="prompt"><pre>아래 문제를 고쳐줘.
 
 한 일: <span class="prompt-placeholder">{무엇을 했더니}</span>
 기대: <span class="prompt-placeholder">{이렇게 될 줄 알았는데}</span>
@@ -139,6 +134,14 @@
 오류 메시지: <span class="prompt-placeholder">{콘솔에 나온 글, 없으면 없음}</span>
 
 원인을 한 줄로 설명하고 고쳐줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div></li></ol>
+          <details class="toggle prompt-reference ref-toggle"><summary>[참고] 창업 지원사업 레이더 예시 · 검색이 안 될 때</summary><div class="prompt"><pre>아래 문제를 고쳐줘.
+
+한 일: 검색창에 "실증"을 입력했어
+기대: 실증 관련 공고 카드만 보일 줄 알았는데
+실제: 카드가 모두 사라졌어
+오류 메시지: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase')
+
+원인을 한 줄로 설명하고 고쳐줘.</pre></div></details>
           <aside class="callout tip"><b>핵심</b> "안 돼요" 대신 <b>오류 알리기 4줄</b>로 말하면 고치는 횟수를 줄일 수 있습니다.</aside>
 
         </section>
