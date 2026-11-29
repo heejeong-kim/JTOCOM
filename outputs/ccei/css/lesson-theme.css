@@ -1396,3 +1396,7 @@
 .lesson-page .answer-table-3 thead th:first-child { width: 64px; text-align: center; }
 .lesson-page .answer-table-3 thead th:nth-child(2) { width: 22%; }
 .lesson-page .answer-body .answer-lead + .answer-scroll + .answer-lead { margin-top: 12px; }
+
+/* 7교시 마지막 인사 */
+.lesson-page .closing-note { margin: 64px 0 -8px; padding: 0 20px; text-align: center; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; color: #2b2926; }
+@media (max-width: 640px) { .lesson-page .closing-note { margin-top: 44px; padding: 0 12px; font-size: 18px; } }
