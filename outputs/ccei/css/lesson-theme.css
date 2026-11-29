@@ -1324,3 +1324,14 @@
 .lesson-page .start-box.order-note { border-color: #c9a35a; background: #fffdf6; }
 .lesson-page .start-box.order-note .start-label { background: #8a5a10; }
 .lesson-page .lv.lv-demo { background: #3f3c38; }
+/* 강사 시연 블록: 수강생 실습과 구분되는 차콜 톤 */
+.lesson-page .demo-block { margin: 8px 0 28px; padding: 22px 24px 8px; border: 1.5px dashed #9b958d; border-radius: 16px; background: #f3f2ef; }
+.lesson-page .demo-block > .sub-title { margin-top: 0; }
+.lesson-page .demo-block .prompt-steps { background: #e9e7e3; border-color: #d3cec7; }
+.lesson-page .demo-block .prompt-steps::after { background: #e9e7e3; border-color: #d3cec7; }
+.lesson-page .demo-block .prompt-steps li::before { background-color: #5f5b56; }
+.lesson-page .demo-block .sub-num { background: #3f3c38; }
+.lesson-page .demo-block .checks li::before { background: #8a847c; }
+@media (max-width: 700px) { .lesson-page .demo-block { padding: 16px 14px 4px; } .lesson-page .demo-block .prompt-steps { border-color: #d3cec7; } }
+.lesson-page .demo-block > .sub-title { margin-top: 0 !important; }
+.lesson-page .demo-block p.desc::before { background: #8a847c; }
