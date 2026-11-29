@@ -552,13 +552,27 @@
   .agenda .agenda-points li::before { content: "" !important; position: absolute; left: 0; top: .72em; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
 }
 
-/* 커리큘럼 표 단계 묶음 행: 분석 · 기획 · 구현 · 공유 */
-.agenda .phase-tr td { padding: 9px var(--cell-px, 24px); background: #fbf7f4; border-top: 1px solid #efe3dc; color: #8f8981; white-space: nowrap; }
-.agenda .phase-tr .phase-name { display: inline-block; margin-right: 10px; padding: 3px 12px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
-.agenda .phase-tr.pb .phase-name { background: #b98a3e; }
-.agenda .phase-tr .phase-range { font-size: 13px; font-weight: 600; }
+/* 커리큘럼 표 '단계' 칸: 분석 · 기획 · 구현 · 공유 (같은 단계는 한 칸처럼 묶어 보이게) */
+.agenda th:first-child, .agenda td.stage-cell { width: 1%; white-space: nowrap; }
+.agenda td.stage-cell { vertical-align: top; }
+.agenda td.stage-cont { border-top-color: transparent; }
+.agenda .stage-chip { display: inline-block; padding: 3px 12px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .04em; line-height: 1.5; }
+.agenda .st-b .stage-chip { background: #b98a3e; }
+.agenda .st-0 .stage-chip { background: #eceae6; color: #77716b; }
+.agenda td.time-cell { white-space: nowrap; color: #514d48; font-weight: 700; }
+.agenda td:nth-child(3) { white-space: nowrap; }
+.agenda td:nth-child(3) strong { white-space: nowrap; }
+.agenda.is-tight td:nth-child(3), .agenda.is-tight td:nth-child(3) strong { white-space: normal; }
+.agenda.is-tight td:nth-child(3) .agenda-link { display: inline; }
+.agenda.is-tight td:nth-child(4) { white-space: normal; }
+.agenda.is-tight td:nth-child(4) .agenda-points li { white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 @media (max-width: 900px) {
-  .agenda tr.phase-tr { padding: 0; border: 0; background: transparent; margin-top: 6px; }
-  .agenda .phase-tr td, .agenda .phase-tr td:first-child, .agenda .phase-tr td:last-child { display: block; padding: 0; background: transparent; border: 0; margin: 0; color: #8f8981; font-size: 13px; }
-  .agenda .phase-tr td::before, .agenda .phase-tr td:last-child::before { content: none; display: none; }
+  .agenda td.stage-cell, .agenda td.stage-cell:first-child { display: block; margin: 0 0 8px; padding: 0; color: inherit; }
+  .agenda td.stage-cont { display: none; }
+  .agenda td.time-cell { margin-bottom: 4px; color: var(--accent); font-size: 13px; }
+  .agenda td:nth-child(3) { margin-bottom: 10px; white-space: normal; }
+  .agenda td:nth-child(3) strong { font-size: 17px; white-space: normal; }
+  .agenda td:nth-child(2) { margin-bottom: 4px; }
+  .agenda td:nth-child(2) strong { font-size: inherit; }
 }
