@@ -576,3 +576,6 @@
   .agenda td:nth-child(2) { margin-bottom: 4px; }
   .agenda td:nth-child(2) strong { font-size: inherit; }
 }
+
+/* 커리큘럼 제목 아래 구분선 없앰 */
+#curriculum .section-heading { border-bottom: 0; }
