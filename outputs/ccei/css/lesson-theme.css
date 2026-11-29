@@ -1348,3 +1348,5 @@
 }
 .lesson-page figure.shot.shot-wide { max-width: 960px; margin-top: 10px; }
 .lesson-page .demo-block > .mini-title { margin-top: 22px; }
+.lesson-page details.toggle .prompt + .prompt { margin-top: 10px; }
+.lesson-page details.toggle > .file-links { margin: 4px 0 10px; }
