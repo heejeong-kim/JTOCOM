@@ -1437,3 +1437,11 @@
   .dock .toc-fab svg { width: 16px; height: 16px; }
   .dock-btns { gap: 6px; }
 }
+
+/* 결과 예시 토글 안의 실무 PRD·작업 순서 표도 세이지 톤으로 */
+.lesson-page .answer-example.prd-practice .answer-scroll { border-color: #dde4da; }
+.lesson-page .answer-example.prd-practice .answer-table thead th { background: #e9efe6; color: #4c6046; }
+.lesson-page .answer-example.prd-practice .answer-table tbody th { color: #4c6046; border-top-color: #edf1ea; }
+.lesson-page .answer-example.prd-practice .answer-table tbody td { border-top-color: #edf1ea; }
+.lesson-page .answer-example.prd-practice .sec-row th { background: #eef3eb; color: #4c6046; }
+.lesson-page .answer-example .folder-map { margin-top: 12px; }
