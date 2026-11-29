@@ -1391,3 +1391,8 @@
 .lesson-page details.toggle.extra-toggle > details.option-toggle { margin-top: 10px; }
 .lesson-page details.toggle.extra-toggle > .opt-group + details.option-toggle { margin-top: 0; }
 @media (max-width: 700px) { .lesson-page .lesson-body > .block > details.toggle.extra-toggle { margin-left: 0; } }
+/* 6교시 저장 항목 답변 예시: 순서 칸 좁게 */
+.lesson-page .answer-table-3 tbody th { width: 64px; text-align: center; }
+.lesson-page .answer-table-3 thead th:first-child { width: 64px; text-align: center; }
+.lesson-page .answer-table-3 thead th:nth-child(2) { width: 22%; }
+.lesson-page .answer-body .answer-lead + .answer-scroll + .answer-lead { margin-top: 12px; }
