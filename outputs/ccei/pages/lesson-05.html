@@ -73,17 +73,17 @@
           <h2>핵심 기능과 부가 기능 추가</h2>
           <h4 class="mini-title group-title">핵심 기능 · 모두 함께 만듭니다</h4>
           <h3 class="sub-title"><span class="sub-num">2.1</span>통합 검색과 상세 필터</h3>
-          <p class="desc"><b>검색창 하나</b>에 관심 키워드 저장을 붙이고, <b>상세 필터</b>는 필요할 때 펼쳐 씁니다.</p>
+          <p class="desc"><b>짧은 검색창 하나</b>로 찾고, <b>상세 필터</b>는 필요할 때 펼쳐 씁니다.</p>
           <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>검색창에 <b>실증</b>을 넣어 검색해 봅니다</li><li><b>상세 필터</b>를 펼쳐 대전 + 사업화 + 접수 중을 고릅니다</li><li>새로고침해도 조건이 남는지, <b>초기화</b>로 풀리는지 봅니다</li></ul><div class="prompt"><pre>레이더 위에 검색창을 하나 만들어서, 보통 검색처럼 쓰게 해줘.
 
 검색
+- 검색창은 화면 끝까지 늘이지 말고 짧게(가로 480px 정도) 두고, 오른쪽에 '검색'·'상세 필터'·'초기화' 버튼을 나란히 붙여 줘.
 - 검색창에 단어를 넣고 엔터나 '검색'을 누르면 공고명·키워드·지원 내용에서 찾아 줘.
-- 자주 찾는 단어는 '관심 키워드로 저장'을 눌러 검색창 아래 칩으로 두고, 칩을 누르면 바로 검색되게 해줘.
-- 검색창 오른쪽에 '상세 필터' 버튼을 두고, 누를 때만 아래 조건이 펼쳐지게 해줘.
+- '상세 필터'는 누를 때만 아래 조건이 펼쳐지게 해줘.
 
 상세 필터
-- 지역, 지원 분야, 창업 단계, 신청 대상, 주관기관: 여러 개를 함께 고를 수 있게 해줘.
-- 접수 상태: 접수 예정 / 접수 중 / 마감
+- 지역, 지원 분야, 창업 단계, 신청 대상, 주관기관, 접수 상태(접수 예정 / 접수 중 / 마감): 여러 개를 함께 고를 수 있게 해줘.
+- 두 칸씩 나란히 놓고, 접수 상태는 주관기관 오른쪽 칸에 둬서 빈자리가 없게 해줘.
 - 마감 기간: 이번 주 / 2주 안 / 한 달 안 / 직접 날짜 고르기
 - 스크랩한 공고만 보기
 - 항목마다 옆에 해당 공고 수를 보여 줘. 예: 대전 (8)
@@ -100,7 +100,7 @@
           <h3 class="sub-title"><span class="sub-num">2.2</span>마감 임박 공고 <small class="lv lv-adv">빠르게 따라 하기</small></h3>
           <p class="desc">관심 공고 중 <b>마감이 가까운 것</b>을 레이더 <b>히어로 영역</b>에서 먼저 알려 줍니다.</p>
           <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>프롬프트를 그대로 보냅니다</li><li>히어로 영역에 마감 임박 공고가 보이는지 봅니다</li><li>공고를 눌러 상세로, '모두 보기'로 목록이 좁혀지는지 확인합니다</li></ul><div class="prompt"><pre>레이더 첫 화면의 히어로 영역에 '마감 임박 공고'를 넣어 줘.
-관심 키워드에 맞는 공고 중 마감이 7일 안 남은 것을 마감이 빠른 순서로 3건까지 보여 주고, 공고마다 D-day를 붙여 줘.
+접수 중인 공고 중 마감이 7일 안 남은 것을 마감이 빠른 순서로 3건까지 보여 주고, 공고마다 D-day를 붙여 줘.
 전체 몇 건인지 숫자로 보여 주고, 공고를 누르면 상세 화면으로, '모두 보기'를 누르면 목록이 마감 임박 공고로만 좁혀지게 해줘.
 마감 임박 공고가 없으면 '이번 주 마감 공고가 없어요'라고 보여 줘.
 메일이나 문자로 보내는 건 필요 없어.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
