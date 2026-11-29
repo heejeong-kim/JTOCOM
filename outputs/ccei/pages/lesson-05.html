@@ -32,7 +32,7 @@
           </div>
           <div class="hero-goals">
             <h2><svg class="goal-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>이 시간이 끝나면</h2>
-            <ol><li>큰 요청을 기능 단위로 나눠 요청할 수 있다.</li><li>검색·매칭·비교 기능을 더한다.</li><li>현황 대시보드와 주간 브리핑을 만든다.</li></ol>
+            <ol><li>큰 요청을 기능 단위로 나눠 요청할 수 있다.</li><li>검색·매칭·비교 기능을 더한다.</li><li>현황 대시보드에 할 일과 주간 브리핑을 담는다.</li></ol>
           </div>
         </div>
       </section>
@@ -114,30 +114,31 @@
 표 맨 앞에 체크박스를 두고, 표 아래 '선택 기업 공통 안내'에서 체크한 기업들의 안내 문구와 메모를 한 번에 쓰게 해줘. 안내 문구는 기업명과 공고 내용이 들어간 채로 나오고 바로 고칠 수 있게 해줘.
 '안내 완료'를 누르면 표의 안내 상태 칸에 안내 완료와 날짜가 남고, 한 번 더 누르면 취소되게 해줘. 문구를 복사만 한 건 완료로 치지 말아줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
           <h3 class="sub-title"><span class="sub-num">2.3</span>공고 비교 <small class="lv lv-adv">빠르게 따라 하기</small></h3>
-          <p class="desc">비슷한 공고 <b>2~3개를 나란히</b> 놓고 차이를 한눈에 봅니다.</p>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>카드 2~3개에서 스크랩(★) 앞 <b>비교 담기 아이콘</b>을 누릅니다</li><li>아래 비교 바에서 '비교하기'를 누릅니다</li><li>서로 다른 칸이 색으로 표시되는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 아이콘 위치와 스타일을 스크랩 아이콘에 맞춥니다&#10;· 담기·빼기·최대 3개 규칙을 정합니다&#10;· 비교할 항목을 나열해 표로 나란히 봅니다&#10;· 다른 칸은 색으로 표시하고 새로고침해도 남게 합니다"></span><pre class="has-tips">공고 카드마다 '비교 담기'를 아이콘으로 넣어 줘. 위치는 스크랩(★) 아이콘 바로 앞이고, 크기·색·모양은 스크랩 아이콘과 같은 스타일로 맞춰 줘.
-마우스를 올리면 '비교 담기'가 뜨고, 담으면 스크랩처럼 아이콘이 채워져 담긴 걸 알 수 있게 하고, 다시 누르면 빠지게 해줘. 3개까지 담을 수 있게 하고, 담은 공고는 화면 아래 비교 바에 보여 줘.
-'비교하기'를 누르면 지원 분야·신청 대상·창업 단계·지역·접수 기간·마감까지 남은 날·지원 내용을 나란히 표로 보여 줘.
-공고마다 서로 다른 칸은 색으로 표시하고, 비교 바에서 X를 누르면 빠지게 해줘.
-담은 공고는 새로고침해도 남게 해줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          <h3 class="sub-title"><span class="sub-num">2.4</span>현황 대시보드와 주간 브리핑</h3>
-          <p class="desc">공고 현황, <b>내 업무 실적</b>, 주간 브리핑을 한 화면의 탭으로 봅니다.</p>
-          <ul class="file-links"><li><a href="../data/work-log.json" download>work-log.json <small>가상 업무 기록 4주치</small></a></li></ul>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>work-log.json을 <b>data 폴더</b>에 넣고 프롬프트를 보냅니다</li><li>'현황'에서 세 탭을 차례로 눌러 봅니다</li><li>'주간 브리핑' 탭에서 인쇄 미리보기로 표가 잘리지 않는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 현황 메뉴를 탭 3개(공고 현황·내 업무·주간 브리핑)로 나눕니다&#10;· 탭마다 보여 줄 차트와 표를 구체적으로 적습니다&#10;· 외부 라이브러리 없이 만들게 해 더블클릭으로 열리게 합니다&#10;· 마지막 줄에 확인할 방법을 적습니다"></span><pre class="has-tips">상단 메뉴에 '현황'을 추가하고, 탭 3개로 나눠 줘. 차트는 외부 라이브러리 없이 만들어줘.
+          <p class="desc">비슷한 공고를 <b>최대 5개</b>까지 나란히 놓고 차이를 보고, 비교한 내역은 <b>비교 이력</b>으로 남깁니다.</p>
+          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>카드 3개에서 스크랩(★) 앞 <b>비교 담기 아이콘</b>을 누릅니다</li><li>아래에서 올라온 비교 바에서 '비교하기'를 누릅니다</li><li>상단 '비교 이력'에 방금 비교가 남는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 아이콘 위치와 스타일을 스크랩 아이콘에 맞춥니다&#10;· 담기·빼기·최대 5개 규칙을 정합니다&#10;· 담으면 비교 바가 아래에서 올라오게 합니다&#10;· 비교할 항목을 나열하고 다른 칸은 색으로 표시합니다&#10;· 비교 이력을 메뉴로 남겨 다시 열어 보게 합니다"></span><pre class="has-tips">공고 카드마다 스크랩(★) 아이콘 바로 앞에 같은 스타일의 '비교 담기' 아이콘을 넣어 줘. 담으면 아이콘이 채워지고, 다시 누르면 빠지게 해줘.
+최대 5개까지 담고, 6번째를 누르면 '5개까지 비교할 수 있어요'라고 알려 줘.
+하나라도 담으면 화면 아래에서 비교 바가 올라와 담은 공고와 '비교하기' 버튼을 보여 주고, X를 누르면 빠지게 해줘. 다 빼면 비교 바는 내려가게 해줘.
+'비교하기'를 누르면 지원 분야·신청 대상·창업 단계·지역·접수 기간·마감까지 남은 날·지원 내용을 나란히 표로 보여 주고, 서로 다른 칸은 색으로 표시해줘.
+비교할 때마다 날짜와 공고 목록을 비교 이력으로 남기고, 상단 메뉴에 '비교 이력'을 추가해 최근 순으로 보여 줘. 이력을 누르면 그 비교표를 다시 열고, 하나씩 지울 수 있게 해줘.
+담은 공고와 비교 이력은 새로고침해도 남게 해줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
+          <h3 class="sub-title"><span class="sub-num">2.4</span>현황 대시보드와 할 일</h3>
+          <p class="desc">공고 현황, <b>내가 다음에 할 일</b>, 주간 브리핑을 '현황' 메뉴의 탭으로 봅니다.</p>
+          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>프롬프트를 보내고 '현황'에서 세 탭을 차례로 눌러 봅니다</li><li>공고 상세에서 기업을 골라 '안내 완료'를 누릅니다</li><li>'내 업무'에서 그 할 일이 사라지고 이번 주 숫자가 1 늘었는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 기존 '주간 브리핑' 메뉴를 '현황'으로 바꿔 메뉴가 겹치지 않게 합니다&#10;· 탭마다 보여 줄 차트·할 일·표를 구체적으로 적습니다&#10;· 할 일 3가지 기준을 정해 오늘 할 일을 먼저 보여 줍니다&#10;· 외부 라이브러리 없이 만들게 해 더블클릭으로 열리게 합니다&#10;· 마지막 줄에 확인할 방법을 적습니다"></span><pre class="has-tips">상단 메뉴의 '주간 브리핑'을 '현황'으로 바꾸고, 그 안을 탭 3개로 나눠 줘. 차트는 외부 라이브러리 없이 만들어 줘.
 
 공고 현황
-- 지역별 공고 수 막대, 지원 분야 비율, 마감 분포(이번 주 / 2주 안 / 그 이후)
+- 지역별 공고 수 막대, 지원 분야 비율, 마감 분포(이번 주 / 2주 안 / 그 이후)를 보여 줘.
 - 막대를 누르면 레이더에서 그 지역 공고만 보이게 해줘.
 
 내 업무
-- data 폴더의 work-log.json과 내가 누른 안내 완료 기록을 합쳐서 보여 줘.
-- 주별 안내 완료 건수, 기업별 안내 횟수, 분야별 안내 비중, 스크랩 대비 안내 비율
+- 맨 위에 '이번 주 안내 완료 n건'을 보여 주고, 그 아래에 내가 다음에 할 일을 마감이 가까운 순서로 정리해 줘.
+- 할 일은 세 가지야. 마감 7일 안인데 매칭 기업에 아직 안내하지 않은 공고, 기업을 골라 놓고 안내 완료를 안 누른 공고, 스크랩만 하고 안내하지 않은 공고.
+- 할 일마다 공고명, 남은 날짜, 해야 할 일을 한 줄로 보여 주고, 누르면 그 공고 상세로 가게 해줘.
 
 주간 브리핑
 - 이번 주 마감과 접수 중 공고를 표로 나누고, 이번 주 안내 완료 내역을 아래에 붙여 줘.
 - 인쇄 버튼을 두고, 인쇄할 때 표가 페이지 중간에서 잘리지 않게 해줘.
 
-안내 완료를 하나 더 누르면 '내 업무' 이번 주 막대가 1 늘어나는지 확인해 볼게.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
+공고 상세에서 기업을 골라 안내 완료를 누르면, '내 업무'에서 그 할 일이 사라지고 이번 주 안내 완료 숫자가 1 늘어나는지 확인해 볼게.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
           <details class="toggle extra-toggle"><summary>부가 기능 · 골라서 만듭니다 <small>11개</small></summary>
           <p class="opt-group">업무 편의</p>
           <details class="toggle option-toggle"><summary>[선택] 기업별 보기 · 기업을 고르면 맞는 공고만</summary><div class="prompt"><pre>입주기업 목록에서 기업을 하나 고르면, 그 기업에 맞는 공고만 마감이 빠른 순서로 보여 줘.
@@ -193,7 +194,7 @@ data/startup-programs.csv에 한 줄을 추가하고, data/data.js를 다시 만
             <div class="selfcheck">
             <label><input type="checkbox"> 기능 하나를 10분 안에 만들 크기로 나눌 수 있다</label>
             <label><input type="checkbox"> 요청에 확인 방법까지 담을 수 있다</label>
-            <label><input type="checkbox"> 검색·필터·공고 비교가 동작하는지 확인할 수 있다</label>
+            <label><input type="checkbox"> 검색·필터·공고 비교와 비교 이력이 동작하는지 확인할 수 있다</label>
             <label><input type="checkbox"> 입주기업 매칭과 안내 완료 기록을 남길 수 있다</label>
             <label><input type="checkbox"> 스킬이 무엇인지 말할 수 있다</label>
             </div>
