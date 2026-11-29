@@ -1400,3 +1400,6 @@
 /* 7교시 마지막 인사 */
 .lesson-page .closing-note { margin: 64px 0 -8px; padding: 0 20px; text-align: center; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; color: #2b2926; }
 @media (max-width: 640px) { .lesson-page .closing-note { margin-top: 44px; padding: 0 12px; font-size: 18px; } }
+/* 안내 문구 바로 아래 체크 목록: 줄 간격을 목록 줄 간격과 같게 */
+.lesson-page p.desc:has(+ ul.checks) { margin-bottom: 3px; }
+.lesson-page p.desc + ul.checks { margin-top: 3px; }
