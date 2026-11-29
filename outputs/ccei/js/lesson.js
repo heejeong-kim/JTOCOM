@@ -79,3 +79,19 @@ document.querySelectorAll('.prompt .copy').forEach((btn) => {
   const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { el.classList.add('is-play'); io.disconnect(); } }); }, { threshold: 0.3 });
   io.observe(el);
 })();
+
+/* 7교시 마무리 카드: 화면에 들어오면 한 번 등장 모션 */
+(() => {
+  const note = document.querySelector('.closing-note');
+  if (!note) return;
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { note.classList.add('is-in'); return; }
+  note.classList.add('motion-ready');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      note.classList.add('is-in');
+      io.disconnect();
+    });
+  }, { threshold: 0.35 });
+  io.observe(note);
+})();
