@@ -137,12 +137,12 @@
           <ul class="checks"><li>API를 쓰는 동안에는 index.html을 더블클릭하지 않고 <b>서버 주소</b>로 엽니다</li><li>인증키가 화면·채팅·공유 파일에 드러나지 않는지 함께 확인합니다</li></ul>
           </div>
           <h3 class="sub-title"><span class="sub-num">2.8</span>레이더에 우리 입주기업 넣어 보기</h3>
-          <p class="desc">가상 이름으로 입주기업 3곳을 레이더에 넣어 봅니다.</p>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>가상 기업명으로 3곳의 정보를 채웁니다</li><li>프롬프트를 보냅니다</li><li>추가한 기업에 맞는 공고 수를 확인합니다</li></ul><div class="prompt"><pre>레이더에 입주기업 3곳을 추가해줘.
-기업 1: <span class="prompt-placeholder">{가상 기업명 / 분야 / 창업 단계 / 지역 / 관심 키워드(; 로 구분)}</span>
-기업 2: <span class="prompt-placeholder">{가상 기업명 / 분야 / 창업 단계 / 지역 / 관심 키워드}</span>
-기업 3: <span class="prompt-placeholder">{가상 기업명 / 분야 / 창업 단계 / 지역 / 관심 키워드}</span>
-data/data.js의 입주기업에 추가하고(원본 CSV는 그대로 둬), 이 기업들에 맞는 공고가 몇 건인지 알려줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
+          <p class="desc">샘플 CSV의 입주기업 3곳을 레이더에 넣어 봅니다.</p>
+          <ul class="file-links"><li><a href="../data/new-startups.csv" download>new-startups.csv <small>샘플 입주기업 3곳</small></a></li></ul>
+          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>샘플 CSV를 내려받아 <b>data 폴더</b>에 넣습니다</li><li>프롬프트를 보냅니다</li><li>추가한 기업마다 맞는 공고 수를 확인합니다</li></ul><div class="prompt"><pre>data 폴더에 new-startups.csv(입주기업 3곳)를 넣었어.
+1. 이 3곳을 data/data.js의 입주기업에 추가해줘. 원본 CSV는 그대로 둬.
+2. 추가한 기업마다 맞는 공고가 몇 건인지 알려줘.
+3. 우리 기업으로 바꾸고 싶으면 CSV에서 어떤 칸을 고치면 되는지도 알려줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
           <aside class="callout tip"><b>핵심</b> 키워드·스크랩은 <b>로컬 스토리지</b>에 남기고, 마감은 <b>공휴일 파일</b>로 계산하고, 기록은 <b>JSON</b>으로 데이터를 담고 주고받습니다.</aside>
 
         </section>
