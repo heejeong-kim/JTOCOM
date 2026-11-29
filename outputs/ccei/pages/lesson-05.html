@@ -32,7 +32,7 @@
           </div>
           <div class="hero-goals">
             <h2><svg class="goal-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>이 시간이 끝나면</h2>
-            <ol><li>큰 요청을 기능 단위로 나눠 요청할 수 있다.</li><li>검색·마감 임박·비교·매칭 기능을 더한다.</li><li>현황 대시보드와 주간 브리핑을 만든다.</li></ol>
+            <ol><li>큰 요청을 기능 단위로 나눠 요청할 수 있다.</li><li>검색·비교·매칭 기능을 더한다.</li><li>현황 대시보드와 주간 브리핑을 만든다.</li></ol>
           </div>
         </div>
       </section>
@@ -106,22 +106,14 @@
 - 검색어, 고른 조건, 정렬은 새로고침해도 남게 해줘.
 
 상단 '접수 중' 카드를 누른 뒤 '실증'을 검색하고, 상세 필터에서 대전 + 사업화를 골랐을 때 결과 수가 맞는지 확인해 볼게.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          <h3 class="sub-title"><span class="sub-num">2.2</span>마감 임박 공고 <small class="lv lv-adv">빠르게 따라 하기</small></h3>
-          <p class="desc">접수 중인 공고 중 <b>마감이 가까운 것</b>을 레이더 <b>히어로 영역</b>에서 눈에 띄게 알려 줍니다.</p>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>프롬프트를 그대로 보냅니다</li><li>히어로 영역에 마감 임박 공고가 보이는지 봅니다</li><li>공고를 눌러 상세로, '모두 보기'로 목록이 좁혀지는지 확인합니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 히어로의 숫자 카드와 같은 모양으로 맞추게 합니다&#10;· 7일 안 마감 카드만 강조 색으로 눈에 띄게 합니다&#10;· 마감 빠른 3건과 D-day를 함께 보여 줍니다&#10;· 눌렀을 때와 공고가 없을 때까지 정합니다&#10;· 필요 없는 기능(메일·문자)은 빼 달라고 말합니다"></span><pre class="has-tips">레이더 첫 화면의 히어로 영역에 '마감 임박 공고'를 넣어 줘.
-히어로에 있는 숫자 카드(지원사업 공고 · 7일 안 마감 · 입주기업)와 같은 모양으로 맞추되, '7일 안 마감' 카드는 강조 색과 테두리로 눈에 띄게 해줘.
-그 옆에 접수 중인 공고 중 마감이 7일 안 남은 것을 마감이 빠른 순서로 3건까지 보여 주고, 공고마다 D-day를 붙여 줘.
-공고를 누르면 상세 화면으로, '모두 보기'를 누르면 목록이 마감 임박 공고로만 좁혀지게 해줘.
-마감 임박 공고가 없으면 '이번 주 마감 공고가 없어요'라고 보여 줘.
-메일이나 문자로 보내는 건 필요 없어.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          <h3 class="sub-title"><span class="sub-num">2.3</span>공고 비교 <small class="lv lv-adv">빠르게 따라 하기</small></h3>
+          <h3 class="sub-title"><span class="sub-num">2.2</span>공고 비교 <small class="lv lv-adv">빠르게 따라 하기</small></h3>
           <p class="desc">비슷한 공고 <b>2~3개를 나란히</b> 놓고 차이를 한눈에 봅니다.</p>
           <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>카드 2~3개에서 스크랩(★) 앞 <b>비교 담기 아이콘</b>을 누릅니다</li><li>아래 비교 바에서 '비교하기'를 누릅니다</li><li>서로 다른 칸이 색으로 표시되는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 아이콘 위치와 스타일을 스크랩 아이콘에 맞춥니다&#10;· 담기·빼기·최대 3개 규칙을 정합니다&#10;· 비교할 항목을 나열해 표로 나란히 봅니다&#10;· 다른 칸은 색으로 표시하고 새로고침해도 남게 합니다"></span><pre class="has-tips">공고 카드마다 '비교 담기'를 아이콘으로 넣어 줘. 위치는 스크랩(★) 아이콘 바로 앞이고, 크기·색·모양은 스크랩 아이콘과 같은 스타일로 맞춰 줘.
 마우스를 올리면 '비교 담기'가 뜨고, 담으면 스크랩처럼 아이콘이 채워져 담긴 걸 알 수 있게 하고, 다시 누르면 빠지게 해줘. 3개까지 담을 수 있게 하고, 담은 공고는 화면 아래 비교 바에 보여 줘.
 '비교하기'를 누르면 지원 분야·신청 대상·창업 단계·지역·접수 기간·마감까지 남은 날·지원 내용을 나란히 표로 보여 줘.
 공고마다 서로 다른 칸은 색으로 표시하고, 비교 바에서 X를 누르면 빠지게 해줘.
 담은 공고는 새로고침해도 남게 해줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          <h3 class="sub-title"><span class="sub-num">2.4</span>입주기업 매칭과 안내 완료 기록</h3>
+          <h3 class="sub-title"><span class="sub-num">2.3</span>입주기업 매칭과 안내 완료 기록</h3>
           <p class="desc">공고에 맞는 입주기업을 <b>선택</b>해 안내 문구를 준비하고, 실제로 안내한 기업만 <b>완료</b>로 남깁니다.</p>
           <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>'대전 AI 서비스 실증 지원'을 눌러 맞는 기업과 이유를 봅니다</li><li>두 번째 기업을 눌러 아래 이름과 안내 문구가 바뀌는지 보고 '안내 완료'를 누릅니다</li><li>새로고침해도 완료 표시와 날짜가 남는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 맞는 기준(지역·창업 단계·관심 키워드)을 정해 줍니다&#10;· 맞는 이유를 한 줄씩 붙여 확인하기 쉽게 합니다&#10;· 기업을 눌러 선택하면 아래 안내 영역이 그 기업 기준으로 바뀝니다&#10;· 선택한 기업 이름을 맨 위에 보여 줘 잘못 보낼 일을 줄입니다&#10;· 완료로 치는 경우와 아닌 경우를 분명히 합니다"></span><pre class="has-tips">공고 상세 화면에 이 공고에 맞는 입주기업을 보여 줘.
 지역·창업 단계·관심 키워드가 맞는 기업만 고르고, 왜 맞는지 이유도 한 줄씩 붙여 줘.
@@ -129,7 +121,7 @@
 아래 안내 영역 맨 위에 '선택한 기업: 기업명'을 보여 주고, 안내 문구·메모·'안내 완료' 버튼은 선택한 기업 기준으로 바뀌게 해줘.
 안내 문구는 기업명과 분야가 들어간 상태로 나오고, 바로 고쳐 쓸 수 있게 해줘.
 '안내 완료'를 누르면 그 공고와 기업에 안내 완료와 날짜가 저장되게 해줘. 한 번 더 누르면 취소되고, 문구를 복사만 한 건 완료로 치지 말아줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          <h3 class="sub-title"><span class="sub-num">2.5</span>현황 대시보드와 주간 브리핑</h3>
+          <h3 class="sub-title"><span class="sub-num">2.4</span>현황 대시보드와 주간 브리핑</h3>
           <p class="desc">공고 현황, <b>내 업무 실적</b>, 주간 브리핑을 한 화면의 탭으로 봅니다.</p>
           <ul class="file-links"><li><a href="../data/work-log.json" download>work-log.json <small>가상 업무 기록 4주치</small></a></li></ul>
           <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>work-log.json을 <b>data 폴더</b>에 넣고 프롬프트를 보냅니다</li><li>'현황'에서 세 탭을 차례로 눌러 봅니다</li><li>'주간 브리핑' 탭에서 인쇄 미리보기로 표가 잘리지 않는지 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· 현황 메뉴를 탭 3개(공고 현황·내 업무·주간 브리핑)로 나눕니다&#10;· 탭마다 보여 줄 차트와 표를 구체적으로 적습니다&#10;· 외부 라이브러리 없이 만들게 해 더블클릭으로 열리게 합니다&#10;· 마지막 줄에 확인할 방법을 적습니다"></span><pre class="has-tips">상단 메뉴에 '현황'을 추가하고, 탭 3개로 나눠 줘. 차트는 외부 라이브러리 없이 만들어줘.
@@ -178,7 +170,7 @@
 어두운 테마에서도 D-day와 배지 색이 잘 보이는지 확인해 볼게.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></details>
           </details>
           <div class="demo-block">
-          <h3 class="sub-title"><span class="sub-num">2.6</span>스킬 이해하고 만들기 <small class="lv lv-demo">강사 시연</small></h3>
+          <h3 class="sub-title"><span class="sub-num">2.5</span>스킬 이해하고 만들기 <small class="lv lv-demo">강사 시연</small></h3>
           <p class="desc">자주 하는 절차를 <b>스킬(Skill)</b>로 묶어 두면 Codex가 필요할 때 꺼내 씁니다.</p>
           <div class="kgrid three rows-align" style="--r:6"><article class="kcard"><span class="kcard-tag">개념</span><h4>스킬이란</h4><p class="kcard-role">절차를 담은 폴더 하나</p><dl><div><dt>구성</dt><dd>지시문(SKILL.md)과 필요하면 참고 자료·스크립트</dd></div><div><dt>읽기</dt><dd>평소엔 이름과 설명만 보고, 쓸 때 전체를 읽음</dd></div><div><dt>차이</dt><dd>AGENTS.md는 늘 지키는 규칙, 스킬은 필요할 때 꺼내는 절차</dd></div></dl></article><article class="kcard"><span class="kcard-tag">Codex가 쓰는 경우</span><h4>알아서 골라 씁니다</h4><p class="kcard-role">이미 들어 있는 스킬도 있습니다</p><dl><div><dt>기본</dt><dd>스킬 만들기(skill-creator)처럼 Codex에 들어 있는 스킬</dd></div><div><dt>자동</dt><dd>요청이 스킬 설명과 맞으면 Codex가 스스로 골라 씀</dd></div><div><dt>부르기</dt><dd>입력창에 <b>@</b>를 쓰고 스킬 이름을 골라 씀</dd></div></dl></article><article class="kcard kcard-main"><span class="kcard-tag">내가 만드는 방법</span><h4>말로 만들거나 직접 씁니다</h4><p class="kcard-role">이 프로젝트에서만 쓰는 스킬</p><dl><div><dt>말로</dt><dd><b>@skill-creator</b>에게 원하는 절차를 설명</dd></div><div><dt>직접</dt><dd><b>.agents/skills/이름/SKILL.md</b>에 이름·설명·지시문</dd></div><div><dt>적용</dt><dd>만든 뒤 Codex를 다시 시작하면 목록에 나타남</dd></div></dl></article></div>
           <div class="prompt-flow"><ul class="prompt-steps" aria-label="시연 순서"><li><b>@skill-creator</b>로 시작해 프롬프트를 보냅니다</li><li>Codex가 묻는 질문에 답해 스킬을 완성합니다</li><li>Codex를 다시 시작하고 <b>새 공고:</b> 한 줄로 불러 봅니다</li></ul><div class="prompt"><span class="tip-q prompt-tip" tabindex="0" role="button" aria-label="이 프롬프트 설명 보기" data-tip="이 프롬프트는 이렇게 짜여 있습니다&#10;· @skill-creator로 스킬 만들기를 부릅니다&#10;· 스킬 이름과 언제 부르는지(새 공고:)를 정합니다&#10;· 스킬이 할 일(CSV 추가·data.js·매칭 수 안내)을 순서대로 적습니다&#10;· 지시문만으로 만들고, 부르는 법까지 알려 받습니다"></span><pre class="has-tips">@skill-creator
@@ -202,7 +194,7 @@ data/startup-programs.csv에 한 줄을 추가하고, data/data.js를 다시 만
             <div class="selfcheck">
             <label><input type="checkbox"> 기능 하나를 10분 안에 만들 크기로 나눌 수 있다</label>
             <label><input type="checkbox"> 요청에 확인 방법까지 담을 수 있다</label>
-            <label><input type="checkbox"> 검색·필터·마감 임박·공고 비교가 동작하는지 확인할 수 있다</label>
+            <label><input type="checkbox"> 검색·필터·공고 비교가 동작하는지 확인할 수 있다</label>
             <label><input type="checkbox"> 입주기업 매칭과 안내 완료 기록을 남길 수 있다</label>
             <label><input type="checkbox"> 스킬이 무엇인지 말할 수 있다</label>
             </div>
