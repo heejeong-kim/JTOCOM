@@ -1496,3 +1496,7 @@
 /* 5교시 2번 시간 부족 시 안내 */
 .lesson-page p.desc + p.time-note { margin-top: -6px; }
 .lesson-page p.time-note { margin: 0 0 22px; font-size: 14.5px; font-weight: 600; color: #9a4f35; }
+
+/* 결과 예시 안 캡처 간격 */
+.lesson-page .answer-body figure.shot + p.answer-lead { margin-top: 16px; }
+.lesson-page .answer-body .shot.shot-narrow, .shot.shot-narrow { max-width: 340px; }
