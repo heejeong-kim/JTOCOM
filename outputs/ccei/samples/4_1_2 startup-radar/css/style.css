@@ -120,3 +120,17 @@ p{margin:6px 0}.muted{color:var(--muted);font-size:.92rem}
 .footer p{width:100%;margin:0;color:var(--muted);font-size:.82rem}
 @media(max-width:640px){.container{padding-left:18px;padding-right:18px}.hero-inner{padding-top:32px;padding-bottom:36px}.hero-sub h1{font-size:1.6rem}}
 @media(max-width:640px){.stat{padding:12px}.stat span{display:block;white-space:nowrap;font-size:.76rem}}
+/* 지역 배지(테두리 + 위치 아이콘)와 지원 분야 배지(분야별 색) */
+.tag.region{gap:4px;background:transparent;border:1px solid #cfd8d1;color:#3e4a43}
+.tag.region svg{width:13px;height:13px;color:var(--accent)}
+.tag.cat{border-color:transparent}
+.tag.c-biz{background:#e2f4ec;color:#0b7d5c}
+.tag.c-tech{background:#ece8fb;color:#5b3fc4}
+.tag.c-mentor{background:#fdf1d8;color:#9a5f00}
+.tag.c-space{background:#def3f4;color:#14707a}
+.tag.c-event{background:#fbe7ef;color:#b0306a}
+.tag.c-global{background:#e4effb;color:#25609e}
+.tag.c-people{background:#f8e9df;color:#a24d1d}
+.hero-sub .tag.region{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22);color:#e4eee8}
+.hero-sub .tag.region svg{color:#6ee7b7}
+.hero-sub .tag.cat{border:0}
