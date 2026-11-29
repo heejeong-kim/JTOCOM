@@ -1449,3 +1449,7 @@
   .lesson-page .lesson-inner.lesson-body, .lesson-page .lesson-inner.hero-grid { padding-right: 118px; }   /* 오른쪽 48px + 버튼 54px + 간격 16px */
   .lesson-page .toc-float.dock, .lesson-page .to-top { right: calc(max(0px, (100vw - 1600px) / 2) + 48px); }
 }
+
+.lesson-page .option-toggle .opt-link { margin: 4px 0 14px; }
+.lesson-page .option-toggle .opt-link { display: flex; justify-content: flex-start; }
+.lesson-page #design-system { scroll-margin-top: 110px; }
