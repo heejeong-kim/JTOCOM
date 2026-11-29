@@ -1381,3 +1381,13 @@
 .lesson-page .lesson-body > .block > h2 + .mini-title.group-title { margin-top: 8px !important; }
 .lesson-page .lesson-body > .block > .opt-group { margin: 18px 0 8px 44px !important; }
 @media (max-width: 700px) { .lesson-page .lesson-body > .block > .opt-group { margin-left: 0 !important; } }
+
+/* 5교시 부가 기능 묶음 토글 */
+.lesson-page .lesson-body > .block > details.toggle.extra-toggle { margin: 30px 0 4px 44px; border: 1.5px solid #ead2c5; background: #fff; }
+.lesson-page details.toggle.extra-toggle > summary { font-size: 15px; font-weight: 800; color: var(--accent-dark); }
+.lesson-page details.toggle.extra-toggle > summary small { margin-left: 6px; font-size: 12.5px; font-weight: 700; color: #8a8580; }
+.lesson-page details.toggle.extra-toggle > .opt-group { margin: 16px 0 8px !important; }
+.lesson-page details.toggle.extra-toggle > .opt-group:first-of-type { margin-top: 4px !important; }
+.lesson-page details.toggle.extra-toggle > details.option-toggle { margin-top: 10px; }
+.lesson-page details.toggle.extra-toggle > .opt-group + details.option-toggle { margin-top: 0; }
+@media (max-width: 700px) { .lesson-page .lesson-body > .block > details.toggle.extra-toggle { margin-left: 0; } }
