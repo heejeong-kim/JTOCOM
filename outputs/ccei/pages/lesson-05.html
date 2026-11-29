@@ -32,7 +32,7 @@
           </div>
           <div class="hero-goals">
             <h2><svg class="goal-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>이 시간이 끝나면</h2>
-            <ol><li>큰 요청을 기능 단위로 나누고, 확인 방법까지 담아 요청할 수 있다.</li><li>함께 만드는 창업 지원사업 레이더에 통합 검색·마감 임박·공고 비교·입주기업 매칭과 안내 완료 기록을 차례로 더한다.</li><li>공고 현황·내 업무 실적·주간 브리핑을 한 화면에서 보는 현황 대시보드를 만든다.</li><li>안내 완료 기록을 구글 시트에 저장하고, 데이터베이스 저장 과정을 함께 본다.</li></ol>
+            <ol><li>큰 요청을 기능 단위로 나누고, 확인 방법까지 담아 요청할 수 있다.</li><li>함께 만드는 창업 지원사업 레이더에 통합 검색·마감 임박·공고 비교·입주기업 매칭과 안내 완료 기록을 차례로 더한다.</li><li>공고 현황·내 업무 실적·주간 브리핑을 한 화면에서 보는 현황 대시보드를 만든다.</li></ol>
           </div>
         </div>
       </section>
@@ -41,7 +41,7 @@
       <nav class="toc-float dock" aria-label="교안 목차">
       <div class="toc-panel" id="toc-panel" hidden>
       <p>목차</p>
-      <ol><li><a href="#sec-1">기능 단위로 나누기</a></li><li><a href="#sec-2">핵심 기능과 부가 기능 추가</a></li><li><a href="#sec-3">데이터 저장하기</a></li></ol>
+      <ol><li><a href="#sec-1">기능 단위로 나누기</a></li><li><a href="#sec-2">핵심 기능과 부가 기능 추가</a></li></ol>
       </div>
       <div class="toc-panel lesson-panel" id="lesson-panel" hidden>
       <p>교시 이동</p>
@@ -178,34 +178,6 @@ data/startup-programs.csv에 한 줄을 추가하고, data/data.js를 다시 만
 스크립트 없이 지시문만으로 만들어 주고, 다 되면 어떻게 부르는지 알려줘.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
           </div>
           <aside class="callout tip"><b>핵심</b> 핵심 기능부터 <b>요청 → 확인</b>을 반복하고, 부가 기능은 시간과 필요에 맞게 골라 더합니다.</aside>
-
-        </section>
-
-        <section id="sec-3" class="block">
-          <span class="block-step bs-together">함께 실습</span>
-          <h2>데이터 저장하기</h2>
-          <h3 class="sub-title"><span class="sub-num">3.1</span>구글 시트로 저장하기</h3>
-          <p class="desc">팀이 함께 보는 표가 필요하면 안내 완료 기록을 <b>구글 시트(Google Sheets)</b>에 쌓습니다.</p>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>프롬프트를 보내고 <b>Code.gs</b>와 배포 순서를 받습니다</li><li>구글 시트 &gt; 확장 프로그램 &gt; <b>Apps Script</b>에 붙여 넣고 웹 앱으로 배포합니다</li><li>웹 앱 주소를 <b>config.js</b>에 넣고 '안내 완료'를 눌러 시트에 한 줄이 생기는지 봅니다</li></ul><div class="prompt"><pre>안내 완료 기록을 구글 시트에도 저장되게 해줘. 팀원들이 시트에서 같이 볼 거야.
-- 구글 시트의 Apps Script에 붙여 넣을 코드(Code.gs)를 만들어 주고, 시트 첫 줄은 날짜·공고명·기업명·담당자로 해줘.
-- 웹 앱으로 배포하는 순서를 처음 하는 사람도 따라 할 수 있게 번호로 알려 줘.
-- 배포하고 받은 웹 앱 주소는 내가 config.js에 넣을게. 주소가 없으면 지금처럼 브라우저에만 저장되게 해줘.
-- 저장되면 '시트에 저장됨'을, 실패하면 이유를 화면에 짧게 보여 줘.
-
-'안내 완료'를 눌렀을 때 시트에 한 줄이 생기는지 확인해 볼게.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          <div class="demo-block">
-          <h3 class="sub-title"><span class="sub-num">3.2</span>데이터베이스로 저장하기 <small class="lv lv-demo">강사 시연</small></h3>
-          <p class="desc">여러 사람이 동시에 쓰고 기록이 계속 쌓이면 <b>데이터베이스(Database)</b>에 저장합니다.</p>
-          <div class="prompt-flow"><ul class="prompt-steps" aria-label="프롬프트 보내기 전후"><li>Supabase에서 새 프로젝트를 만들고 프롬프트를 보냅니다</li><li>받은 SQL을 <b>SQL Editor</b>에서 실행하고, 주소와 공개용 키를 <b>config.js</b>에 넣습니다</li><li>'안내 완료'를 누르고 <b>Table Editor</b>에 한 줄이 생기는지 봅니다</li></ul><div class="prompt"><pre>안내 완료 기록을 Supabase 데이터베이스에 저장되게 바꿔줘.
-- guidance_logs 테이블을 만드는 SQL을 주고, 칸은 번호·날짜·공고명·기업명·담당자로 해줘.
-- 행 수준 보안(RLS)을 켜고 읽기·쓰기 규칙도 같이 만들어 줘.
-- 화면 코드에는 공개용 키(anon key)만 쓰고, 서비스 키(service_role key)는 절대 넣지 마.
-- 프로젝트 주소와 공개용 키는 config.js에 따로 두고, 이 파일은 .gitignore에 넣어 줘.
-- '현황' 탭의 내 업무 실적도 데이터베이스 기록으로 보여 주고, 연결이 안 되면 지금처럼 브라우저 저장으로 돌아가게 해줘.
-
-'안내 완료'를 눌렀을 때 Table Editor에 한 줄이 생기는지 확인해 볼게.</pre><button type="button" class="copy" aria-label="프롬프트 복사" title="복사"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
-          </div>
-          <aside class="callout tip"><b>핵심</b> 혼자 쓰면 <b>브라우저</b>, 팀이 같이 보면 <b>구글 시트</b>, 여러 사람이 쓰고 기록이 쌓이면 <b>데이터베이스</b>에 저장합니다.</aside>
 
         </section>
 
