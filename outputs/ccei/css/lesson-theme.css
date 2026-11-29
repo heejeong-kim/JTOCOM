@@ -1375,3 +1375,9 @@
 @media (min-width: 1201px) {
   .lesson-page .req-flow::after { content: "이렇게 요청합니다: 4가지를 담아, 기능 하나씩, 실제 문장으로"; }
 }
+.lesson-page .opt-group { margin: 18px 0 8px !important; color: var(--accent-dark); font-size: 13.5px; font-weight: 800; }
+.lesson-page .opt-group + details.option-toggle { margin-top: 0; }
+.lesson-page .lesson-body > .block > .mini-title.group-title { margin: 30px 0 4px !important; padding: 10px 14px; border-radius: 10px; background: #f6ece6; font-size: 15px; }
+.lesson-page .lesson-body > .block > h2 + .mini-title.group-title { margin-top: 8px !important; }
+.lesson-page .lesson-body > .block > .opt-group { margin: 18px 0 8px 44px !important; }
+@media (max-width: 700px) { .lesson-page .lesson-body > .block > .opt-group { margin-left: 0 !important; } }
