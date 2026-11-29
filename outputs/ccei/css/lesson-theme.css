@@ -1445,3 +1445,9 @@
 .lesson-page .answer-example.prd-practice .answer-table tbody td { border-top-color: #edf1ea; }
 .lesson-page .answer-example.prd-practice .sec-row th { background: #eef3eb; color: #4c6046; }
 .lesson-page .answer-example .folder-map { margin-top: 12px; }
+
+/* PC: 플로팅 버튼을 콘텐츠 카드 오른쪽 끝 바로 옆에 붙임 (전체 교안 공통) */
+@media (min-width: 901px) {
+  .lesson-page .lesson-inner.lesson-body, .lesson-page .lesson-inner.hero-grid { padding-right: 118px; }   /* 오른쪽 48px + 버튼 54px + 간격 16px */
+  .lesson-page .toc-float.dock, .lesson-page .to-top { right: calc(max(0px, (100vw - 1600px) / 2) + 48px); }
+}
