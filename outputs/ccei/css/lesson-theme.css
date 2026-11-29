@@ -1353,3 +1353,22 @@
 .lesson-page details.option-toggle + details.option-toggle { margin-top: 8px; }
 .lesson-page details.option-toggle > .prompt { margin-top: 10px; }
 .lesson-page .lesson-body > .block > .demo-block { margin-top: 36px; }
+/* 5교시 1.1: 아쉬운 예는 회색, 좋은 예 → 담을 4가지 → 예시는 하나의 흐름 */
+.lesson-page .req-flow { position: relative; margin-top: 44px; }
+.lesson-page .req-flow > .kcard.is-weak { background: #f4f3f1; border-color: #e2dfda; box-shadow: none; }
+.lesson-page .req-flow > .kcard.is-weak h4, .lesson-page .req-flow > .kcard.is-weak dd { color: #8a857e; }
+.lesson-page .req-flow > .kcard.is-weak dt { color: #a39e97; }
+.lesson-page .req-flow > .kcard.is-weak .kcard-tag { background: #e6e3de; color: #7a756e; }
+.lesson-page .req-flow > .kcard.is-flow { position: relative; background: #fffaf6; border-color: #e3b8a3; }
+.lesson-page .req-flow > .kcard.is-flow .kcard-tag { background: #f6e2d7; color: #9a4f35; }
+@media (min-width: 1201px) {
+  /* 흐름 화살표와 묶음 표시 */
+  .lesson-page .req-flow > .kcard.is-flow + .kcard.is-flow::before { content: ""; position: absolute; left: -14px; top: 50%; width: 14px; height: 14px; margin-top: -7px; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center/10px no-repeat; border-radius: 50%; z-index: 1; transform: translateX(-50%) translateX(7px); }
+  .lesson-page .req-flow::after { content: "이렇게 요청합니다 · 하나씩 → 4가지 담기 → 실제 문장"; position: absolute; left: calc((100% - 42px) / 4 + 14px); right: 0; top: -30px; padding-top: 0; border-top: 2px solid #e3b8a3; color: #9a4f35; font-size: 13px; font-weight: 700; line-height: 1; padding: 8px 0 0; text-align: center; }
+}
+@media (max-width: 1200px) {
+  .lesson-page .req-flow { margin-top: 16px; }
+}
+@media (min-width: 1201px) {
+  .lesson-page .req-flow::after { content: "이렇게 요청합니다: 하나씩 나누고, 4가지를 담아, 실제 문장으로"; top: -36px; padding: 0 0 8px; border-top: 0; border-bottom: 2px solid #e3b8a3; }
+}
