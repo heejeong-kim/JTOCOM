@@ -23,7 +23,7 @@ const LECTURES = [
            { label:'웹프로젝트 실습', url:'https://heejeong-kim.github.io/web-project-practice-2026/' }] },
   { name:'미라클평생교육원 로봇·피지컬AI 특화 2027 온라인 직무 콘텐츠', period:'2026.12', target:'기업', org:'',
     summary:'로봇 운영·도입 실무와 생성형 AI 활용 등 재직자 대상 온라인 직무 콘텐츠 5개 과정(M11~M15, 과정당 20차시) 커리큘럼을 설계했습니다.', thumb:'outputs/202612_miracle/asset/thumb/c01.webp',
-    links:[{ label:'커리큘럼', url:'outputs/202612_miracle/index.html' }] },
+    links:[{ label:'강의교안', url:'outputs/202612_miracle/index.html' }] },
   { name:'대전창조경제혁신센터 실무 중심 바이브코딩 교육', period:'2026.12', target:'공공기관', org:'',
     summary:'임직원을 대상으로 OpenAI Codex를 활용해 실무 문제를 정의하고 작동하는 웹 서비스로 만드는 바이브코딩 실습 교육(8시간)을 진행했습니다.', thumb:'outputs/20261211_ccei/assets/thumb/c01.webp',
     links:[{ label:'강의교안', url:'outputs/20261211_ccei/index.html' }] },

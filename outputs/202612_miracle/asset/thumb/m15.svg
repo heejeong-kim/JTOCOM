@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#082a3a"/><stop offset="1" stop-color="#0b4f5c"/></linearGradient>
-<radialGradient id="gl" cx=".72" cy=".38" r=".6"><stop offset="0" stop-color="#ffc94d" stop-opacity=".55"/><stop offset="1" stop-color="#ffc94d" stop-opacity="0"/></radialGradient>
-<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern></defs>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1b19"/><stop offset="1" stop-color="#2b2925"/></linearGradient>
+<radialGradient id="gl" cx=".72" cy=".38" r=".6"><stop offset="0" stop-color="#e9b949" stop-opacity=".55"/><stop offset="1" stop-color="#e9b949" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".07"/></pattern></defs>
 <rect width="640" height="360" fill="url(#bg)"/><rect width="640" height="360" fill="url(#grid)"/><rect width="640" height="360" fill="url(#gl)"/>
-<text x="36" y="62" font-family="IBM Plex Sans KR,Pretendard,sans-serif" font-size="30" font-weight="800" fill="#fff" fill-opacity=".92">M15</text>
-<rect x="36" y="76" width="34" height="4" rx="2" fill="#ffc94d"/>
+<text x="36" y="62" font-family="IBM Plex Mono,monospace" font-size="26" font-weight="600" fill="#fff" fill-opacity=".92">M15</text>
+<rect x="36" y="76" width="34" height="4" rx="2" fill="#e9b949"/>
 <g transform="translate(300 60)">
 <rect x="0" y="0" width="160" height="200" rx="14" fill="#fff" fill-opacity=".92"/>
-<g fill="#0b2556" fill-opacity=".18"><rect x="0" y="0" width="160" height="36" rx="14"/></g>
-<g stroke="#0b2556" stroke-opacity=".18" stroke-width="2"><path d="M0 76H160M0 116H160M0 156H160M80 36V200"/></g>
-<g fill="#0b2556" fill-opacity=".5"><rect x="14" y="52" width="50" height="10" rx="5"/><rect x="94" y="52" width="40" height="10" rx="5"/><rect x="14" y="92" width="44" height="10" rx="5"/><rect x="94" y="92" width="52" height="10" rx="5"/><rect x="14" y="132" width="50" height="10" rx="5"/><rect x="94" y="132" width="34" height="10" rx="5"/></g>
+<g fill="#1c1b19" fill-opacity=".18"><rect x="0" y="0" width="160" height="36" rx="14"/></g>
+<g stroke="#1c1b19" stroke-opacity=".18" stroke-width="2"><path d="M0 76H160M0 116H160M0 156H160M80 36V200"/></g>
+<g fill="#1c1b19" fill-opacity=".5"><rect x="14" y="52" width="50" height="10" rx="5"/><rect x="94" y="52" width="40" height="10" rx="5"/><rect x="14" y="92" width="44" height="10" rx="5"/><rect x="94" y="92" width="52" height="10" rx="5"/><rect x="14" y="132" width="50" height="10" rx="5"/><rect x="94" y="132" width="34" height="10" rx="5"/></g>
 <g transform="translate(180 40)">
 <rect x="0" y="0" width="140" height="200" rx="14" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".3"/>
-<rect x="20" y="120" width="22" height="60" rx="5" fill="#7fb2ff"/><rect x="52" y="90" width="22" height="90" rx="5" fill="#5ad1b5"/><rect x="84" y="56" width="22" height="124" rx="5" fill="#ffc94d"/>
+<rect x="20" y="120" width="22" height="60" rx="5" fill="#ff8a5c"/><rect x="52" y="90" width="22" height="90" rx="5" fill="#9fc2a4"/><rect x="84" y="56" width="22" height="124" rx="5" fill="#e9b949"/>
 <path d="M20 100 L64 70 L96 40 L122 24" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="122" cy="24" r="7" fill="#fff"/>
 </g></g>
 </svg>
