@@ -1,26 +1,31 @@
 // 강의교안 비밀번호 잠금
 // - index.html의 강의교안 링크(.agenda-link)를 누르면 비밀번호 입력창을 띄움
-// - 비밀번호 원문 대신 SHA-256 해시값만 코드에 저장함
+// - 교안 본문은 AES-GCM으로 암호화되어 있고, 비밀번호 원문·해시는 코드에 없음
+// - 아래 CHECK는 내용이 없는 확인용 암호문으로, 복호화가 되면 맞는 비밀번호로 판단함
 // - 한 번 통과하면 브라우저 탭을 닫기 전까지(sessionStorage) 다시 묻지 않음
-// - 교안 페이지로 직접 들어온 경우 ?lesson=파일명 으로 돌아와 입력창을 띄움
 (() => {
-  const PASSWORD_HASH = 'e36922a9d41a8032d3ffbc3d62cf49f143d1b7b9228272bc8bc5f52921050136';
-  const STORAGE_KEY = 'ccei-lesson-unlocked';
+  const CHECK = {"salt":"ZObZOIJxKNiEv2Md5XZ+YQ==","iv":"OKigjXtZvuVBWw7z","iter":210000,"data":"aIoGynkZyjjRrO3eLSzw3RcP"};
+  const STORAGE_KEY = 'ccei-lesson-pw';
 
   const links = document.querySelectorAll('.agenda-link');
   if (!links.length) return;
 
   const isUnlocked = () => {
-    try { return sessionStorage.getItem(STORAGE_KEY) === PASSWORD_HASH; } catch (e) { return false; }
+    try { return !!sessionStorage.getItem(STORAGE_KEY); } catch (e) { return false; }
   };
-  const saveUnlock = () => {
-    try { sessionStorage.setItem(STORAGE_KEY, PASSWORD_HASH); } catch (e) { /* 저장 불가 환경은 무시 */ }
+  const saveUnlock = (pw) => {
+    try { sessionStorage.setItem(STORAGE_KEY, pw); } catch (e) { /* 저장 불가 환경은 무시 */ }
   };
 
-  // 문자열 → SHA-256 16진수 문자열
-  const sha256 = async (text) => {
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-    return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  // 비밀번호로 확인용 암호문 복호화 → 성공하면 true
+  const decode = (s) => Uint8Array.from(atob(s), (ch) => ch.charCodeAt(0));
+  const verify = async (pw) => {
+    try {
+      const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: decode(CHECK.salt), iterations: CHECK.iter, hash: 'SHA-256' }, material, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      await crypto.subtle.decrypt({ name: 'AES-GCM', iv: decode(CHECK.iv) }, key, decode(CHECK.data));
+      return true;
+    } catch (e) { return false; }
   };
 
   // 스타일 주입 (기존 CSS 변수 사용)
@@ -53,7 +58,7 @@
     <form class="gate-dialog" role="dialog" aria-modal="true" aria-labelledby="gate-title" novalidate>
       <span class="gate-kicker">LOCKED</span>
       <h3 id="gate-title">강의교안 비밀번호</h3>
-      <p class="gate-desc">교육 참여자에게 안내된 비밀번호를 입력해 주세요.</p>
+      <p class="gate-desc">이 교안은 비밀번호를 입력해야 열람할 수 있습니다.</p>
       <span class="gate-target"></span>
       <input type="password" name="password" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호" required>
       <p class="gate-status" aria-live="polite"></p>
@@ -102,9 +107,8 @@
     submit.disabled = true;
     try {
       if (!window.crypto || !crypto.subtle) throw new Error('unsupported');
-      const hash = await sha256(input.value.trim());
-      if (hash === PASSWORD_HASH) {
-        saveUnlock();
+      if (await verify(input.value.trim())) {
+        saveUnlock(input.value.trim());
         window.location.href = pendingHref;
         return;
       }
