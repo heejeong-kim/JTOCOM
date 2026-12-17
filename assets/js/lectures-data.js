@@ -20,11 +20,11 @@ const LECTURES = [
   { name:'숭의여자대학교 IT소프트웨어융합과 겸임교수', period:'2024.01~현재', target:'대학', org:'', featured:true,
     summary:'생성형 AI·데이터 리터러시, 데이터 분석·시각화, 생성형 AI 웹툰 제작, 융합 콘텐츠 제작을 가르치고 있습니다.', thumb:'',
     links:[{ label:'숭의여자대학교', url:'https://www.sewu.ac.kr/' }] },
-  { name:'2027년 1학기 동양미래대학교 UIUX(Fit.AI)', period:'2027.03~06', target:'대학', org:'',
+  { name:'2027년 1학기 동양미래대학교 UIUX(Fit.AI)', period:'2027년 1학기', target:'대학', org:'',
     summary:'동양미래대학교 컴퓨터공학부에서 AI를 활용해 앱·웹 서비스의 UIUX를 기획하고 설계하는 수업을 진행합니다.', thumb:'assets/images/edu/dongyang-uiux-fitai-2027-1.webp' },
-  { name:'2027년 1학기 숭의여자대학교 AI와 디지털 리터러시', period:'2027.03~06', target:'대학', org:'',
+  { name:'2027년 1학기 숭의여자대학교 AI와 디지털 리터러시', period:'2027년 1학기', target:'대학', org:'',
     summary:'숭의여자대학교 IT소프트웨어융합과에서 AI를 이해하고 디지털 정보를 판단하는 역량을 기르는 AI와 디지털 리터러시 수업을 진행합니다.', thumb:'assets/images/edu/sewu-ai-digital-literacy-2027-1.webp' },
-  { name:'2027년 1학기 숭의여자대학교 융합 콘텐츠', period:'2027.03~06', target:'대학', org:'',
+  { name:'2027년 1학기 숭의여자대학교 융합 콘텐츠', period:'2027년 1학기', target:'대학', org:'',
     summary:'숭의여자대학교 IT소프트웨어융합과에서 생성형 AI를 활용한 융합 콘텐츠 제작 수업을 진행합니다.', thumb:'assets/images/edu/sewu-convergent-2027-1.webp' },
   { name:'미라클평생교육원 피지컬AI·로봇 직무 온라인 콘텐츠', period:'2026.12', target:'기업', org:'',
     summary:'재직자를 대상으로 피지컬 로봇 도입·운영, 사람·로봇 협업 설계, 로봇 데이터 보안을 다루는 온라인 직무 콘텐츠 3개 과정(과정당 19차시)을 촬영 강의로 진행했습니다.', thumb:'outputs/202612_miracle_robot/assets/thumb/cover.webp',
@@ -111,7 +111,8 @@ const LECTURES = [
 { let n = 0; LECTURES.forEach(l => { if (l.thumb) { if (l.keepSlot) n++; return; } n++; l.thumb = 'assets/p' + n + '.png'; }); }
 
 /* 기간 문자열 → 정렬용 숫자 (예: '2026.08~09' → 202608, '2026' → 202600) */
-const lectureStartKey = p => { const m = String(p||'').match(/(\d{4})(?:\.\s*(\d{1,2}))?/); return m ? (+m[1])*100 + (+(m[2]||0)) : 0; };
+/* '2027년 1학기' 형식은 1학기=3월, 2학기=9월 시작으로 계산 */
+const lectureStartKey = p => { const t = String(p||'').match(/(\d{4})년\s*([12])학기/); if (t) return (+t[1])*100 + (t[2]==='1' ? 3 : 9); const m = String(p||'').match(/(\d{4})(?:\.\s*(\d{1,2}))?/); return m ? (+m[1])*100 + (+(m[2]||0)) : 0; };
 /* 최신순 정렬된 사본 반환 (시작일이 같으면 배열 순서 유지) */
 const latestLectures = (count = 8) => LECTURES.map((l,i) => ({ l, i }))
   .sort((a,b) => lectureStartKey(b.l.period) - lectureStartKey(a.l.period) || a.i - b.i)
