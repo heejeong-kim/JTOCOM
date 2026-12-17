@@ -42,7 +42,7 @@ const LECTURES = [
     summary:'기관 업무에 생성형 AI를 적용하는 AI 활용·업무자동화 실습 교육(4시간)을 진행했습니다.', thumb:'outputs/202612_djbea/asset/thumb/c01.webp',
     links:[{ label:'강의교안', url:'outputs/202612_djbea/index.html' }] },
   { name:'과학기술경력 포트폴리오 특강', period:'2026.10', target:'공공기관', org:'',
-    summary:'과학기술 분야 경력자를 대상으로 경력을 포트폴리오로 구조화하고 표현하는 방법을 특강으로 진행했습니다.', thumb:'assets/p10.png',
+    summary:'과학기술 분야 경력자를 대상으로 경력을 포트폴리오로 구조화하고 표현하는 방법을 특강으로 진행했습니다.', thumb:'assets/images/edu/science-tech-26.webp',
     links:[{ label:'특강 페이지', url:'https://heejeong-kim.github.io/science-tech-26/#top' }] },
   { name:'2026-2학기 동양미래대학교 생성형 AI 활용', period:'2026.09~12', target:'대학', org:'',
     summary:'동양미래대학교 컴퓨터공학부에서 생성형 AI 활용 수업(15주)을 진행하며, 개념 학습부터 팀 프로젝트 발표까지 하나의 웹뷰로 운영했습니다.', thumb:'assets/images/edu/dongyang-genai-2026-2.webp',
