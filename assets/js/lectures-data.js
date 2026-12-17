@@ -21,7 +21,7 @@ const LECTURES = [
     summary:'생성형 AI·데이터 리터러시, 데이터 분석·시각화, 생성형 AI 웹툰 제작, 융합 콘텐츠 제작을 가르치고 있습니다.', thumb:'',
     links:[{ label:'숭의여자대학교', url:'https://www.sewu.ac.kr/' }] },
   { name:'2027년 1학기 동양미래대학교 UIUX(Fit.AI)', period:'2027.03~06', target:'대학', org:'',
-    summary:'동양미래대학교 컴퓨터공학부에서 노래할 때 내 목소리와 곡이 얼마나 잘 맞는지(피트)를 분석해 주는 AI 서비스 Fit.AI를 주제로 UIUX 기획 수업을 진행합니다.', thumb:'assets/images/edu/dongyang-uiux-fitai-2027-1.webp' },
+    summary:'동양미래대학교 컴퓨터공학부에서 AI를 활용해 앱·웹 서비스의 UIUX를 기획하고 설계하는 수업을 진행합니다.', thumb:'assets/images/edu/dongyang-uiux-fitai-2027-1.webp' },
   { name:'2027년 1학기 숭의여자대학교 AI와 디지털 리터러시', period:'2027.03~06', target:'대학', org:'',
     summary:'숭의여자대학교 IT소프트웨어융합과에서 AI를 이해하고 디지털 정보를 판단하는 역량을 기르는 AI와 디지털 리터러시 수업을 진행합니다.', thumb:'assets/images/edu/sewu-ai-digital-literacy-2027-1.webp' },
   { name:'2027년 1학기 숭의여자대학교 융합 콘텐츠', period:'2027.03~06', target:'대학', org:'',
