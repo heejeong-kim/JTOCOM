@@ -1,5 +1,4 @@
 /* 강의교안 비밀번호 잠금 화면 */
-.lock-section{padding:88px 80px;border-bottom:1px solid var(--line);background:var(--bg)}
 .lock-box{width:100%;max-width:640px;margin:0 auto;padding:48px;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--blue)}
 .lock-box .k{font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:.08em;color:var(--blue)}
 .lock-box h1,.lock-box h2{margin:12px 0 10px;font-size:32px;font-weight:600;line-height:1.35}

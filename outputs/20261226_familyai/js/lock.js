@@ -85,22 +85,12 @@
     try {
       var html = await open(pw);
       savePw(pw);
-      render(html, target || form.dataset.next);
+      render(html, target);
     } catch (err) {
       button.disabled = false;
       status.textContent = err.message === 'unsupported' ? 'HTTPS 주소에서 열어 주세요.' : '비밀번호가 일치하지 않습니다.';
       input.select();
     }
-  });
-
-  // 표지에서 잠긴 섹션 메뉴를 누르면 비밀번호 창으로 이동
-  document.querySelectorAll('.subnav a').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      target = a.getAttribute('href');
-      form.scrollIntoView({ block: 'center' });
-      input.focus({ preventScroll: true });
-    });
   });
 
   // 같은 탭에서 이미 입력했으면 바로 열기
