@@ -361,3 +361,7 @@ footer{display:flex;justify-content:space-between;padding:40px 80px;font-size:14
   .rv,.rv-x{opacity:1;animation:none}
   .hero h1 em::after{transform:scaleX(1);animation:none}
 }
+
+/* 서브 메뉴가 없는 페이지(아젠다): 앵커 위치를 헤더 높이만큼만 보정 */
+html:has(.topbar:not(:has(.subnav))){scroll-padding-top:72px}
+.hero .lead{word-break:keep-all}
