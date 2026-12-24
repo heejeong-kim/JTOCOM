@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UIUX 기획</title>
+<meta name="description" content="2027년 1학기 UIUX 기획 15주 아젠다. 실제 서비스를 뜯어보며 AI 시대의 UIUX를 익히는 수업이다">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="course">2027년 1학기 UIUX 기획</p>
+      <h1 id="title" aria-label="완성된 서비스를 거꾸로 설계하기">완성된 서비스를<br>거꾸로 설계하기</h1>
+      <p class="lede">매일 쓰는 앱의 버튼 하나, 순서 하나에 담긴 선택의 이유를<br class="wide"> 거슬러 찾아내고, AI 시대에 맞는 나만의 기획으로 다시 세운다</p>
+    </div>
+    <div class="stage" id="stage">
+    <svg id="art" viewBox="0 0 900 400" role="img" aria-label="스마트폰 화면 한 장을 기획, 구조, 컴포넌트, 대화, 위임의 다섯 층으로 분해한 그림">
+      <defs>
+        <clipPath id="c"><rect width="190" height="286" rx="22"/></clipPath>
+      </defs>
+      <!-- 층을 관통하는 축 -->
+      <path id="axis" d="M20 214H880" stroke="#2b3150" stroke-width="2" stroke-dasharray="3 7"/>
+      <circle class="signal" cx="20" cy="214" r="7" fill="#5b6cf0"/>
+      <g id="layers"></g>
+    </svg>
+    <button class="motion" id="motion" type="button" aria-label="움직임 모두 멈추기" title="움직임 모두 멈추기"></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="agenda"></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="school"><img src="images/logo.png" alt="">동양미래대학교</p>
+    <p>COPYRIGHT (C) 2026 KIM HEE JEONG ALL RIGHTS RESERVED.</p>
+  </div>
+</footer>
+
+<script src="js/agenda-data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/top.js"></script>
+</body>
+</html>

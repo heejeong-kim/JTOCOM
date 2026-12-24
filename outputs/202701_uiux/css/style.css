@@ -1,0 +1,149 @@
+/* 콘텐츠 폭 1600px. 주차는 한 줄에 4칸씩 배열함 */
+:root{
+  color-scheme:light;
+  --bg:#ffffff;
+  --ink:#1f2436;       /* 본문 글자 */
+  --sub:#5a6178;       /* 보조 글자 */
+  --body:#3f465c;      /* 요약 */
+  --soft:#6d748a;      /* 블릿 */
+  --line:#e3e6ee;
+  --mist:#f4f5f8;      /* 히어로와 풋터 바탕 */
+  --tint:#e4e8fd;      /* Part 칸 바탕 */
+  --accent:#5b6cf0;    /* 포인트: 페리윙클 블루 */
+  --accent-text:#4654cc; /* 포인트 글자 (작은 글씨용으로 조금 진하게) */
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}
+ol,ul{list-style:none}
+.wrap{width:100%;max-width:1680px;margin:0 auto;padding-inline:40px} /* 안쪽 콘텐츠 1600px */
+
+/* 히어로 */
+.hero{background:var(--mist);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+.hero-copy{padding-block:40px}
+.course{font-weight:500}
+.hero h1{margin-top:10px;font-size:78px;line-height:1.12;letter-spacing:-.035em;font-weight:700}
+.lede{margin-top:16px;font-size:21px;line-height:1.6;max-width:31em}
+.hero svg{display:block;width:100%;max-width:829px;height:auto}
+
+/* 히어로 제목 모션 */
+.word{white-space:nowrap}
+.ch{display:inline-block;animation:build .6s cubic-bezier(.2,.7,.2,1) var(--in) both}
+.flip{color:var(--accent-text);animation:build .6s cubic-bezier(.2,.7,.2,1) var(--in) both,turn 7s cubic-bezier(.65,0,.3,1) var(--turn) infinite}
+@keyframes build{from{opacity:0;translate:0 -.5em}}
+@keyframes turn{0%{rotate:0deg}12%,34%{rotate:180deg}46%,100%{rotate:360deg}}
+
+/* 히어로 모션: 겹친 화면이 다섯 층으로 펼쳐졌다가 다시 모임 (16초 주기) */
+.layer{animation:spread 16s cubic-bezier(.65,0,.3,1) infinite}
+/* 레이블: 한 번은 영어, 다음 한 번은 한글. 화면이 모여 레이블이 사라졌을 때 언어가 바뀜 */
+.label{animation:label 32s linear infinite}
+.ko{animation-delay:-16s}
+.ring{transform-box:fill-box;transform-origin:center;animation:ring 4s ease-in-out infinite}
+.dot{animation:blink 1.6s ease-in-out infinite}
+.signal{animation:signal 16s linear infinite}
+.d1{animation-delay:.35s}.d2{animation-delay:.7s}
+@keyframes spread{0%,4%{transform:translateX(var(--gather))}20%,86%{transform:none}100%{transform:translateX(var(--gather))}}
+@keyframes label{0%,7.5%{opacity:0}11%,42%{opacity:1}44.5%,100%{opacity:0}}
+@keyframes ring{50%{transform:scale(1.12)}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes signal{0%,24%{transform:none;opacity:0}28%{opacity:1}76%{opacity:1}80%,100%{transform:translateX(var(--run));opacity:0}}
+.still *{animation-play-state:paused!important}
+/* 멈춤 버튼: 보이는 원은 22px, 누르는 영역은 44px */
+.stage{display:flex;align-items:flex-end;justify-content:flex-end}
+.motion{position:relative;flex:none;width:44px;height:44px;margin:0 -11px 5px 0;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;color:#7d8397}
+.motion::after{content:"";position:absolute;inset:11px;border:1px solid currentColor;border-radius:50%}
+.motion::before{content:"";height:7px;border:solid currentColor;border-width:0 2px;box-sizing:content-box;width:2px} /* 멈춤 아이콘 */
+.motion.off::before{width:0;height:0;margin-left:2px;border-style:solid;border-width:4px 0 4px 6px;border-color:transparent transparent transparent currentColor} /* 재생 아이콘 */
+.motion:hover{color:var(--ink)}
+.motion:focus-visible{outline:2px solid var(--ink);outline-offset:-8px;border-radius:50%}
+
+/* 구간: 왼쪽에 구간 이름, 오른쪽에 주차 4칸 */
+main.wrap{padding-block:28px 0}
+.part{display:grid;grid-template-columns:204px minmax(0,1fr);gap:20px;padding-block:14px}
+.part header{background:linear-gradient(to bottom,var(--tint),var(--bg)); /* 위는 연한 블루, 아래는 흰색 */padding:18px 18px 20px}
+.part-no{display:inline-block;margin-bottom:10px;padding:3px 10px;background:var(--accent-text);color:#fff;font-size:15px;font-weight:600;line-height:1.4}
+.part h2{text-wrap:balance;font-size:24px;line-height:1.3;letter-spacing:-.025em}
+.part header p{margin-top:8px;font-size:15px;color:var(--sub);line-height:1.5}
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 16px}
+
+/* 주차 카드: 같은 줄의 카드끼리 썸네일, 주차, 제목, 요약, 블릿, 대상의 높이를 맞춤 */
+.week{display:grid;grid-row:span 6;grid-template-rows:subgrid;align-content:start;border:1px solid #e3e6ee;padding:0 18px 14px}
+/* 썸네일 칸: 이미지는 정지 그림이고, 칸 안에서 항상 천천히 확대되었다가 돌아옴 */
+.thumb{margin:0 -18px 14px;aspect-ratio:336/112;overflow:hidden}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:65% 50%;animation:drift 6s ease-in-out infinite alternate}
+.week:nth-child(even) .thumb img{animation-delay:-3s} /* 옆 카드와 엇갈리게 움직임 */
+@keyframes drift{from{transform:none}to{transform:scale(1.1)}}
+.week h3{margin-top:2px;font-size:20px;line-height:1.35;letter-spacing:-.025em}
+/* 교안이 있는 주차는 카드 전체를 눌러 이동함 */
+.week:has(h3 a){position:relative}
+.week:has(h3 a):hover{border-color:var(--accent)}
+.week h3 a{color:inherit;text-decoration:none}
+.week h3 a::after{content:"";position:absolute;inset:0}
+.week h3 a:hover{color:var(--accent-text)}
+/* 교안으로 가는 화살표 버튼: 교안이 있으면 파란색, 준비 중이면 회색 */
+.no{display:flex;justify-content:space-between;align-items:center}
+.go{display:grid;place-items:center;width:34px;height:34px;margin-block:-5px;border-radius:50%;background:#c9cede;transition:background .2s}
+.week:has(h3 a) .go{background:var(--accent-text)}
+.go svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:translate .2s}
+.week:has(h3 a):hover .go{background:var(--ink)}
+.week:has(h3 a):hover .go svg{translate:2px 0}
+.week h3 a:focus-visible{outline:none}
+.week h3 a:focus-visible::after{outline:2px solid var(--accent-text);outline-offset:2px}
+.no{font-size:17px;font-weight:700;line-height:1.4;color:var(--accent-text)}
+.goal{margin-top:8px;font-size:15px;line-height:1.5;min-height:3em;color:var(--body)}
+.week ul{margin:12px 0 16px;font-size:15px;line-height:1.5;color:var(--soft)}
+.week li{padding-left:14px;position:relative}
+.week li+li{margin-top:3px}
+.week li::before{content:"";position:absolute;left:1px;top:.56em;width:5px;height:5px;border-radius:50%;background:currentColor}
+.goal,.week li,.part header p{text-wrap:pretty}
+.svc{display:flex;flex-wrap:wrap;gap:6px 14px;padding-top:12px;border-top:1px solid var(--line);font-size:15px;font-weight:600;line-height:1.45;color:var(--ink)}
+.svc span{display:inline-flex;align-items:center;gap:7px}
+.svc img{width:22px;height:22px;flex:none}
+
+/* 시험과 발표 */
+.show{grid-column:span 2}
+.show .goal{text-wrap:wrap}
+.show .thumb{aspect-ratio:688/112}
+
+/* 탑버튼: 모든 페이지 공통 */
+.to-top{position:fixed;right:28px;bottom:28px;z-index:10;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:var(--accent-text);cursor:pointer;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s,background .2s}
+.to-top.show{opacity:1;visibility:visible}
+.to-top:hover{background:var(--ink)}
+.to-top:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.to-top svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* 풋터 띠 */
+.foot{margin-top:40px;background:var(--mist);font-size:11px;letter-spacing:.04em;padding-block:20px}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+.school{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;letter-spacing:-.02em}
+.school img{display:block;height:13px;width:auto}
+
+@media(max-width:1360px){
+  .wide{display:none}
+  .hero-copy{padding-block:67px}
+  .hero h1{font-size:46px}
+  .lede{font-size:19px}
+  .hero svg{max-width:600px}
+  .part{grid-template-columns:minmax(0,1fr);gap:12px}
+  .part header{border:0;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding:12px 16px}
+  .part header p{margin:0}.part-no{margin:0}
+}
+@media(max-width:1080px){.week{margin-bottom:16px}.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}.show{grid-column:auto}.show .thumb{aspect-ratio:336/112}.weeks>:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:960px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  .hero-copy{padding-block:56px 24px}
+  .stage{justify-content:center;margin-bottom:48px}
+}
+@media(max-width:760px){
+  .to-top{right:18px}
+  body{font-size:16px}
+  .wrap{padding-inline:18px}
+  .hero h1{font-size:38px}
+  .lede{font-size:17px}
+  .hero svg text{font-size:25px}
+}
+@media(max-width:560px){.weeks{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero svg *{animation:none!important}.ch{animation:none}.thumb img{animation:none}.signal,.motion,.ko{display:none}}
+@media print{.to-top{display:none}.week{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
