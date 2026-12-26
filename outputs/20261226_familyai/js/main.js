@@ -169,9 +169,9 @@
   var lines = [
     '견적 요청 메일로 제안서 2안 만들어줘',
     '회의 녹취를 담당자별 할 일로 정리해줘',
-    '이 임대차 계약서에서 불리한 조항 찾아줘',
-    '매출 엑셀 분석하고 차트로 보여줘',
-    '내 영작문 첨삭하고 오류 패턴 알려줘'
+    '건물별 손익과 공실률 분석해줘',
+    '상품별 마진과 재고 위험 찾아줘',
+    '세 사업 매출과 이익 비교해서 보고해줘'
   ];
   // 움직임 줄이기 설정이면 첫 문장만 고정 표시
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = lines[0]; return; }

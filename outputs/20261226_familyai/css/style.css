@@ -304,12 +304,14 @@ footer{display:flex;justify-content:space-between;padding:40px 80px;font-size:14
 :root{--pa:#d02670;--pb:#198038;--pc:#b28600;--pd:#0072c3}
 .who{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:3px 10px;color:#fff;white-space:nowrap;vertical-align:middle}
 .who.a{background:var(--pa)} .who.b{background:var(--pb)} .who.c{background:var(--pc)} .who.d{background:var(--pd)}
+.who.e{background:var(--purple)} /* 대표(통합 경영) */
 .apply{margin-top:8px}
 .apply > .ttl{display:block;font-size:1.15rem;font-weight:600;color:var(--ink);margin-bottom:6px}
 .apply > p{font-size:.98rem;color:var(--ink-2);margin-bottom:16px}
 .apply-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .apply-item{border:1px solid var(--line);border-top:4px solid;padding:20px 20px 20px;background:#fff;display:flex;flex-direction:column;gap:12px}
 .apply-item.a{border-top-color:var(--pa)} .apply-item.b{border-top-color:var(--pb)} .apply-item.c{border-top-color:var(--pc)} .apply-item.d{border-top-color:var(--pd)}
+.apply-item.e{border-top-color:var(--purple)}
 .apply-item h5{font-size:1.02rem;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:10px}
 .apply-item p{font-size:.95rem;color:var(--ink-2)}
 .apply-item .prompt pre{font-size:.92rem;padding:16px 18px}
@@ -365,3 +367,21 @@ footer{display:flex;justify-content:space-between;padding:40px 80px;font-size:14
 /* 서브 메뉴가 없는 페이지(아젠다): 앵커 위치를 헤더 높이만큼만 보정 */
 html:has(.topbar:not(:has(.subnav))){scroll-padding-top:72px}
 .hero .lead{word-break:keep-all}
+
+/* ===== 사업별 트랙: 같은 과업을 세 사업이 동시에 진행 ===== */
+.common{background:var(--bg);border:1px solid var(--line);padding:24px 28px;margin:8px 0 24px}
+.common .ttl{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--ink-3);margin-bottom:8px}
+.tracks{display:grid;gap:20px;margin-top:8px}
+.track{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--ink);padding:24px 28px}
+.track.b{border-left-color:var(--pb)} .track.c{border-left-color:var(--pc)} .track.d{border-left-color:var(--pd)} .track.e{border-left-color:var(--purple)}
+.track-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.track-head h4{margin:0;font-size:1.2rem}
+.track-head .files{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;margin-left:auto}
+.track-head .files .file{margin:0}
+.track > p{margin:0 0 12px;color:var(--ink-2)}
+.track .result{margin-top:14px}
+.track .prompt pre{font-size:.96rem}
+.topic li.all3{margin-top:12px;font-size:.95rem;color:var(--ink-3)}
+.topic li.all3::before{display:none}
+.topic li.all3{padding-left:0}
+.topic li.all3 .who{margin:0 2px}
