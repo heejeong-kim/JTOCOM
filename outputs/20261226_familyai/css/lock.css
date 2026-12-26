@@ -1,0 +1,23 @@
+/* 강의교안 비밀번호 잠금 화면 */
+.lock-box{width:100%;max-width:640px;margin:0 auto;padding:48px;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--blue)}
+.lock-box .k{font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:.08em;color:var(--blue)}
+.lock-box h1,.lock-box h2{margin:12px 0 10px;font-size:32px;font-weight:600;line-height:1.35}
+.lock-box p{font-size:18px;color:var(--ink-2)}
+.lock-row{display:flex;gap:12px;margin-top:28px}
+.lock-row input{flex:1;min-width:0;height:60px;padding:0 18px;font:inherit;font-size:18px;color:var(--ink);background:#fff;border:1px solid var(--ink-3);border-radius:0}
+.lock-row input:focus{outline:3px solid #a6c8ff;border-color:var(--blue)}
+.lock-row button{height:60px;padding:0 32px;font-size:18px;font-weight:600;color:#fff;background:var(--blue);border:0;white-space:nowrap}
+.lock-row button:disabled{opacity:.6;cursor:wait}
+.lock-box .lock-status{min-height:28px;margin-top:12px;font-size:16px;color:var(--red)}
+.lock-home{font-size:16px;color:var(--ink-2)}
+
+/* 하위 페이지: 비밀번호 창만 화면 가운데에 표시 */
+.lock-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+/* 이미 연 탭에서는 비밀번호 창이 깜빡이지 않도록 숨김 */
+.lock-opening .lock-box{visibility:hidden}
+@media (max-width:600px){
+  .lock-page .lock-box{padding:32px 24px}
+  .lock-page .lock-box h1{font-size:26px}
+  .lock-page .lock-row{flex-direction:column}
+  .lock-page .lock-row input{flex:none;width:100%}
+}
