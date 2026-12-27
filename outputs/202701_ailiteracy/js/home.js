@@ -22,7 +22,7 @@
   weeks.innerHTML = items.map(i => `<li id="${i.key}">
     <div class="row">
       <div class="name"><img src="asset/${i.key}.svg?v=3#still" alt=""><div><p class="no">${esc(i.label)}</p><h3>${esc(i.name)}</h3>${i.isOpen
-        ? '<button class="open" type="button" aria-expanded="false">교안 펼치기</button>' : '<p class="wait">교안 준비중</p>'}</div></div>
+        ? '<button class="open" type="button" aria-expanded="false">교안 펼치기</button>' : ''}</div></div>
       <div class="info"><p class="sum">${esc(i.summary)}</p>
       <ul>${i.agenda.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>
     </div></li>`).join('');
