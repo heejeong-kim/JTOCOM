@@ -5,7 +5,7 @@
 // 공개할 주차를 넣으면 해당 주차를 골랐을 때 교안이 펼쳐짐
 // 예: ['ot', 1, 2] → 루트의 ot.html, week-01.html, week-02.html 을 불러옴
 // 교안 html의 </body> 바로 앞에는 <script src="js/lesson.js"></script> 를 넣어야 높이가 자동으로 맞춰짐
-window.OPEN_WEEKS = [];
+window.OPEN_WEEKS = ['ot', 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
 
 window.COURSE_DATA = [
   {id:'ot',week:0,label:'OT',title:'OT',summary:'성적 평가기준과 수강 안내를 확인하고, 기말고사 실습·과제와 강의교안 활용 방법을 알아봅니다.',agenda:['성적 평가기준','수강 및 성적 안내','기말고사 실습·과제 안내','강의교안 참고']},

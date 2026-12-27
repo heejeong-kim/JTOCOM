@@ -1,0 +1,13 @@
+/* 주차별 교안 비밀번호 화면 */
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#21152b;font:17px/1.6 'IBM Plex Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all}
+.lock-box{max-width:640px;margin:0 auto;padding:56px 20px}
+.lock-box h1{margin:0 0 8px;font-size:28px;line-height:1.3;letter-spacing:-.04em}
+.lock-box p{margin:0}
+.lock-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.lock-row input{flex:1 1 220px;min-width:0;height:52px;padding:0 16px;border:2px solid #21152b;border-radius:12px;font:inherit}
+.lock-row button{height:52px;padding:0 28px;border:0;border-radius:99px;background:#21152b;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.lock-row button:disabled{opacity:.6;cursor:wait}
+.lock-box :focus-visible{outline:3px solid #ff6b47;outline-offset:2px}
+.lock-box .lock-status{min-height:28px;margin-top:10px;color:#b3261e;font-weight:600}
+.lock-opening .lock-box{visibility:hidden}
