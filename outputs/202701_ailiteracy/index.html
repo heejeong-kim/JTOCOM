@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="2027년 1학기 AI와 디지털 리터러시 주차별 강의교안">
+  <meta name="theme-color" content="#ff6b47">
+  <title>AI와 디지털 리터러시 | 2027-1</title>
+  <link rel="icon" href="asset/week-01.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=20270101-17">
+</head>
+<body>
+  <a class="skip" href="#board">주차 선택 바로가기</a>
+
+  <!-- 첫 화면: 과목 소개와 주차를 고르는 그림판 -->
+  <header class="hero" id="top">
+    <div class="intro">
+      <p class="term">2027년 1학기</p>
+      <h1>AI와 디지털 리터러시</h1>
+      <p class="desc">기술을 단순히 사용하는 것을 넘어, 정보의 신뢰성을 검증하고 AI를 비판적으로 활용하며 디지털 환경에서 더 나은 선택을 만드는 역량을 학습합니다.</p>
+      <a class="go" href="#ot">OT부터 보기</a>
+    </div>
+    <nav class="board" id="board" aria-label="주차 선택"></nav>
+  </header>
+
+  <!-- 수강 및 성적 안내 -->
+  <section class="notice" aria-labelledby="noticeTitle">
+    <h2 id="noticeTitle">수강 및 성적 안내</h2>
+    <ul>
+      <li class="strong">본 과목은 <strong>교양 필수</strong>로 미이수 시 <strong>졸업학점에 영향</strong>을 받습니다.</li>
+      <li class="strong">온라인 영상·퀴즈·과제·시험 <strong>미응시자는 F학점</strong>이 나갈 수 있습니다.</li>
+      <li>성적은 학습 및 응시 내역을 철저하게 검증·확인하여 반영할 예정이므로 학습에 각별히 신경 써주시기 바랍니다.</li>
+      <li>퀴즈·과제와 시험 문제는 수업 내용을 제대로 학습해야 정확히 해결할 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <!-- 주차별 커리큘럼: OT~15주차 전체 목록. 그림판에서 주차를 고르면 해당 줄로 이동함 -->
+  <main class="lesson" id="lesson">
+    <h2>주차별 커리큘럼</h2>
+    <ol id="weeks"></ol>
+  </main>
+  <noscript><p>주차별 강의를 보려면 브라우저의 자바스크립트를 켜야 합니다.</p></noscript>
+
+  <footer><strong>AI와 디지털 리터러시</strong><span>2027년 1학기 주차별 강의교안</span><small>COPYRIGHT (C) 2026 KIM HEE JEONG ALL RIGHTS RESERVED.</small></footer>
+
+  <!-- 화면을 내리면 나타나는 플로팅 버튼 -->
+  <button class="totop" id="totop" type="button" aria-label="맨 위로 이동">TOP</button>
+
+  <script src="js/data.js?v=20270101-7"></script>
+  <script src="js/home.js?v=20270101-17"></script>
+</body>
+</html>
