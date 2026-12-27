@@ -1,0 +1,38 @@
+/* 전시실 모양의 커리큘럼 */
+#wt{outline:none}
+.lead{font-size:1.15em;margin-top:14px}.hall{padding-block:clamp(36px,4vw,68px)}
+.h1{background:var(--sky)}.h2,.top.h2{background:var(--y);color:var(--yi)}.h3,.top.h3{background:#17150e;color:#fff}.h4,.top.h4{background:light-dark(#ffc4d1,#5a2231);color:var(--ink)}.h5,.top.h5{background:light-dark(#7fb9d1,#23505f);color:var(--ink)}.top.h1{background:var(--sky);color:var(--ink)}
+:root[data-theme=dark] .h3{border-block:1px solid var(--line)}
+.hall header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px clamp(28px,5vw,84px);align-items:end}.hall header p:first-child{grid-column:1/-1;font-weight:700}
+.hall ol{list-style:none;padding:0;margin:clamp(24px,3vw,44px) 0 0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}.hall li{margin:0}
+.hall li a{display:grid;grid-template-rows:auto 1fr;height:100%;text-decoration:none}
+.case{position:relative;border-bottom:14px solid #17150e;padding:0 12px;display:grid;place-items:end center}.h3 .case{border-color:#fff}.case svg{width:min(100%,230px);display:block;transition:transform .25s}
+.hall a:hover svg{transform:translateY(-10px)}
+.lab{background:#fff;color:#17150e;padding:20px;margin:0 clamp(5px,.6vw,10px)}.lab .wk{font-weight:700;color:#c4163f}.lab h3{font-size:clamp(20px,1.6vw,25px);font-weight:800;margin:6px 0 10px;line-height:1.3}
+.lab{display:flex;flex-direction:column}.lab .do1{margin-top:auto;font-weight:500}.lab .do1::before{content:"";display:block;border-top:2px dashed #17150e;margin:16px 0 13px}mark{color:inherit;font-weight:700;background:linear-gradient(transparent 52%,#ffd91a 52%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.stamp{position:absolute;right:8px;top:4px;transform:rotate(9deg);border:3px solid #c4163f;color:#c4163f;background:#fff;padding:2px 9px;border-radius:4px;font-size:15px}
+.h3 ol{grid-template-columns:minmax(0,1fr)}.h3 li a{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-rows:auto}.h3 .lab{margin:0}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;padding-bottom:0}.top>div:first-child{padding-bottom:clamp(28px,4vw,64px)}.top h1{margin:10px 0 12px}.top .case svg{width:min(100%,430px)}.ds{font-size:1.15em}
+.mis{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 40px;margin-top:26px;border-top:2px solid;padding-top:16px;font-size:1.05em}
+.big{font:800 clamp(24px,3vw,44px)/1.4 Hahmlet,serif;max-width:26em;margin-bottom:clamp(28px,3.5vw,56px);text-wrap:balance}
+@media(max-width:1240px){.hall ol{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));row-gap:34px}}
+@media(max-width:820px){.hall header{grid-template-columns:minmax(0,1fr)}.top,.mis,.h3 li a{grid-template-columns:minmax(0,1fr)}.top>div:first-child{padding-bottom:0}.top .case svg{width:210px}.case svg{width:190px}}
+@media(prefers-reduced-motion:reduce){.case svg{transition:none}}
+/* 한 학기 전체 흐름: 화살표 모양 단계 아래에 만드는 것을 묶음 */
+.flow{list-style:none;padding:0;margin:clamp(24px,2.6vw,42px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 6px}
+.flow>li{margin:0}.flow>li>p{padding:16px 26px 0 20px;font-weight:500;min-height:4.6em}
+.stp{background:#17150e;color:#fff;min-height:92px;display:grid;align-items:center;padding:0 34px 0 46px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%,26px 50%)}
+.flow>li:first-child .stp{padding-left:20px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%)}
+.flow>li:nth-child(3) .stp{background:var(--y);color:#17150e}.stp h3{font-size:clamp(21px,1.75vw,28px);font-weight:800}
+#home .flow ul{list-style:none;padding:0 26px 0 20px;margin:0}.flow ul li{margin:0}
+.flow a{display:grid;grid-template-columns:68px minmax(0,1fr);gap:14px;align-items:center;min-height:86px;text-decoration:none;line-height:1.45;font-size:.94em}
+.ic{width:68px;height:68px;border-radius:50%;background:#fff;border:3px solid #17150e;display:grid;place-items:center}.ic svg{width:66%;display:block}.flow>li:nth-child(3) .ic{background:var(--y)}
+.flow strong{font:800 1.18em/1.4 Hahmlet,serif}.flow a:hover strong{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1100px){.flow{grid-template-columns:minmax(0,1fr);gap:26px}.flow>li>p{min-height:0;padding:14px 0 6px}#home .flow ul{padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 20px}
+.stp,.flow>li:first-child .stp{min-height:78px;padding:0 20px 16px;clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(50% + 24px) calc(100% - 18px),50% 100%,calc(50% - 24px) calc(100% - 18px),0 calc(100% - 18px))}}
+.one{max-width:none}@media(min-width:760px){.one{white-space:nowrap}}
+@media(min-width:1500px){.flow>li>p{min-height:0;padding-bottom:20px}}
+/* 실제로 배우는 것: 흐름 항목마다 붙는 이름표 */
+.tag{display:inline-block;font-style:normal;font-weight:700;font-size:.94em;line-height:1.35;background:#c4163f;color:#fff;padding:3px 10px;border-radius:4px;margin-top:5px}
+.lg{margin-top:12px}.lg .tag{margin:0 6px 0 0}.flow a{min-height:112px}
+.mis .sk{grid-column:1/-1;max-width:none}

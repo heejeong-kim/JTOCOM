@@ -1,0 +1,20 @@
+/* 히어로 모션: 셔터를 누르면 빛이 터지고, 향기 필름이 나오며 꽃이 핌 */
+.hero svg *{transform-box:fill-box;transform-origin:center}
+.hero h1,.hero>div>p,.hero>div>.row{animation:up .7s cubic-bezier(.2,.8,.2,1) backwards}.hero>div>:nth-child(2){animation-delay:.12s}.hero>div>:nth-child(3){animation-delay:.2s}.hero>div>:nth-child(4){animation-delay:.28s}
+.cam{animation:press 7s ease-in-out infinite}.shut{animation:shut 7s infinite}.iris{animation:iris 7s ease-in-out infinite}.flash{opacity:0;animation:flash 7s infinite}
+.film{animation:film 7s cubic-bezier(.3,.7,.3,1) infinite}.bloom{animation:bloom 7s cubic-bezier(.3,1.5,.5,1) infinite}
+.wisp{stroke-dasharray:60 40;animation:wisp 2.8s linear infinite}.wisp:nth-of-type(2){animation-duration:3.4s}.wisp:nth-of-type(3){animation-duration:2.4s}
+.glare{animation:glare 7s ease-in-out infinite}.puff{opacity:0;animation:puff 7s ease-out infinite}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+@keyframes press{0%,9%,18%,100%{transform:none}12%{transform:translateY(5px) rotate(-1.2deg)}60%{transform:translateY(-4px)}}
+@keyframes shut{0%,9%,17%,100%{transform:none}12%{transform:translateY(9px)}}
+@keyframes iris{0%,8%,24%,100%{transform:none}13%{transform:scale(.35)}}
+@keyframes flash{0%,11%{opacity:0;transform:scale(.3)}13%{opacity:.85;transform:scale(1)}22%,100%{opacity:0;transform:scale(1.35)}}
+@keyframes film{0%,18%{transform:translateY(-84px)}38%,90%{transform:none}98%,100%{transform:translateY(-84px)}}
+@keyframes bloom{0%,38%{transform:scale(0) rotate(-90deg)}50%,92%{transform:none}98%,100%{transform:scale(0)}}
+@keyframes wisp{to{stroke-dashoffset:-100}}
+@keyframes glare{0%,55%{transform:none;opacity:1}80%{transform:translateX(262px);opacity:1}81%{opacity:0}82%{transform:none;opacity:0}92%,100%{opacity:1}}
+@keyframes puff{0%,46%{opacity:0;transform:none}54%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y2)) rotate(200deg)}}
+.still svg *{animation-play-state:paused!important}
+#stop{position:absolute;right:16px;bottom:12px;min-height:44px;padding:8px 14px;font-size:14px}
+@media(prefers-reduced-motion:reduce){.hero *{animation:none!important}#stop{display:none}}
