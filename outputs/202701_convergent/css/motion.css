@@ -1,6 +1,6 @@
 /* 히어로 모션: 셔터를 누르면 빛이 터지고, 향기 필름이 나오며 꽃이 핌 */
 .hero svg *{transform-box:fill-box;transform-origin:center}
-.hero h1,.hero>div>p,.hero>div>.row{animation:up .7s cubic-bezier(.2,.8,.2,1) backwards}.hero>div>:nth-child(2){animation-delay:.12s}.hero>div>:nth-child(3){animation-delay:.2s}.hero>div>:nth-child(4){animation-delay:.28s}
+.hero h1,.hero h2,.hero>div>p{animation:up .7s cubic-bezier(.2,.8,.2,1) backwards}.hero>div>:nth-child(2){animation-delay:.12s}.hero>div>:nth-child(3){animation-delay:.2s}.hero>div>:nth-child(4){animation-delay:.28s}
 .cam{animation:press 7s ease-in-out infinite}.shut{animation:shut 7s infinite}.iris{animation:iris 7s ease-in-out infinite}.flash{opacity:0;animation:flash 7s infinite}
 .film{animation:film 7s cubic-bezier(.3,.7,.3,1) infinite}.bloom{animation:bloom 7s cubic-bezier(.3,1.5,.5,1) infinite}
 .wisp{stroke-dasharray:60 40;animation:wisp 2.8s linear infinite}.wisp:nth-of-type(2){animation-duration:3.4s}.wisp:nth-of-type(3){animation-duration:2.4s}
@@ -15,6 +15,21 @@
 @keyframes wisp{to{stroke-dashoffset:-100}}
 @keyframes glare{0%,55%{transform:none;opacity:1}80%{transform:translateX(262px);opacity:1}81%{opacity:0}82%{transform:none;opacity:0}92%,100%{opacity:1}}
 @keyframes puff{0%,46%{opacity:0;transform:none}54%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y2)) rotate(200deg)}}
-.still svg *{animation-play-state:paused!important}
-#stop{position:absolute;right:16px;bottom:12px;min-height:44px;padding:8px 14px;font-size:14px}
-@media(prefers-reduced-motion:reduce){.hero *{animation:none!important}#stop{display:none}}
+/* 배경: 셔터가 눌릴 때 빛 고리가 퍼지고, 꽃잎이 화면 전체에 천천히 흩날림 */
+.hero>div{position:relative;z-index:1}
+.rings circle{opacity:0;vector-effect:non-scaling-stroke;animation:ring 7s cubic-bezier(.15,.5,.4,1) infinite}.rings circle:nth-child(2){animation-delay:.35s}.rings circle:nth-child(3){animation-delay:.7s}
+.hbg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hbg i{position:absolute;left:var(--l);top:-30px;width:var(--s);height:calc(var(--s)*.6);border-radius:100% 0;background:var(--c);opacity:.75;animation:fall var(--w) linear var(--d) infinite}
+@keyframes ring{0%,11%{opacity:0;transform:scale(.04)}14%{opacity:1}60%,100%{opacity:0;transform:scale(1)}}
+@keyframes fall{25%{transform:translate(46px,130px) rotate(140deg)}50%{transform:translate(-14px,260px) rotate(250deg)}75%{transform:translate(52px,390px) rotate(400deg)}100%{transform:translate(6px,560px) rotate(520deg)}}
+/* 텍스트: 2027년에서 2050년까지 숫자가 넘어가고, 글자가 차례로 튀어 오름 */
+.wd{white-space:nowrap}.ch{display:inline-block;animation:hop 14s calc(var(--i)*.09s) infinite}
+.dg{position:relative;display:inline-block;clip-path:inset(0)}.dg b{visibility:hidden;font-weight:inherit}
+.rl{position:absolute;inset:0;animation:roll 14s cubic-bezier(.5,0,.15,1) infinite}.rl i{display:block;height:100%;font-style:normal;text-align:center}.dg+.dg .rl{animation-delay:.18s}
+@keyframes roll{0%,5%{transform:none}17%,100%{transform:translateY(-400%)}}
+@keyframes hop{0%,15%,22%,100%{transform:none}18%{transform:translateY(-.2em) rotate(-4deg)}}
+/* 멈춤 버튼: 배경, 텍스트, 그림을 함께 멈춤 */
+.still svg *,.still .hbg i{animation-play-state:paused!important}.still .rl,.still .ch{animation:none}
+#stop{position:absolute;z-index:2;right:16px;bottom:12px;width:44px;height:44px;min-height:0;padding:0;justify-content:center;border-radius:50%}
+#stop svg{width:20px;height:20px;fill:currentColor}.pl,.still .ps{display:none!important}.still .pl{display:block!important}
+@media(prefers-reduced-motion:reduce){.hero *{animation:none!important}#stop,.hbg{display:none}}

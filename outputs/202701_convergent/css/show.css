@@ -1,0 +1,51 @@
+/* 강의교안 본문: 번호, 설명, 표와 도판, 활동지의 차례로 읽힘 */
+.show{--g:max(clamp(16px,2.5vw,40px),calc((100vw - 1520px)/2));counter-reset:tb fg}
+.plan.show{padding-inline:0;padding-bottom:0}.show>.goal,.show .warm,.show article>h2{margin-inline:var(--g)}
+.show .src{font-size:15px;color:var(--mute);margin-top:8px}.vis p{max-width:none}.vis del{color:var(--rose);text-decoration-thickness:2px}
+#week .show .vis ul,#week .show .vis ol,#week .show .goal ol{list-style:none;margin:0;padding:0}#week .show .vis li{margin:0;max-width:none}
+/* 표: 번호와 제목을 위에 붙이고, 위아래 굵은 선으로 묶음 */
+.bk{width:100%;border-collapse:collapse;margin:0;font-size:.97em;line-height:1.6;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}.bk th,.bk td{text-align:left;vertical-align:top;padding:11px 20px 11px 0;border-top:1px solid var(--line)}.bk th{border-top:0;font-size:.94em;color:var(--mute)}.bk td:first-child{font-weight:700;width:17%}
+.bk caption,.cap{caption-side:top;text-align:left;font-weight:700;padding:0 0 9px}.show .bk caption::before{counter-increment:tb;content:"표 " counter(tb);margin-right:10px;color:var(--acc)}
+.bk .no{color:var(--rose)}.bk .yes{color:var(--acc)}.bk.vs td:nth-child(2){width:38%}.bk.big1 td:first-child{width:22%}.bk.big1 td:nth-child(2){width:24%}
+.th{display:inline-block;vertical-align:middle;width:56px;height:52px;margin-right:14px}.th svg{display:block;width:100%;height:100%}.made td{vertical-align:middle}
+.tp .bk{background:none}.show .tp>div:last-child .bk th,.show .tp>div:last-child .bk td{border-color:#d3dfee}
+/* 작은 도판 */
+.ill{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px clamp(24px,3vw,48px);align-items:start}.ill figure{margin:0}.ill figure svg{display:block;width:100%;max-height:170px}.ill figcaption{font-size:15px;line-height:1.5;color:var(--mute);margin-top:10px}.ill figcaption::before{counter-increment:fg;content:"그림 " counter(fg);font-weight:700;color:var(--acc);margin-right:8px}
+/* 오늘 만드는 것 */
+.show .goal{border:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding:20px 0 26px;margin-bottom:0}.show .goal .gt{font-size:clamp(23px,1.9vw,30px);max-width:none;margin:4px 0 10px}.show .goal .tip{margin-bottom:18px;max-width:none}
+.gx1{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px clamp(24px,3vw,52px);align-items:center}.cam{position:relative;width:100%;max-width:270px}.cam svg{display:block;width:100%}
+.cam button{position:absolute;width:30px;height:30px;min-height:0;padding:0;margin:-15px 0 0 -15px;border:2px solid #1b2430;border-radius:50%;background:#fff;color:#1b2430;display:grid;place-items:center;font-size:15px}.cam button::after{content:"";position:absolute;inset:-9px}.cam button.on{background:#cfe0fb}
+#week .show .goal li{margin:0;max-width:none}.four1{border-top:2px solid var(--ink)}.four1 button{display:grid;grid-template-columns:28px 11.5em minmax(0,1fr);gap:10px;width:100%;min-height:46px;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:inherit;padding:10px 8px;font-size:1em;line-height:1.55;font-weight:500;align-items:baseline}.four1 i{font-style:normal;font-weight:700;color:var(--acc)}.four1 button:hover{background:#f6f8fa}.four1 button.on{background:var(--tint)}.why{padding:12px 8px 0;max-width:none}.why b{margin-right:10px;color:var(--acc)}
+/* 본문의 위계: 1 > 1.1 > 설명 > 표 */
+.show article{margin-top:clamp(44px,4vw,68px)}.show article>h2{font-size:clamp(26px,2.3vw,37px);padding-bottom:14px}
+.show .tp{padding:0}.show .tp>div{padding:clamp(12px,1.2vw,20px) var(--g)}.show .tp>div:last-child{margin:0;padding:clamp(12px,1.2vw,20px) var(--g) clamp(22px,2vw,34px)}.show article:last-of-type{margin-bottom:0}#week:has(.show)>.go{border-top:0}
+.show .tp>div>ol>li{grid-template-columns:3.6rem minmax(0,1fr);padding:clamp(16px,1.5vw,25px) 0}.show .tp>div>ol>li+li{border-top:1px solid var(--line)}.show .tp>div:last-child>ol>li+li{border-color:#d3dfee}
+.show .tp>div>ol>li>span,.show .tp h4{font:700 clamp(19px,1.4vw,22px)/1.5 "IBM Plex Sans KR",sans-serif}.show .tp h4{margin-bottom:6px}.show .tp>div>ol>li>div>p{font-size:clamp(17px,1.15vw,18.5px);line-height:1.75}.show .tp>div>ol>li>.vis{grid-column:2;margin-top:18px}
+.show .tp .ex{background:none;border-left:3px solid var(--acc);padding:2px 0 2px 16px;margin-top:12px}.show .cmp{margin:14px 0 10px 3.6rem;width:calc(100% - 3.6rem);border-bottom:2px solid var(--ink);border-top:2px solid var(--ink)}.show .cmp th{border-top:0;color:var(--mute)}
+.tipb{margin-top:14px!important;padding:12px 18px;background:#f6f8fa}.tipb b{margin-right:12px;color:var(--acc)}
+/* 확인 문제 */
+.quiz{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding-top:10px}.quiz li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;padding:7px 0;border-top:1px solid #d3dfee}.quiz li>div{display:flex;flex-wrap:wrap;gap:6px}.quiz button{min-height:44px;padding:6px 14px;font-size:16px;background:var(--bg);color:var(--ink);border-width:1px}.quiz .yes .on{background:#2563c9;color:#fff;border-color:#2563c9}.quiz .no .on{background:#c93f23;color:#fff;border-color:#c93f23}.qa{grid-column:1/-1;font-size:15.5px;color:var(--mute)}.qa:empty{display:none}
+/* 활동지: 질문, 쓰는 칸, 예시 */
+.sheet{background:var(--bg);border:1px solid var(--ink);padding:clamp(16px,1.6vw,26px)}.sr{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1.25fr) minmax(0,1fr);gap:8px 24px;padding:13px 0;border-top:1px solid var(--line);align-items:start}.sr label b{display:block}.sr label span{font-size:15.5px;color:var(--mute)}
+.sheet textarea{width:100%;min-height:62px;font:500 17px/1.5 "IBM Plex Sans KR",sans-serif;padding:9px 12px;border:1px solid var(--ink);border-radius:3px;background:#fff;color:var(--ink);resize:vertical;field-sizing:content}.sheet textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px}.eg{font-size:16px;line-height:1.6;color:var(--mute)}.eg b{margin-right:8px;color:var(--acc)}.sheet .row{border-top:1px solid var(--line);padding-top:16px}.sheet button{min-height:44px;padding:8px 18px;font-size:16px}.sheet button:disabled{opacity:.4;cursor:default}.sheet .sub{background:none;color:var(--ink)}.sv{font-size:15px;color:var(--mute)}
+/* 표시한 글, 주고받은 말, 차례 */
+.doc{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:10px 0 4px}.tx{font-size:1.1em;line-height:1.85;padding:4px 0 14px;white-space:pre-line}.doc dl{margin:0}.doc dl div,.talk div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 18px;padding:9px 0;border-top:1px solid #d3dfee}.doc dt,.talk dt{font-weight:700}.doc dd,.talk dd{margin:0}
+.talk{margin:0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}.talk div:first-child{border-top:0}.talk .fix dt,.talk .fix dd{color:var(--acc);font-weight:700}
+#week .show .vis .fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px 26px;counter-reset:s}.show .vis .fl>li{display:block;counter-increment:s;border-top:2px solid var(--ink);padding:10px 0 0}.fl b::before{content:counter(s);margin-right:9px;color:var(--acc)}.fl p{line-height:1.6}
+.show .pbox{background:#f0f1f3;margin:0}.show .ph{font-family:"IBM Plex Sans KR",sans-serif;font-weight:700;font-size:1.06em;margin:26px 0 4px}.show .vis .tip{margin-bottom:10px}
+@media(max-width:1000px){.sr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sr label{grid-column:1/-1}}
+@media(max-width:820px){.show .tp>div>ol>li{grid-template-columns:2.8rem minmax(0,1fr)}.show .tp>div>ol>li>.vis{grid-column:1/-1}.show .cmp{margin-left:0;width:100%}.four1 button{grid-template-columns:22px minmax(0,1fr)}.four1 span{grid-column:2}}
+@media(max-width:700px){.ill,.gx1{grid-template-columns:minmax(0,1fr)}.ill figure{display:flex;gap:16px;align-items:center}.ill figure svg{width:110px;flex:none}.cam{max-width:230px;margin:0 auto}.sr{grid-template-columns:minmax(0,1fr)}
+.bk thead{display:none}.bk,.bk tbody,.bk tr,.bk td,.bk caption{display:block;width:auto!important}.bk tr{border-top:1px solid var(--line);padding:9px 0}.bk td{border:0;padding:2px 0}.bk td:not(:first-child)::before{content:attr(data-h);display:inline-block;margin-right:.7em;color:var(--acc);font-weight:700;font-size:.92em}.quiz li{grid-template-columns:minmax(0,1fr)}.doc dl div,.talk div{grid-template-columns:4.6em minmax(0,1fr)}}
+
+/* 코드, 눌러 보는 셔터, 명암비 재기, 4주차 아이디어 뽑기 */
+.cd{margin:0;padding:6px 0 14px;font:500 16px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,"IBM Plex Sans KR",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.shut{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:10px 0 16px;margin-top:20px}.shut>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;align-items:center}.shut dl{margin:0}.shut dl div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 18px;padding:9px 0;border-top:1px solid var(--line);align-items:center}.shut dt{font-weight:700}.shut dd{margin:0}
+#sb{--p:0;width:132px;height:132px;border-radius:50%;border:0;padding:0;line-height:1.4;font-size:16px;color:var(--ink);background:radial-gradient(closest-side,#fff 80%,transparent 81%),conic-gradient(var(--rose) calc(var(--p)*360deg),#cfd8e4 0);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sw{display:grid;place-items:center;height:100px;font-weight:700;border:1px solid var(--line)}.shut input{width:72px;height:44px;padding:3px;border:1px solid var(--ink);border-radius:3px;background:#fff;cursor:pointer}
+.show #draw{padding:0;background:none;margin:0}.show #draw .out{background:#fff}.show #draw h2{font:700 1.06em/1.5 "IBM Plex Sans KR",sans-serif}
+#week .show #draw ul{list-style:none}
+.bk.num td:not(:first-child),.bk.num th:not(:first-child){width:12%}.chip{display:inline-block;width:16px;height:16px;border:1px solid var(--ink);vertical-align:-2px;margin-right:8px}.show code{font:500 .94em ui-monospace,SFMono-Regular,Menlo,Consolas,"IBM Plex Sans KR",monospace;overflow-wrap:anywhere}
+#sb{display:grid;place-content:center;text-align:center}
+@media(max-width:700px){.shut>div{grid-template-columns:minmax(0,1fr);justify-items:center}.shut dl,.sw{width:100%}.shut dl div{grid-template-columns:6em minmax(0,1fr)}}
+@media(max-width:820px){.show #draw .pick{grid-template-columns:minmax(0,1fr)}.show #draw .mixr button{white-space:nowrap}}
