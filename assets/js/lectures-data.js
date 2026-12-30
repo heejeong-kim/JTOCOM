@@ -27,7 +27,7 @@ const LECTURES = [
     summary:'IT소프트웨어융합과에서 AI를 이해하고 디지털 정보를 판단하는 역량을 기르는 수업을 진행합니다.', thumb:'outputs/202701_ailiteracy/assets/thumb/cover.webp',
     links:[{ label:'강의교안', url:'outputs/202701_ailiteracy/index.html' }] },
   { name:'숭의여자대학교 융합 콘텐츠', period:'2027년 1학기', target:'대학', org:'',
-    summary:'IT소프트웨어융합과에서 2050년의 물건을 상상해 이미지·영상·체험 페이지로 만드는 수업(15주)을 진행합니다.', thumb:'outputs/202701_convergent/assets/thumb/cover.webp',
+    summary:'IT소프트웨어융합과에서 일상의 물건을 2050년의 물건으로 상상해 웹 작품으로 만드는 수업(15주)을 진행합니다.', thumb:'outputs/202701_convergent/assets/thumb/cover.webp',
     links:[{ label:'강의교안', url:'outputs/202701_convergent/index.html' }] },
   { name:'Family AI Class AI 활용 기초 교육', period:'2026.12', target:'기업', org:'',
     summary:'경영진·임직원 대상으로 문서·데이터·마케팅 업무를 생성형 AI에 맡기는 실습 교육(4시간)을 진행합니다.', thumb:'outputs/20261226_familyai/assets/thumb/cover.webp',

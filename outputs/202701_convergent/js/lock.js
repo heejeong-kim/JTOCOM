@@ -1,10 +1,10 @@
 /* 주차별 교안 비밀번호 잠금
- * - 첫 화면만 공개하고 주차별 교안은 AES-GCM(PBKDF2-SHA256 210,000회)으로 암호화함 (js/locked.js)
+ * - 첫 화면만 공개하고 나머지 페이지는 AES-GCM(PBKDF2-SHA256 210,000회)으로 암호화함 (locked.js)
  * - 비밀번호 원문과 평문 본문은 소스에 없음
- * - 한 번 입력하면 같은 탭에서는 모든 주차를 다시 묻지 않고 엶 (sessionStorage) */
+ * - 한 번 입력하면 같은 탭에서는 모든 페이지를 다시 묻지 않고 엶 (sessionStorage) */
 (() => {
   const KEY = 'convergent-202701-pw', ITER = 210000;
-  const week = document.body.dataset.week, hash = location.hash;
+  const { page, root } = document.currentScript.dataset, hash = location.hash;
   const form = document.getElementById('lockForm');
   const input = form.querySelector('input'), button = form.querySelector('button'), status = form.querySelector('.lock-status');
   const saved = () => { try { return sessionStorage.getItem(KEY); } catch { return null; } };
@@ -20,10 +20,10 @@
     return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(16, 28) }, k, b.slice(28))));
   };
 
-  /* 원본 주차 페이지로 교체: 암호화된 스크립트는 문서 안에 넣어 실행함 */
+  /* 원본 페이지로 교체: 암호화된 스크립트는 문서 안에 넣어 실행함 */
   const render = d => {
-    const html = d.pages[week].replace(/<script src="\.\.\/js\/([\w-]+\.js)"><\/script>/g,
-      (tag, name) => name in d.files ? '<script>' + d.files[name] + '<\/script>' : tag);
+    const html = d.pages[page].replace('</body>', () => `<script src="${root}js/unlocked.js"><\/script></body>`)
+      .replace(/<script src="(?:\.\.\/)?js\/([\w-]+\.js)"><\/script>/g, (tag, name) => name in d.files ? '<script>' + d.files[name] + '<\/script>' : tag);
     document.open(); document.write(html); document.close();
     if (!hash) return;
     const move = () => document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();

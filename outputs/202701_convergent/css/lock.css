@@ -10,3 +10,4 @@
 /* 이미 연 탭에서는 비밀번호 창이 깜빡이지 않도록 숨김 */
 .lock-opening .lock-box{visibility:hidden}
 @media(max-width:480px){.lock-row{flex-direction:column}.lock-row input{flex:none}.lock-row button{justify-content:center}}
+.lock-box p a{display:inline-block;padding:12px 0}

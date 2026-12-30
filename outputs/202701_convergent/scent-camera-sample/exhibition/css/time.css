@@ -1,0 +1,41 @@
+/* 시간 보관함: 어두운 전시실 벽에 필름을 걸고, 해가 바뀌면 같은 자리에서 모습만 달라짐 */
+.time{position:relative;padding:clamp(56px,6vw,104px) var(--g);background:linear-gradient(#161513,#1d1c19 40%,#161513)}
+.tt{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 36px}.tt h2:focus{outline:0}#now{color:var(--point);font-size:18px}
+.tl{display:flex;align-items:center;gap:clamp(20px,3vw,56px);margin:clamp(24px,2.6vw,44px) 0 clamp(28px,3vw,52px)}
+.tl fieldset{position:relative;flex:1;margin:0;padding:0;border:0;display:grid;grid-template-columns:1fr 1fr 1fr auto}
+.tl legend,#films legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tl fieldset::before,.tl fieldset::after{content:"";position:absolute;left:0;right:70px;top:11px;height:2px;background:#ffffff38}
+.tl fieldset::after{background:var(--point);transform-origin:0 50%;transform:scaleX(var(--era,0));transition:transform 1.2s ease}
+.tl label,#films label{position:relative;cursor:pointer}.tl input,#films input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tl span{display:block;padding-top:32px;font-size:16px;line-height:1.45;color:var(--soft);min-width:70px}.tl b{display:block;color:#fff;font-size:19px;font-weight:600}
+.tl span::before{content:"";position:absolute;z-index:1;left:0;top:0;width:24px;height:24px;border-radius:50%;background:#2c2a26;box-shadow:inset 0 0 0 2px #ffffff80}
+.tl input:hover+span::before{box-shadow:inset 0 0 0 2px var(--point)}.tl input:checked+span::before{background:var(--point);box-shadow:0 0 0 6px #dfcac638}.tl input:focus-visible+span{outline:3px solid var(--point);outline-offset:6px}
+#flow{flex:none;min-width:176px;justify-content:center;background:none}
+#demo{margin-bottom:22px;color:var(--soft)}
+#films,#lost{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3vw,48px) clamp(16px,1.8vw,32px)}
+#films h3{margin:16px 0 0;font:600 19px/1.4 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;letter-spacing:0}#films p{min-height:3.2em;font-size:16px;line-height:1.6;color:var(--soft)}
+.tf{position:relative;overflow:hidden;border-radius:4px;background:#0d0c0b;box-shadow:0 0 0 1px #ffffff24,0 18px 34px #0008}
+.tf .fv{opacity:calc(.04 + var(--left)*.96);transition:opacity 1.6s ease}.tf .fv img{filter:saturate(calc(.15 + var(--left)*.85));transition:filter 1.6s ease}
+#films .gone .fv{opacity:.05}#films .gone .fv img{filter:blur(7px) saturate(0)}#films .gone h3{color:var(--soft)}
+/* 타임캡슐 덮개: 사진기 몸체와 같은 하늘색 금속, 여는 해가 새겨져 있고 가운데 틈으로 필름이 비침 */
+.cap8{position:absolute;inset:0;pointer-events:none}.cap8 i{position:absolute;left:0;right:0;height:46%;background:linear-gradient(100deg,#7f999f,#b3c7cd 30%,#93abb3 62%,#728b92);transition:translate 1.1s cubic-bezier(.6,0,.2,1)}
+.cap8 i:first-child{top:0;translate:0 -102%;box-shadow:inset 0 -2px 0 #26313499,0 3px 8px #000a}.cap8 i:nth-child(2){bottom:0;translate:0 102%;box-shadow:inset 0 2px 0 #ffffff70,0 -3px 8px #000a}
+.cap8 b{position:absolute;left:50%;top:50%;translate:-50% -50%;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font:600 21px/1 "IBM Plex Sans KR",sans-serif;color:#fff;background:radial-gradient(circle at 36% 28%,#55524c,#23221f 62%);box-shadow:0 0 0 5px #c9d3d6,0 0 0 6px #3a4447,0 6px 14px #000b;scale:.6;opacity:0;transition:scale .6s,opacity .6s}
+#films .shut .cap8 i{translate:none}#films .shut .cap8 b{scale:1;opacity:1;transition-delay:.7s}
+#films .open .tf{box-shadow:0 0 0 1px #dfcac6aa,0 0 60px #dfcac640}
+#films fieldset{position:relative;margin:12px 0 0;padding:0;border:0;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;transition:opacity .4s}#films fieldset:disabled{opacity:0;visibility:hidden}
+#films span:not(.fv){display:grid;place-items:center;min-height:44px;background:#2c2a26;color:#d9d4cb;font-size:15px;white-space:nowrap}#films label:first-of-type span{border-radius:8px 0 0 8px}#films label:last-of-type span{border-radius:0 8px 8px 0}
+#films input:hover+span{background:#3b3933}#films input:checked+span{background:#f3e7e4;color:#23221f;font-weight:600}#films input:focus-visible+span{outline:3px solid var(--point);outline-offset:3px;position:relative;z-index:1}
+/* 보관소: 빈 액자에 냄새의 빛깔만 남아 천천히 흔들림 */
+.lost{margin-top:clamp(56px,6vw,100px)}.lost h3{font:500 clamp(25px,2.3vw,36px)/1.35 Hahmlet,"Apple SD Gothic Neo",serif}.lost>p{margin:8px 0 28px;color:var(--soft)}
+#lost li{animation:none}#lost h4{display:grid;place-items:center;text-align:center;padding:16px;aspect-ratio:16/10;margin:0;font:400 clamp(22px,2vw,32px)/1.4 Hahmlet,"Apple SD Gothic Neo",serif;color:rgb(var(--tint));background:radial-gradient(ellipse at 50% 60%,rgba(var(--tint),.34),rgba(var(--tint),.08) 45%,#0d0c0b 72%) 50% 50%/150% 150%;box-shadow:inset 0 0 0 1px #ffffff2e;border-radius:4px;animation:drift 14s ease-in-out infinite alternate}@keyframes drift{from{background-position:20% 40%}to{background-position:80% 65%}}
+#lost li:nth-child(2n) h4{animation-delay:-6s}#lost p{font-size:16px;line-height:1.55;color:var(--soft)}#lost h4+p{margin-top:14px;color:var(--point);font-weight:500}
+#lost .mine{animation:hang 1.4s ease both}@keyframes hang{from{opacity:0;transform:translateY(-22px)}}
+.lost>p:last-child{margin:40px 0 0;color:#fff}
+/* 첫 화면에서 가는 연결 */
+#timeb{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:4px 2px;border:0;border-top:1px solid #ffffff2e;margin-top:8px;background:none;color:#fff;font-size:17px;font-weight:600;white-space:nowrap;text-align:left}#timeb svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#timeb small{font-size:16px;font-weight:400;color:var(--soft)}#timeb .go{margin-left:auto;color:var(--point);font-weight:500}#timeb:hover .go{text-decoration:underline;text-underline-offset:5px}
+#shoot:not([data-lv="3"],[data-lv="4"]) #timeb{display:none}
+@media(max-width:1180px){#films,#lost{grid-template-columns:repeat(3,minmax(0,1fr))}#films fieldset{grid-template-columns:1fr 1fr}#films fieldset:disabled{display:none}#films span:not(.fv),#films label span{border-radius:0!important}}
+@media(max-width:860px){#films,#lost{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.tl{flex-direction:column;align-items:stretch;position:sticky;top:55px;z-index:4;margin-inline:-20px;padding:14px 20px;background:#1a1916f2}.tl b{font-size:16px}.tl span{font-size:14.5px;min-width:56px}.tl fieldset::before,.tl fieldset::after{right:56px}#flow{min-height:46px}
+  .cap8 b{width:68px;height:68px;font-size:16px}#films h3{font-size:17px}#films p{font-size:15px;min-height:4.8em}#lost h4{font-size:20px;padding:10px}#lost p{font-size:15px}#timeb{min-height:46px;font-size:16px;margin-top:4px}#timeb small{display:none}.et .eb .btn{font-size:15px;padding:0 4px;letter-spacing:-.02em}}
+@media(prefers-reduced-motion:reduce){.time *,.time *::before,.time *::after{animation:none!important;transition:none!important}}

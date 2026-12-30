@@ -1,5 +1,5 @@
 /* 공통 스타일과 1600px 배치 */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#17150e);--ink:light-dark(#17150e,#f6f2e2);--mute:light-dark(#5d594c,#bdb7a2);--line:light-dark(#d9d5c6,#45402f);--y:#ffd91a;--yi:#17150e;--sky:light-dark(#d5ecf5,#17323d);--red:light-dark(#c4163f,#ff8ba3)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17150e);--ink:light-dark(#17150e,#f6f2e2);--mute:light-dark(#5d594c,#bdb7a2);--line:light-dark(#d9d5c6,#45402f);--y:#ffd91a;--yi:#17150e;--sky:light-dark(#f2f0e9,#24221a);--red:light-dark(#c2261b,#ff7a66)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -79,7 +79,7 @@ nav{gap:8px}nav a{flex:1 0 auto;font-size:17px;padding:0 15px;min-height:50px}
 .hero .subj{font:800 clamp(22px,2vw,34px)/1.2 Hahmlet,serif}.subj span{font:500 .58em/1.4 "IBM Plex Sans KR",sans-serif;margin-left:12px}
 .src{max-width:none;overflow-wrap:normal}.src a{white-space:nowrap}@media(min-width:1100px){.src{white-space:nowrap}}
 /* 플로팅 TOP 버튼 */
-#top{position:fixed;right:clamp(14px,1.5vw,24px);bottom:20px;z-index:6;width:60px;height:60px;min-height:0;padding:0;justify-content:center;border-radius:50%;border:3px solid #17150e;background:#e8305a;color:#fff;font-size:16px}
+#top{position:fixed;right:clamp(14px,1.5vw,24px);bottom:20px;z-index:6;width:60px;height:60px;min-height:0;padding:0;justify-content:center;border-radius:50%;border:3px solid #17150e;background:#d92b1f;color:#fff;font-size:16px}
 #top:hover{background:#17150e}@media print{#top{display:none}}
 /* 푸터: 과목명은 왼쪽, 저작권은 오른쪽이며 TOP 버튼은 푸터와 주차 이동 버튼 위에서 멈춤 */
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 28px}footer p:last-child{margin-left:auto;text-align:right}
@@ -88,3 +88,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 28px}fo
 /* 휴대폰: TOP 버튼을 줄여 글을 덜 가리고, 아주 좁은 화면에서는 저작권 문구의 줄을 바꿈 */
 @media(max-width:560px){#top{width:48px;height:48px;font-size:13px;right:10px;bottom:14px}}
 @media(max-width:350px){footer p:last-child{white-space:normal}}
+
+/* 헤더의 강의 첫 페이지 아이콘(펼친 책) */
+.cover{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav .ic{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}nav .ic .cover{width:23px;height:23px}

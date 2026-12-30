@@ -1,0 +1,43 @@
+/* 늘 이어지는 잔잔한 움직임: 전시와 1~15주차 모든 화면에 함께 쓰임
+   맨 위의 멈춤 버튼을 누르거나 기기에서 움직임 줄이기를 켜면 모두 멈춤 */
+#mot{flex:none;align-self:center;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid #ffffff59;border-radius:50%;background:none;color:#fff}#mot:hover{background:var(--point);color:var(--ink);border-color:var(--point)}
+#mot svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* 1 냄새가 번지듯 바탕 뒤로 옅은 색이 흘러다님 */
+body.inweek{background:var(--paper)}.inweek #wtop,.inweek #wbody{background:none;position:relative}
+.haze{display:none}.inweek .haze{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--paper);pointer-events:none}
+.haze i{position:absolute;width:75vmax;height:75vmax;border-radius:50%;left:-18vmax;top:-22vmax;background:radial-gradient(closest-side,#e2b9b1b3,#e2b9b100);animation:hz1 26s ease-in-out infinite alternate}
+.haze i:nth-child(2){left:auto;right:-20vmax;top:10vmax;background:radial-gradient(closest-side,#a9c1c9b8,#a9c1c900);animation:hz2 32s ease-in-out infinite alternate}
+.haze i:nth-child(3){left:22vmax;top:auto;bottom:-34vmax;background:radial-gradient(closest-side,#e6cfa899,#e6cfa800);animation:hz3 38s ease-in-out infinite alternate}
+@keyframes hz1{to{transform:translate(34vmax,20vmax) scale(1.15)}}@keyframes hz2{to{transform:translate(-36vmax,-14vmax) scale(.9)}}@keyframes hz3{to{transform:translate(18vmax,-26vmax) scale(1.2)}}
+/* 2 사진은 액자 안에서 천천히 다가오고 물러남 */
+.shots figure{overflow:hidden}
+.ph img,.shots img,.end>img{animation:dr1 17s ease-in-out infinite alternate}
+@keyframes dr1{from{transform:scale(1.01)}to{transform:scale(1.075) translate(-1%,-1%)}}@keyframes dr2{from{transform:scale(1.075) translate(1.2%,.6%)}to{transform:scale(1.015) translate(-.4%,0)}}
+li:nth-child(even) .ph img,article:nth-child(even) .ph img,.shots figure:nth-child(2) img,.per .ph img,.pick .ph img{animation-name:dr2;animation-duration:21s}
+/* 문서와 웹 화면 그림은 글자가 보이므로 그대로 두고 빛만 지나감 */
+.pdf .ph img,.docs .ph img,.web .ph img,.pins .ph img{animation:none}
+.pdf .ph::after,.docs .ph::after,.web .ph::after,.pins .ph::after,.plate::after,.tree .root::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,#fff0 40%,#ffffff4d 50%,#fff0 60%);transform:translateX(-100%);animation:shine 9s ease-in-out infinite}
+@keyframes shine{0%,35%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+.plate,.tree .root{position:relative;overflow:hidden}
+/* 3 부품은 숨 쉬듯 움직임 */
+
+
+.cam7{animation:float 7s ease-in-out infinite}@keyframes float{50%{transform:translateY(-7px)}}
+.box7:not([data-s=work]) .ln{animation:lens 4.5s ease-in-out infinite}@keyframes lens{50%{outline-color:#8d7b77}}
+.mini li:nth-child(2) .cam7{animation-delay:-2s}.mini li:nth-child(3) .cam7{animation-delay:-4s}.mini .cam7{animation-name:float2}@keyframes float2{50%{transform:translateY(-3px)}}
+/* 4 이어지는 것들은 흐르는 빛으로 차례를 보여 줌 */
+.ipo li:not(:last-child)::after,.sum li:not(:first-child)::before{animation:nudge 3.6s ease-in-out infinite}.ipo li:nth-child(2)::after{animation-delay:.6s}@keyframes nudge{50%{scale:1.22}}
+.grow b,.four li::before{animation:soft 5s ease-in-out infinite}.grow li:nth-child(2) b,.four li:nth-child(2)::before{animation-delay:.6s}.grow li:nth-child(3) b,.four li:nth-child(3)::before{animation-delay:1.2s}.grow li:nth-child(4) b,.four li:nth-child(4)::before{animation-delay:1.8s}@keyframes soft{50%{transform:translateY(-4px)}}
+.tree .q1,.tree .q2,.retro li{animation:lit 8s ease-in-out infinite}.tree .q1{--c:#b9cbd1}.tree li:nth-child(2)>.q1,.tree li:nth-child(2)>.q2{animation-delay:4s}.retro li:nth-child(2){animation-delay:2s}.retro li:nth-child(3){animation-delay:4s}.retro li:nth-child(4){animation-delay:6s}@keyframes lit{25%{background-color:var(--c,#f6e7e3)}}
+#wbody mark{background-size:200% 100%;background-image:linear-gradient(#0000 58%,#0000 58%),linear-gradient(90deg,#e3bdb6,#f0d6d0 50%,#e3bdb6);background-size:100% 100%,200% 42%;background-position:0 0,0 100%;background-repeat:no-repeat,repeat-x;background-color:#0000;animation:flow 7s linear infinite}@keyframes flow{to{background-position:0 0,-200% 100%}}
+/* 5 전시: 라벨의 질문과 마지막 질문은 빛이 옅게 오감, 결말의 장면은 천천히 다가옴 */
+.ask,.end h2{animation:glowt 7s ease-in-out infinite alternate!important}@keyframes glowt{from{text-shadow:0 0 0 #dfcac600}to{text-shadow:0 0 34px #dfcac699}}
+#ending[open] .sc{animation:come 26s ease-in-out infinite alternate}@keyframes come{to{scale:1.045}}
+.grown[data-state=done] .held{animation:hover 6s 3s ease-in-out infinite}@keyframes hover{50%{transform:translateY(-1.6%) rotate(.5deg)}}
+
+/* 6 네 갈래의 그림이 차례로 밝아짐 */
+.ways button:not(.ok) img{animation:wake 16s ease-in-out infinite}.ways li:nth-child(2) img{animation-delay:4s!important}.ways [data-first="보냄"] li:nth-child(1) img{animation-delay:8s!important}.ways [data-first="보냄"] li:nth-child(2) img{animation-delay:12s!important}@keyframes wake{0%,26%,100%{filter:brightness(.72)}13%{filter:brightness(1.08)}}
+
+.still *,.still *::before,.still *::after{animation-play-state:paused!important}
+.still .stage,.still .label>*,.still .ctl,.still .ways,.still .et>*,.still dialog[open],.still #el,.still #ef,.still #ev,.still .sc,.still .li,.still .on{animation:none!important}
+@media(prefers-reduced-motion:reduce){.haze i,.ph img,.shots img,.end>img,.ph::after,.plate::after,.tree .root::after,.cam7,.ln,.ipo li::after,.sum li::before,.grow b,.four li::before,.tree p,.retro li,#wbody mark,.ask,.end h2,.sc,.held,.ways img{animation:none!important}}

@@ -1,0 +1,206 @@
+/* 2050 미래 박물관의 예시 작품 상세 */
+body {
+  --sample-stone: #e2e9e9;
+  --sample-ink: #192b36;
+  --sample-muted: #425b67;
+  --sample-metal: #172732;
+  --sample-brass: #c6a577;
+  --sample-inset: clamp(20px, 5.5vw, 88px);
+  --acc: #2b6077;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 32% 7%, #f4f4ec, transparent 69%), var(--sample-stone);
+  color: var(--sample-ink);
+}
+#nav, .sample-sheet [hidden] { display: none; }
+
+.sample-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding: 6px max(var(--sample-inset), calc((100% - 1450px) / 2));
+  border-bottom: 1px solid #c6a57780;
+  background: #101b24;
+  color: #eee4d4;
+}
+.sample-header span { font-size: 13px; font-weight: 600; }
+.sample-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: #f6e9d2;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.sample-back svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #dbbc8c;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sample-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.sample-back:focus-visible { outline-color: #ebce9d; }
+
+.sample-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(27px, 5vw, 78px);
+  width: min(1450px, 100% - 2 * var(--sample-inset));
+  padding-block: clamp(32px, 7.5vw, 116px);
+  margin-inline: auto;
+  flex: 1 0 auto;
+}
+.sample-figure { margin: 0; }
+.sample-visual {
+  display: grid;
+  place-items: center;
+  padding: 7px;
+  aspect-ratio: 16 / 11;
+  border: 1px solid #ad936d;
+  background: #131f2a;
+  color: #f6ebda;
+  box-shadow: inset 0 0 0 3px #24353e, 0 16px 39px #172e402a;
+}
+.sample-visual img, .sample-visual svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  border: 1px solid #4c5961;
+}
+.sample-visual svg { padding: 12px; }
+.sample-drawing svg { background: #ebdfc8; }
+.sample-figure figcaption {
+  margin-top: 9px;
+  color: var(--sample-muted);
+  font-size: 12px;
+  text-align: end;
+}
+.sample-figure.demo-active .sample-visual {
+  border-color: #ae8651;
+  box-shadow: inset 0 0 0 3px #354748, 0 15px 40px #7a5c3133;
+}
+.sample-image-fallback {
+  padding: 18px;
+  text-align: center;
+}
+
+.sample-details { align-self: center; }
+.sample-meta {
+  margin-bottom: 11px;
+  color: var(--sample-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.sample-details h1 {
+  font: 600 clamp(35px, 4.5vw, 74px)/1.17 Hahmlet, "Apple SD Gothic Neo", serif;
+  letter-spacing: -.07em;
+  overflow-wrap: anywhere;
+}
+.sample-description {
+  margin-top: 13px;
+  color: var(--sample-muted);
+  font-size: clamp(16px, 1.4vw, 21px);
+  line-height: 1.6;
+}
+.sample-demo {
+  margin-top: clamp(20px, 2.6vw, 38px);
+  padding: clamp(15px, 2vw, 26px);
+  border: 1px solid #a3b2b9;
+  background: #f8f8f06b;
+}
+.sample-demo h2, .sample-question h2 {
+  margin: 0 0 5px;
+  color: var(--sample-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+#scene { line-height: 1.56; }
+.demo-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 13px;
+}
+.demo-actions button {
+  min-height: 44px;
+  justify-content: center;
+  padding: 8px 13px;
+  border: 1px solid var(--sample-metal);
+  border-radius: 0;
+  background: var(--sample-metal);
+  box-shadow: inset 0 1px #c6a5778c;
+  color: #f7eee0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.demo-actions button:not(:disabled):hover { background: #2b4350; }
+.demo-actions #reset {
+  border-color: #a7967d;
+  background: #eee7db;
+  box-shadow: inset 0 1px #fff8eb;
+  color: #253b49;
+}
+.demo-actions #reset:not(:disabled):hover { background: #e9dbc3; }
+.demo-actions #reset:disabled { opacity: .58; cursor: default; }
+.demo-result:not(:empty) {
+  margin-top: 13px;
+  padding: 10px 12px;
+  border-inline-start: 3px solid #ad8852;
+  background: #dce5e5;
+  color: var(--sample-ink);
+  font-weight: 600;
+}
+.sample-question {
+  margin-top: clamp(24px, 3vw, 43px);
+  padding-top: 15px;
+  border-top: 1px solid #9aaeb5;
+}
+.sample-question p {
+  font: 600 clamp(17px, 1.6vw, 24px)/1.48 Hahmlet, "Apple SD Gothic Neo", serif;
+  letter-spacing: -.035em;
+}
+.sample-footer {
+  display: block;
+  padding: 17px max(var(--sample-inset), calc((100% - 1450px) / 2));
+  border-top: 1px solid #a0b3bc;
+  color: var(--sample-muted);
+}
+.sample-footer p:last-child {
+  margin: 0;
+  font-size: 12px;
+  text-align: left;
+  white-space: normal;
+}
+
+.sample-drawing svg :is(g, path, circle) { transform-box: fill-box; }
+.sw, .sw2 { transform-origin: 50% 100%; animation: sway 3.4s ease-in-out infinite alternate; }
+.sw2 { animation-duration: 4s; }
+.bl { animation: blink 1.8s ease-in-out infinite alternate; }
+.lid { animation: lid 3s ease-in-out infinite alternate; }
+.mh { transform-origin: 50% 100%; animation: hand 10s linear infinite; }
+@keyframes sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes blink { from { opacity: .25; } }
+@keyframes lid { to { transform: translateY(-34px); } }
+@keyframes hand { to { transform: rotate(360deg); } }
+
+@media (max-width: 760px) {
+  .sample-sheet { grid-template-columns: minmax(0, 1fr); }
+  .sample-header span { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sample-drawing svg * { animation: none; }
+}

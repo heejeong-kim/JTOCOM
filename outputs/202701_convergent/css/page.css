@@ -20,7 +20,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .reel{display:grid;gap:12px;margin-bottom:22px}.reel>div,.mixr{display:grid;grid-template-columns:8.2em minmax(0,1fr) 68px;gap:16px;align-items:center}.mixr button{grid-column:2;justify-self:end}.reel label{font-weight:700}
 .out{background:var(--tint);padding:clamp(22px,2.6vw,44px);display:flex;flex-direction:column;justify-content:center}
 #cp{vertical-align:middle;position:relative;margin-left:8px;width:23px;height:23px;min-height:0;padding:0;border-width:1.5px;border-radius:4px;justify-content:center;background:var(--bg);color:var(--ink)}#cp::after{content:"";position:absolute;inset:-11px}#cp svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-#cp .i2,#cp.ok .i1{display:none}#cp.ok .i2{display:block}#cp:hover{background:var(--hl);color:var(--ink)}.use{border-top:2px solid var(--ink);padding-top:20px;margin-top:8px}.use h3{margin-bottom:10px}.use .btn{margin-top:20px}#cpm{min-height:1.65em;margin-top:6px;font-weight:700;color:var(--acc)}
+#cp .i2,#cp.ok .i1{display:none}#cp.ok .i2{display:block}#cp:hover{background:var(--hl);color:var(--ink)}.use{border-top:1px solid var(--ink);padding-top:20px;margin-top:8px}.use h3{margin-bottom:10px}.use .btn{margin-top:20px}#cpm{min-height:1.65em;margin-top:6px;font-weight:700;color:var(--acc)}
 input[type=text],select{width:100%;font-family:inherit;font-weight:500;font-size:17px;line-height:1.3;min-height:50px;padding:10px 12px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}
 select{width:auto;font-size:16px}
 .keep{display:flex!important;align-items:center;gap:8px;min-height:44px;margin:0!important;font-weight:400!important}
@@ -73,5 +73,12 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 28px}fo
 @media(max-width:350px){footer p:last-child{white-space:normal}}
 
 /* 머리글의 작은 그림과 결과물 표시 */
-.case{position:relative;border-bottom:5px solid var(--ink);padding:0 12px;display:grid;place-items:end center}.case svg{width:100%;display:block}
+.case{position:relative;border-bottom:2.5px solid var(--ink);padding:0 12px;display:grid;place-items:end center}.case svg{width:100%;display:block}
 mark{color:inherit;font-weight:700;background:var(--hl);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* 헤더의 강의 첫 페이지 아이콘(펼친 책) */
+.cover{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav .ic{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}nav .ic .cover{width:23px;height:23px}
+
+/* 헤더: 첫 화면, OT와 같은 짙은 배경에 지금 주차만 노란색으로 보임 */
+nav{background:#17150e;color:#fff;border-bottom:0}nav a{color:#fff}nav a:hover{background:#3a3626}nav a.on,nav a.on:hover{background:#ffd91a;color:#17150e}
