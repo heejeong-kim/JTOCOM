@@ -1,0 +1,223 @@
+/* 주차별 교안 페이지. 색은 styles.css의 값을 함께 씀 */
+/* 본문은 1600px까지 모두 쓰고, 화면이 더 넓으면 가운데에 놓음 */
+.w-page{overflow-x:clip} /* 폭과 좌우 여백은 styles.css의 --wide, --pad, --out을 메인 화면과 함께 씀 */
+
+/* 히어로: 왼쪽에 전체 커리큘럼, 주차, 주제, 요약을 차례로 놓고 오른쪽에 그림을 둠 */
+.w-hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(180px,24vw,420px);padding-right:var(--out);background:var(--main)}
+.w-side{padding:clamp(22px,2.2vw,36px) 3vw clamp(24px,2.4vw,40px) var(--pad)}
+.w-back{display:inline-block;padding:.4em 1.1em;border-radius:99px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;text-decoration:none}.w-back:hover{background:#fff;color:var(--ink)}
+.w-no{margin-top:clamp(18px,1.9vw,32px);font-size:clamp(21px,1.6vw,28px);line-height:1.2;font-weight:700}
+.w-side h1{margin:.12em 0 .3em;padding:0;font-size:clamp(30px,3.1vw,52px);line-height:1.2;letter-spacing:-.05em;text-wrap:balance}
+.w-sum{font-size:clamp(17px,1.2vw,20px);font-weight:600;text-wrap:pretty}
+.w-hero>img{height:100%;min-height:200px;object-fit:cover}
+
+/* 플로팅 버튼: 목차와 TOP. 목차는 누를 때만 열림 */
+.w-float{position:fixed;right:6px;bottom:56px;z-index:5;display:grid;justify-items:end;gap:8px}
+.w-float button{position:static;width:50px;height:50px;padding:0;border:2px solid #fff;border-radius:50%;font:700 14px/1 'IBM Plex Sans KR',sans-serif;cursor:pointer}
+.w-tocbtn{background:var(--ink);color:#fff}.w-tocbtn:hover,.w-tocbtn[aria-expanded=true]{background:var(--deep)}
+.w-toc{position:absolute;right:0;bottom:calc(100% + 10px);width:min(380px,calc(100vw - 32px));max-height:min(66vh,620px);overflow-y:auto;overscroll-behavior:contain;padding:18px 22px;border-radius:16px;background:#fff;box-shadow:0 8px 36px #24313d47;font-size:16px;line-height:1.45}
+.w-toc>p{font-size:18px;font-weight:700}
+.w-toc ol{margin:0;padding:0;list-style:none}
+.w-toc a{display:block;padding:7px 0;text-decoration:none}.w-toc a:hover{color:var(--deep);text-decoration:underline;text-underline-offset:4px}
+.w-toc>ol>li{margin-top:8px;border-top:1px solid #d3dcd9}.w-toc>ol>li>a{padding:10px 0 6px;font-weight:700}
+.w-toc ol ol{padding:0 0 6px 14px;font-size:15px}.w-toc ol ol a{padding:5px 0}
+.w-toc a.here{color:var(--deep);font-weight:700}
+
+/* 본문 */
+.w-main{flex:1 0 auto;padding:clamp(28px,2.8vw,44px) var(--pad) 72px;font-size:18px;line-height:1.8}
+/* 큰 제목마다 굵은 구분선, x.x 소제목마다 얇은 구분선 */
+.w-main>section+section{margin-top:84px;padding-top:30px;border-top:8px solid var(--ink)}
+.w-main h2{margin:0 0 24px;font-size:clamp(27px,2.3vw,38px);line-height:1.3;font-weight:700;letter-spacing:-.04em}
+.w-main h3{margin:48px 0 16px;padding-top:26px;border-top:2px solid #a9c4be;font-size:clamp(21px,1.6vw,27px);line-height:1.4;font-weight:700;letter-spacing:-.03em;color:var(--deep)}
+.w-main h4{margin:36px 0 10px;padding-top:20px;border-top:1px solid #aebfba;font-size:20px;line-height:1.45;font-weight:700;letter-spacing:-.02em}
+.w-main h5{margin:26px 0 8px;font-size:17px;font-weight:700}
+.w-main h2,.w-main h3{scroll-margin-top:20px;text-wrap:balance}
+.w-main p{margin:0 0 14px;text-wrap:pretty}
+.w-main ul,.w-main ol{margin:0 0 18px;padding:0 0 0 1.3em}
+.w-main ul{list-style:disc}.w-main li{padding-left:3px}.w-main li+li{margin-top:6px}.w-main li>ul,.w-main li>ol{margin:6px 0 0}
+.w-main li::marker{color:var(--deep);font-weight:700}
+.w-main a{color:var(--deep);text-underline-offset:3px}
+.w-main code{padding:.12em .4em;border-radius:5px;background:#eef3f1;font-size:.93em}
+.w-main blockquote{margin:0 0 20px;padding:14px 20px;border-radius:12px;background:#f1f5f3}
+.w-box{display:inline-block;width:15px;height:15px;margin-right:9px;border:2px solid var(--deep);border-radius:4px;vertical-align:-2px}
+.w-main li:has(>.w-box){list-style:none;margin-left:-1.1em}
+
+/* 표 */
+.w-table{margin:0 0 24px;overflow-x:auto}
+.w-table table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.6}
+.w-table th{padding:10px 14px;border-top:2px solid var(--ink);border-bottom:1px solid #b9c7c3;background:#f1f5f3;text-align:left;font-weight:700}
+.w-table td{padding:11px 14px;border-bottom:1px solid #d3dcd9;vertical-align:top}
+.w-table td:first-child{font-weight:600}
+
+/* 안내 상자: 종류마다 옅은 바탕색과 이름표로 구분함 */
+.w-callout{margin:0 0 26px;padding:20px 24px;border-radius:14px;background:#f1f5f3}
+.w-callout>:last-child,.w-toggle>div>:last-child{margin-bottom:0}
+.w-label{display:inline-block;margin:0 0 10px!important;padding:3px 12px;border-radius:99px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;line-height:1.5}
+.w-btitle{font-size:19px;line-height:1.45;font-weight:700}
+.w-callout.intro{display:block;font-size:inherit;background:var(--sub)}
+.w-callout.intro>*{animation:none}
+.w-callout.case{background:#e8f1f0}.w-callout.case .w-label{background:var(--deep)}
+.w-callout.new{background:var(--foot)}.w-callout.new .w-label{background:#5c4a75}
+.w-callout.key{background:var(--ink);color:#fff}.w-callout.key .w-label{background:var(--point);color:var(--ink)}.w-callout.key a{color:var(--point)}
+.w-callout.warn{background:var(--exam)}.w-callout.warn .w-label{background:var(--exam-deep)}
+.w-callout.sum{background:var(--sub)}
+.w-callout.task{background:#fff;border:2px solid var(--deep)}.w-callout.task .w-label{background:var(--deep)}
+.w-callout blockquote{margin:14px 0 0;padding:0;background:none;font-weight:600}
+
+/* 펼침 상자와 확인 문제 */
+.w-toggle{margin:0 0 14px;border:1px solid #c3d0cc;border-radius:12px}
+.w-toggle summary{padding:14px 18px;font-weight:600;cursor:pointer}.w-toggle summary:hover{color:var(--deep)}
+.w-toggle summary b{margin-right:6px;color:var(--deep)}
+.w-toggle>div{padding:4px 18px 18px}
+
+/* 복사해서 쓰는 프롬프트 */
+.w-prompt{margin:0 0 24px;border:1px solid #cfd2d5;border-radius:14px;background:#eff0f1;overflow:hidden}
+.w-prompt figcaption{display:flex;align-items:center;gap:10px;padding:7px 10px 7px 18px;background:#dfe1e3;font-weight:700;line-height:1.4}.w-prompt figcaption>:first-child{flex:1}
+.w-copied{flex:none;color:var(--deep);font-size:14px;font-weight:600}
+.w-copy{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer}.w-copy:hover{background:#fff}.w-copy.done{color:var(--deep)}
+.w-copy svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.w-copy .b,.w-copy.done .a{display:none}.w-copy.done .b{display:inline}
+.w-prompt pre{margin:0;padding:18px;background:#eff0f1;font:16px/1.75 'IBM Plex Sans KR',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* 그림과 그래프 */
+.w-fig{margin:0 0 26px}
+.w-fig svg{display:block;width:100%;height:auto;max-width:640px;font-family:'IBM Plex Sans KR',sans-serif}
+.w-fig figcaption{margin-top:8px;font-size:15px;line-height:1.5}
+.w-pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.w-flow{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px!important;padding:0!important;list-style:none!important;counter-reset:f}
+.w-flow li{flex:1 1 140px;margin:0!important;padding:12px 16px;border-radius:12px;background:var(--sub);font-weight:600;line-height:1.45;counter-increment:f}
+.w-flow li::before{content:counter(f);display:block;color:var(--deep);font-weight:700}
+
+/* 주차 이동 */
+.w-move{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:72px}
+.w-move a{padding:18px 22px;border-radius:14px;background:var(--sub);color:var(--ink);text-decoration:none;line-height:1.4}.w-move a:hover{background:var(--main)}
+.w-move small,.w-move strong{display:block}.w-move .next{text-align:right}
+
+/* 발전 연표와 포함 관계 그림 */
+.w-line{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 0;margin:0!important;padding:0!important;list-style:none!important}
+.w-line li{position:relative;margin:0!important;padding:24px 18px 0 0!important;border-top:3px solid var(--main);line-height:1.5}
+.w-line li::before{content:'';position:absolute;left:0;top:-9px;width:15px;height:15px;border-radius:50%;background:var(--deep)}
+.w-line b{display:block;font-size:20px;color:var(--deep)}
+.w-nest div{margin-top:12px;padding:16px 18px;border-radius:14px;background:#fff}
+.w-nest{padding:18px 20px;border-radius:16px;background:var(--sub)}.w-nest>div{background:#c5dcd6}.w-nest>div>div{background:#a9cbc5}.w-nest>div>div>div{background:#fff}
+.w-nest p{margin:0}.w-nest b{margin-right:8px}
+.w-fig .mk{transition:opacity .15s}.w-fig .mk:hover{opacity:.75}
+.w-lead h3:first-child{margin-top:0;padding-top:0;border:0}
+.w-tok{display:flex;flex-wrap:wrap;gap:6px}.w-tok span{padding:6px 12px;border-radius:8px;background:var(--sub);font-weight:600;white-space:pre}.w-tok span:nth-child(even){background:#c5dcd6}
+
+/* 도식과 배치 */
+.w-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:44px;align-items:start;margin-bottom:26px}
+.w-split.chart{grid-template-columns:minmax(0,1fr) minmax(0,540px)}
+.w-split>div>:last-child{margin-bottom:0}.w-split>div>:first-child{margin-top:0}
+.w-split>.w-fig{margin:4px 0 0}
+.w-art{max-width:460px}
+.w-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;align-items:start}
+.w-main h3+h4,.w-main h3+.w-two>div>h4{margin-top:4px}
+.w-ic{display:grid;grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px 26px;margin:6px 0 28px!important;padding:0!important;list-style:none!important}
+.w-ic li{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;margin:0!important;padding:18px 14px!important;border-radius:14px;background:var(--paler,#f1f5f3);text-align:center;line-height:1.45}
+.w-ic svg{flex:none;width:46px;height:46px}
+.w-ic b,.w-ic span{display:block}.w-ic span{font-size:16px}
+.w-ic.flow li{background:var(--sub)}
+.w-ic.flow li+li::before{content:'';position:absolute;left:-20px;top:calc(50% - 7px);width:14px;height:14px;background:var(--deep);clip-path:polygon(0 0,100% 50%,0 100%)}
+.w-goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0!important;padding:0!important;list-style:none!important;counter-reset:g}
+.w-goals li{margin:0!important;padding:20px 22px!important;border-radius:14px;background:var(--ink);color:#fff;font-weight:600;line-height:1.55;counter-increment:g}
+.w-goals li::before{content:counter(g);display:block;margin-bottom:4px;color:var(--point);font-size:26px;line-height:1.2;font-weight:700}
+.w-asks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:0 0 24px!important;padding:0!important;list-style:none!important}
+.w-asks li{display:flex;flex-direction:column;justify-content:space-between;gap:10px;margin:0!important;padding:18px 20px!important;border:1px solid #c3d0cc;border-radius:14px;line-height:1.5}
+.w-asks p{margin:0;font-weight:600}.w-asks span{color:var(--deep);font-size:15px;font-weight:600}
+
+/* OT 수강 및 성적 안내: 배점, 상대평가, 실습 채점을 그림으로 보여 줌 */
+.w-guide{display:grid;gap:12px}.w-guide p{margin:0}
+.w-main .w-guide ul{margin:0;padding:0;list-style:none}.w-main .w-guide li{margin:0}
+.w-g-box{padding:16px 20px;border-radius:14px;background:var(--paler,#f1f5f3)}
+.w-g-box.a{background:var(--sub)}
+.w-g-t{font-size:18px;line-height:1.4;font-weight:700;letter-spacing:-.02em}
+.w-g-t+*{margin-top:10px!important}
+.w-g-sum{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:44px}
+.w-g-sum ul{display:grid;grid-template-columns:2fr 2fr 3fr 3fr;gap:28px}
+.w-main .w-g-sum li{position:relative;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:center;column-gap:8px;white-space:nowrap;padding:10px 4px;border-radius:10px;background:#fff;font-size:16px;line-height:1.35;text-align:center}
+.w-g-sum li strong{color:var(--deep);font-size:22px;line-height:1.25;letter-spacing:-.03em}
+.w-g-sum li span{flex:0 0 100%;font-size:15px}
+.w-g-sum li+li::before{content:'+';position:absolute;left:-28px;top:50%;width:28px;transform:translateY(-50%);color:var(--deep);font-size:22px;line-height:1;font-weight:700}
+.w-g-a{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border-radius:10px;background:var(--deep);color:#fff;font-size:16px;line-height:1.3;font-weight:600}
+.w-g-a b{font-size:32px;line-height:1}
+.w-g-a::before{content:'';position:absolute;left:-29px;top:calc(50% - 8px);width:14px;height:16px;background:var(--deep);clip-path:polygon(0 0,100% 50%,0 100%)}
+.w-g-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.w-g-two>div{display:grid;grid-template-columns:300px minmax(0,1fr);align-content:start;align-items:center;column-gap:24px}.w-g-two .w-g-t{grid-column:1/-1}
+.w-g-two .w-fig{width:100%;max-width:300px;margin-bottom:0}.w-g-two .w-g-box>p:last-child{font-size:16px;line-height:1.6}
+.w-g-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.w-main .w-g-3 li{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid #aebfba;border-radius:12px;font-size:16px;line-height:1.5}.w-g-3 svg{flex:none;width:32px;height:32px}
+@media(max-width:1300px){.w-g-two>div{grid-template-columns:minmax(0,1fr);row-gap:10px}.w-g-two .w-fig{margin-inline:auto}}
+
+.w-goals+.w-callout{margin-top:24px}
+
+/* 그림 모션: week.js가 클래스를 붙임. .on이 없으면(화면 밖) 멈춰 있고, 움직임을 끄면 완성된 그림이 그대로 보임 */
+.mo [class*=mo-]{animation-play-state:paused!important}
+.mo.on [class*=mo-]{animation-play-state:running!important}
+[class*=mo-]{--a:mo-none 1ms;--b:mo-none 1ms}
+.mo-in{--a:mo-in .5s ease-out var(--t,0s) backwards}
+.mo-pop{--a:mo-pop .45s ease-out var(--t,0s) backwards}
+.mo-draw{--a:mo-in .2s linear var(--t,0s) backwards,mo-draw .8s ease-in-out var(--t,0s) backwards}
+.mo-gx{--a:mo-gx .8s cubic-bezier(.2,.7,.3,1) var(--t,0s) backwards}
+.mo-gy{--a:mo-gy .8s cubic-bezier(.2,.7,.3,1) var(--t,0s) backwards}
+.mo-bob{--b:mo-bob 3.6s ease-in-out var(--w,1.4s) infinite}
+.mo-go{--b:mo-go 1.8s ease-in-out var(--w,1.4s) infinite}
+.mo-flow{--b:mo-flow 1.6s linear infinite}
+.mo-soft{--b:mo-soft 3.6s ease-in-out var(--w,1.4s) infinite}
+[class*=mo-]{animation:var(--a),var(--b)}
+.mo-pop{transform-box:fill-box;transform-origin:center}
+.mo-gx{transform-box:fill-box;transform-origin:left center}
+.mo-gy{transform-box:fill-box;transform-origin:center bottom}
+@media(prefers-reduced-motion:no-preference){.w-line.mo li::before{animation:mo-dot 3s ease-in-out calc(1.4s + var(--t,0s)) infinite paused}.w-line.mo.on li::before{animation-play-state:running}}
+@keyframes mo-dot{50%{scale:1.35}}
+@keyframes mo-none{from{--z:0}}
+@keyframes mo-in{from{opacity:0}}
+@keyframes mo-pop{from{opacity:0;scale:.4}}
+@keyframes mo-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes mo-gx{from{opacity:0;scale:0 1}}
+@keyframes mo-gy{from{opacity:0;scale:1 0}}
+@keyframes mo-bob{50%{translate:0 -3px}}
+@keyframes mo-go{50%{translate:var(--dx,3px) var(--dy,0)}}
+@keyframes mo-flow{to{stroke-dashoffset:var(--d,-20)}}
+@keyframes mo-soft{50%{opacity:.85}}
+
+@media(max-width:1000px){
+  .w-g-sum,.w-g-two{grid-template-columns:minmax(0,1fr)}
+  .w-g-sum{gap:28px}.w-g-a::before{left:calc(50% - 8px);top:-21px;width:16px;height:14px;clip-path:polygon(0 0,100% 0,50% 100%)}
+  .w-hero{grid-template-columns:minmax(0,1fr) 30vw}
+  .w-split,.w-split.chart,.w-two{grid-template-columns:minmax(0,1fr)}.w-split{gap:20px}.w-two{gap:0}
+  .w-split>.w-fig{width:min(100%,460px);margin-inline:auto}
+  .w-line{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .w-g-sum ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.w-g-sum li+li::before{display:none}.w-g-3{grid-template-columns:minmax(0,1fr)}
+  .w-hero{grid-template-columns:minmax(0,1fr)}.w-hero>img{height:auto;min-height:0;aspect-ratio:2.4}
+  .w-main{font-size:17px}.w-main>section+section{margin-top:60px;border-top-width:6px}
+  .w-float{right:12px;bottom:80px}
+  .w-ic,.w-goals,.w-asks,.w-line{grid-template-columns:minmax(0,1fr)!important}
+  .w-ic li{flex-direction:row;text-align:left}.w-ic.flow li+li::before{left:50%;top:-14px;transform:translateX(-50%) rotate(90deg)}
+  .w-callout{padding:18px}
+  .w-fig:not(.w-art):has(svg){overflow-x:auto}.w-fig:not(.w-art) svg{min-width:480px}
+  .w-pair,.w-move{grid-template-columns:minmax(0,1fr)}
+  /* 칸이 셋 이상인 표는 한 줄을 카드 한 장으로 바꿔 보여 줌 */
+  .w-table table:not([data-cols="2"]),.w-table table:not([data-cols="2"]) :is(tbody,tr,td){display:block}
+  .w-table table:not([data-cols="2"]) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .w-table table:not([data-cols="2"]) tr{padding:12px 0;border-top:1px solid #b9c7c3}
+  .w-table table:not([data-cols="2"]) td{padding:4px 0;border:0}
+  .w-table table:not([data-cols="2"]) td::before{content:attr(data-h);display:block;color:var(--deep);font-size:14px;font-weight:600}
+  .w-table table:not([data-cols="2"]) td:first-child{font-size:17px}
+  .w-table th,.w-table td{padding:9px 10px}
+}
+@page{size:A4;margin:14mm 12mm}
+@media print{.w-page{print-color-adjust:exact;-webkit-print-color-adjust:exact}*,*::before,*::after{animation:none!important;transition:none!important}.w-hero{margin-bottom:24px}.w-weeks,.w-float,.w-move,.w-copy,.w-back{display:none!important}.w-hero>img{max-height:180px}.w-main{padding:0;font-size:14px}.w-main>section+section{margin-top:36px}.w-g-box,.w-g-3 li,.w-callout,.w-prompt,.w-fig,.w-ic li,.w-table tr{break-inside:avoid}.w-split{grid-template-columns:1fr 300px}}
+
+
+/* 시험 제출 안내(8, 15주차) */
+.w-main .w-submit{border:2px solid #2f7269;border-radius:14px;padding:22px 24px;background:#f3f7f5;margin:16px 0 28px}
+.w-main .w-submit p{margin:0 0 14px}.w-main .w-submit-t{font-size:1.25em;font-weight:600;color:#24313d}.w-main .w-submit-t b{color:#2f7269}
+.w-main .w-submit ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.w-main .w-submit li{margin:0;padding:14px;background:#fff;border-radius:10px;display:flex;gap:12px;align-items:flex-start}
+.w-main .w-submit li::before{content:none}
+.w-main .w-submit li svg{width:32px;height:32px;flex:none}.w-main .w-submit li div>b,.w-main .w-submit li div>span{display:block}
+.w-main a.w-submit-a{display:inline-block;margin-top:16px;padding:11px 20px;border-radius:8px;background:#2f7269;color:#fff;font-weight:600;text-decoration:none}
+.w-main a.w-submit-a:hover,.w-main a.w-submit-a:focus-visible{background:#24313d}
+@media(max-width:1000px){.w-main .w-submit ul{grid-template-columns:1fr}}

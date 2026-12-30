@@ -4,6 +4,7 @@
 (() => {
   const KEY = 'ailiteracy-202701-pw';
   const root = document.documentElement;
+  const hash = location.hash;
   const form = document.getElementById('lockForm');
   const [input, button, status] = ['input', 'button', '.lock-status'].map(s => form.querySelector(s));
   const store = (fn) => { try { return fn(sessionStorage); } catch { return null; } };
@@ -21,6 +22,10 @@
     document.open();
     document.write(html);
     document.close();
+    // 문서를 바꾸면 주소의 #위치로 자동 이동하지 않으므로 직접 이동함
+    if (!hash) return;
+    const move = () => document.getElementById(hash.slice(1))?.scrollIntoView();
+    if (document.readyState === 'complete') move(); else window.addEventListener('load', move);
   }
 
   form.addEventListener('submit', async e => {
@@ -39,6 +44,10 @@
       input.select();
     }
   });
+
+  // 좁은 화면에서는 주차 메뉴에서 지금 주차가 가운데 오도록 옮김
+  const now = document.querySelector('#weeknav [aria-current]');
+  if (now) { const bar = now.closest('ul'); bar.scrollLeft = now.offsetLeft + now.offsetWidth / 2 - bar.clientWidth / 2; }
 
   const saved = store(s => s.getItem(KEY));
   if (saved) {

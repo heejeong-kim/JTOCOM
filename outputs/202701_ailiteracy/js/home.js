@@ -13,77 +13,42 @@
     isOpen: open.has(d.id || String(d.week))
   }));
 
+  // 상단 주차 이동 메뉴. 맨 앞은 전체 커리큘럼으로 가는 책장 아이콘. 교안이 없는 주차는 누를 수 없는 글자로 보여 줌
+  document.getElementById('weeknav').innerHTML = `<ul><li class="home"><a href="index.html" title="전체 커리큘럼" aria-label="전체 커리큘럼" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h2v20H2zM20 2h2v20h-2zM4 10.5h16v2H4zM4 20h16v2H4zM5.5 4h3v6.5h-3zM9.5 2.5h2.5v8H9.5zM14 4.200l2.5-.9 2.300 6.5-2.5.9zM5.5 14.5H8V20H5.5zM10.5 13.800h3V20h-3zM15 15h3.5v5H15z"/></svg></a></li>${items.map(i => i.isOpen
+    ? `<li><a href="pages/${i.key}.html" title="${esc(i.name)}">${esc(i.label)}</a></li>`
+    : `<li><span title="${esc(i.name)}">${esc(i.label)}<span class="sr"> ${esc(i.name)}, 교안 없음</span></span></li>`).join('')}</ul>`;
+
   // 기기에서 '동작 줄이기'를 켠 경우 움직이지 않는 그림을 사용함
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches ? '#still' : '';
   board.innerHTML = items.map((i, n) =>
-    `<a href="#${i.key}" style="--n:${n}" aria-label="${esc(i.label)} ${esc(i.name)}"><img src="asset/${i.key}.svg?v=3${still}" alt=""><span>${esc(i.label)}</span></a>`).join('');
+    `<div style="--n:${n}"><img src="asset/${i.key}.svg?v=4${still}" alt=""></div>`).join('');
 
-  // OT~15주차 전체 목록. 썸네일은 그림판의 그림을 움직임 없이(#still) 사용함. 교안이 공개된 주차에만 펼침 버튼을 둠
-  weeks.innerHTML = items.map(i => `<li id="${i.key}">
-    <div class="row">
-      <div class="name"><img src="asset/${i.key}.svg?v=3#still" alt=""><div><p class="no">${esc(i.label)}</p><h3>${esc(i.name)}</h3>${i.isOpen
-        ? '<button class="open" type="button" aria-expanded="false">교안 펼치기</button>' : ''}</div></div>
-      <div class="info"><p class="sum">${esc(i.summary)}</p>
-      <ul>${i.agenda.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>
-    </div></li>`).join('');
+  // OT~15주차 카드 16장. 썸네일은 그림판의 그림을 움직임 없이(#still) 사용함. 공개된 주차는 카드 어디를 눌러도 교안으로 이동하고, 아직 없는 주차는 준비중임을 알려 줌
+  const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  weeks.innerHTML = items.map(i => `<li id="${i.key}"${i.exam ? ' class="exam"' : ''}>
+    <div class="top"><img src="asset/${i.key}.svg?v=4#still" alt=""><p class="no">${esc(i.label)}</p>${i.isOpen
+      ? `<a class="arrow" href="pages/${i.key}.html" aria-label="${esc(i.label)} 강의교안 보기">${ARROW}</a>`
+      : `<button class="arrow soon" type="button" aria-label="${esc(i.label)} 강의교안 준비중">${ARROW}</button>`}</div>
+    <h3>${esc(i.name)}</h3>
+    <p class="sum">${esc(i.goal)}</p>
+    <ul>${i.agenda.map(a => `<li>${esc(a)}</li>`).join('')}</ul></li>`).join('');
 
-  const rowOf = item => document.getElementById(item.key);
-
-  // 교안은 한 번에 한 주차만 해당 줄 아래에 펼침. item이 없으면 모두 접음
-  function unfold(item) {
-    const row = item?.isOpen ? rowOf(item) : null;
-    weeks.querySelectorAll('iframe').forEach(f => f.parentElement !== row && f.remove());
-    // index.html을 더블클릭해서 열어도 교안이 보이도록 fetch 대신 iframe을 사용함
-    if (row && !row.querySelector('iframe')) {
-      const frame = document.createElement('iframe');
-      frame.title = `${item.label} 강의교안`;
-      frame.src = `${item.key}.html`;
-      row.append(frame);
-    }
-    weeks.querySelectorAll('.open').forEach(b => {
-      const on = b.closest('[id]') === row;
-      b.setAttribute('aria-expanded', on);
-      b.textContent = on ? '교안 접기' : '교안 펼치기';
-    });
-  }
-
-  // 주소의 # 값으로 상태를 관리하므로 뒤로 가기와 주차별 링크 공유가 됨
-  function route() {
-    const item = items.find(i => `#${i.key}` === location.hash);
-    if (!item && location.hash) return; // 주차와 관계없는 링크는 고른 주차를 그대로 둠
-    items.forEach((i, n) => [board.children[n], rowOf(i)].forEach(el =>
-      i === item ? el.setAttribute('aria-current', 'true') : el.removeAttribute('aria-current')));
-    unfold(item);
-    if (item) rowOf(item).scrollIntoView({block: 'start'});
-  }
-  window.addEventListener('hashchange', route);
-  // 이미 고른 주차를 다시 누르면 그 줄로 이동함
-  board.addEventListener('click', e => {
-    const a = e.target.closest('a');
-    if (a && a.hash === location.hash) { e.preventDefault(); route(); }
-  });
   weeks.addEventListener('click', e => {
-    const b = e.target.closest('.open');
-    if (!b) return;
-    const key = b.closest('[id]').id;
-    if (b.getAttribute('aria-expanded') === 'true') unfold(null);
-    else if (location.hash === `#${key}`) route();
-    else location.hash = key;
+    // 교안이 없는 주차는 빈 페이지로 보내지 않고 화살표 자리에서 잠시 알려 줌
+    const soon = e.target.closest('.soon');
+    if (soon) {
+      soon.textContent = '준비중';
+      setTimeout(() => { soon.innerHTML = ARROW; }, 1800);
+    }
   });
 
-  // 교안(js/lesson.js)이 알려 준 높이에 맞춰 펼침
-  window.addEventListener('message', e => {
-    const frame = weeks.querySelector('iframe');
-    const h = Number(e.data?.lessonHeight);
-    if (frame && e.source === frame.contentWindow && h > 0) frame.style.height = `${h}px`;
-  });
-
-  // 플로팅 TOP 버튼: 화면을 조금 내리면 나타나고, 고른 주차는 그대로 둔 채 맨 위로 이동함
+  // 플로팅 TOP 버튼: 화면을 조금 내리면 나타나고, 누르면 맨 위로 이동함
   const totop = document.getElementById('totop');
   const sync = () => totop.classList.toggle('on', window.scrollY > 120);
   window.addEventListener('scroll', sync, {passive: true});
   totop.addEventListener('click', () => window.scrollTo({top: 0}));
   sync();
 
-  route();
+  // 목록은 스크립트로 만들므로 index.html#week-05 같은 주소로 열면 그 줄로 직접 이동함
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 })();

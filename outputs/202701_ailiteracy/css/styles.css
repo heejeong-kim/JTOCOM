@@ -1,7 +1,10 @@
 /* 2027년 1학기 메인 화면 */
 /* --hero: PC 히어로의 가로÷세로 비율. 값을 키우면 낮아지고 줄이면 높아짐
-   --left, --right: 왼쪽 단과 오른쪽 단의 너비 비율(히어로, 교안, 수강 안내에 함께 적용됨) */
-:root{--hero:3.25;--left:28.9fr;--right:71.1fr;color-scheme:light;--coral:#ff6b47;--pink:#ffc9d9;--yellow:#ffd23f;--ink:#21152b;--soft:#665b6e;--line:#ded8e1;--pad:max(16px,4vw)}
+   --left, --right: 왼쪽 단과 오른쪽 단의 너비 비율(메인 히어로)
+   --main: 대표색, --sub: 옅은 바탕(메뉴, 교안), --foot: 푸터 바탕, --point: 어두운 바탕 위 강조 글자, --deep: 흰 바탕 위 강조 글자, --exam, --exam-deep: 시험 주차 바탕과 강조 글자, --ink: 글자와 어두운 바탕
+   --wide: 메인과 교안에 함께 쓰는 최대 내용 폭. --pad: 화면 끝에서 내용까지의 여백, --out: 1600px를 넘는 화면의 바깥 여백, --in: 1600px 안쪽 여백
+   --vw: 1600px에서 더 커지지 않는 화면 너비 단위 */
+:root{--hero:4.643;--left:28.9fr;--right:71.1fr;color-scheme:light;--main:#7fb0ab;--sub:#dce8e1;--foot:#e6e0ec;--point:#a5dccb;--deep:#2f7269;--exam:#f5e4e2;--exam-deep:#96494a;--ink:#24313d;--wide:1600px;--pad:max(16px,min(4vw,60px),calc((100vw - var(--wide))/2));--out:max(0px,calc((100vw - var(--wide))/2));--in:calc(var(--pad) - var(--out));--vw:min(1vw,16px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{display:flex;flex-direction:column;min-height:100vh;margin:0;background:#fff;color:var(--ink);font:17px/1.6 'IBM Plex Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
@@ -11,77 +14,77 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .skip{position:absolute;left:-999px;z-index:9;padding:10px 16px;background:var(--ink);color:#fff}.skip:focus{left:8px;top:8px}
 
+/* 상단 주차 이동 메뉴(메인과 교안 페이지에 함께 씀): 내려도 위에 붙어 있고, 좁은 화면에서는 옆으로 밀어서 봄 */
+html{scroll-padding-top:64px}
+.w-weeks{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid #cbd8d4}
+.w-weeks ul{position:relative;display:flex;gap:4px;margin:0;padding:8px var(--pad);list-style:none;overflow-x:auto;scrollbar-width:none}
+.w-weeks ul::-webkit-scrollbar{display:none}
+.w-weeks li{flex:1 0 auto}
+.w-weeks li>*{display:block;padding:9px 10px;border-radius:99px;font-size:16px;line-height:1.4;font-weight:600;text-align:center;white-space:nowrap;text-decoration:none}
+.w-weeks .home{flex:0 0 auto}.w-weeks .home svg{display:block;width:24px;height:22.4px;fill:currentColor}
+.w-weeks a:hover{background:var(--sub)}.w-weeks a:focus-visible{outline:2px solid var(--deep);outline-offset:-2px}
+.w-weeks a[aria-current]{background:var(--ink);color:#fff}
+.w-weeks li>span{color:#75817e;font-weight:400;cursor:default}
+.w-weeks .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
 /* 첫 화면 */
-.hero{aspect-ratio:var(--hero);display:grid;grid-template-columns:minmax(0,var(--left)) minmax(0,var(--right));background:var(--coral)}
-.intro{display:flex;flex-direction:column;align-items:flex-start;padding:2.2vw 2vw 2.2vw var(--pad);font-size:max(13px,min(17px,1.08vw),.98vw)}
+.hero{height:calc(var(--vw)*100/var(--hero));padding-inline:var(--out);display:grid;grid-template-columns:minmax(0,var(--left)) minmax(0,var(--right));background:var(--main)}
+.intro{display:flex;flex-direction:column;align-items:flex-start;padding:calc(var(--vw)*1.5) calc(var(--vw)*2) calc(var(--vw)*1.5) var(--in);font-size:max(13px,min(17px,calc(var(--vw)*1.08)),calc(var(--vw)*.98))}
 .term{font-weight:700;font-size:1.12em}
-h1{margin:auto 0 .18em;padding-top:.1em;font-size:2.75vw;line-height:1.14;font-weight:700;letter-spacing:-.055em}
+h1{margin:auto 0 .18em;padding-top:.1em;font-size:calc(var(--vw)*2.75);line-height:1.14;font-weight:700;letter-spacing:-.055em}
 .desc{max-width:34em;line-height:1.55;font-weight:600}
 .go{margin-top:1.1em;padding:.45em 1.3em;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;border-radius:99px}.go:hover{background:#fff;color:var(--ink)}
 .board{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));grid-template-columns:repeat(4,minmax(0,1fr))}
-.board a{position:relative;overflow:hidden;text-decoration:none}
-.board img{position:absolute;inset:0;height:100%;transition:transform .25s}
-.board a:hover img{transform:scale(1.07)}
-.board span{position:absolute;left:8px;top:8px;padding:3px 9px;border-radius:99px;background:#fff;color:var(--ink);font-size:14px;line-height:1.4;font-weight:700}
-.board a[aria-current]::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 4px var(--ink),inset 0 0 0 7px #fff}
-.board a[aria-current] span{left:12px;top:12px;background:var(--ink);color:#fff}
-.board a:focus-visible{outline-offset:-5px;z-index:1}
+.board div{position:relative;overflow:hidden}
+.board img{position:absolute;inset:0;height:100%}
 
 /* 첫 등장 모션: 과목 소개가 올라오고 16칸이 차례로 나타남. 칸 안의 움직임은 asset/*.svg에 들어 있음 */
 .intro>*{animation:rise .7s cubic-bezier(.2,.8,.3,1) backwards}
 .intro>:nth-child(2){animation-delay:.08s}.intro>:nth-child(3){animation-delay:.18s}.intro>:nth-child(4){animation-delay:.28s}
-.board a{animation:tile .55s cubic-bezier(.2,.9,.3,1.15) backwards;animation-delay:calc(var(--n)*45ms)}
+.board div{animation:tile .55s cubic-bezier(.2,.9,.3,1.15) backwards;animation-delay:calc(var(--n)*45ms)}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}}
 @keyframes tile{from{opacity:0;transform:scale(.7)}}
 
-/* 수강 안내 */
-.notice{display:grid;grid-template-columns:minmax(0,var(--left)) minmax(0,var(--right));background:var(--yellow);padding-block:clamp(30px,3.6vw,52px)}
-.notice h2{padding:0 2vw 0 var(--pad);font-size:clamp(26px,2.1vw,36px);line-height:1.2;font-weight:700;letter-spacing:-.04em}
-.notice ul{display:grid;grid-template-columns:1fr 1fr;gap:20px 36px;padding-right:var(--pad)}
-.notice li{padding-top:12px;border-top:2px solid var(--ink);font-weight:600}
-/* 꼭 지켜야 할 안내 두 줄은 진한 바탕과 큰 글씨로 강조함 */
-.notice li.strong{padding:clamp(18px,1.8vw,28px);border:0;background:var(--ink);color:#fff;font-size:clamp(21px,1.55vw,28px);line-height:1.45;font-weight:700;letter-spacing:-.025em}
-.notice li.strong strong{color:var(--yellow)}
+/* 주차별 커리큘럼: OT~15주차 카드 16장(PC 4열 x 4행). 주차와 주제만 굵게 함 */
+.lesson{flex:1 0 auto;padding:clamp(30px,calc(var(--vw)*3.6),56px) var(--pad) clamp(40px,calc(var(--vw)*4.5),72px);background:#fff}
+.lesson h2{padding-bottom:clamp(18px,calc(var(--vw)*1.8),28px);font-size:clamp(26px,calc(var(--vw)*2.1),36px);line-height:1.2;font-weight:700;letter-spacing:-.04em}
+#weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,calc(var(--vw)*1.25),20px);margin:0;padding:0;list-style:none}
+#weeks>li{position:relative;padding:clamp(16px,calc(var(--vw)*1.5),24px);border:1px solid #cbd8d4;border-radius:18px;background:#fff;transition:border-color .2s,box-shadow .2s}
+#weeks>li:hover,#weeks>li:focus-within{border-color:var(--deep);box-shadow:0 6px 22px #24313d1f}
+.top{display:flex;align-items:center;gap:12px}
+.top img{flex:none;width:clamp(52px,calc(var(--vw)*4),64px);aspect-ratio:1;object-fit:cover;border:1px solid #d3dcd9;border-radius:12px}
+.no{flex:1;font-size:clamp(17px,calc(var(--vw)*1.2),20px);font-weight:700;color:var(--deep)}
+#weeks h3{margin:14px 0 6px;font-size:clamp(18px,calc(var(--vw)*1.3),21px);line-height:1.35;font-weight:700;letter-spacing:-.045em}
+.sum{min-height:3.1em;font-size:16px;line-height:1.55;text-wrap:pretty}
+#weeks ul{margin-top:12px;padding-top:12px;border-top:1px solid #d3dcd9;font-size:15px;line-height:1.5;color:#4a5963}
+#weeks ul li{position:relative;padding-left:14px}#weeks ul li+li{margin-top:4px}
+#weeks ul li::before{content:'';position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--deep)}
+/* 강의교안 화살표. 누르는 영역은 카드 전체이고, .soon은 아직 교안이 없는 주차 */
+.arrow{flex:none;display:grid;place-items:center;min-width:32px;height:32px;padding:0;border:1px solid var(--deep);border-radius:99px;background:var(--deep);color:#fff;font:400 14px/1 'IBM Plex Sans KR',sans-serif;cursor:pointer}
+.arrow::after{content:'';position:absolute;inset:0;border-radius:18px}
+.arrow svg{width:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.soon:not(:has(svg)){padding:0 12px}
+.soon{background:#fff;color:var(--deep)}
+.arrow:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+/* 시험 주차(중간고사, 기말고사) */
+#weeks .exam{--deep:var(--exam-deep);background:var(--exam);border-color:#e3c5c2}
+#weeks .exam ul{border-color:#e3c5c2}
+.exam h3{color:var(--deep)}
 
-/* 주차별 커리큘럼: OT~15주차 전체 목록 */
-.lesson{flex:1 0 auto;padding-top:clamp(30px,3.6vw,56px);background:var(--ink);color:#fff}
-.lesson h2{padding:0 var(--pad) clamp(18px,1.8vw,28px);font-size:clamp(26px,2.1vw,36px);line-height:1.2;font-weight:700;letter-spacing:-.04em}
-#weeks{margin:0;padding:0;list-style:none}
-.row{display:grid;grid-template-columns:minmax(0,var(--left)) minmax(0,var(--right));padding-block:24px;border-top:1px solid #54475f}
-.name{display:flex;align-items:flex-start;gap:clamp(12px,1.1vw,20px);padding:0 2vw 0 var(--pad)}
-.name img{flex:none;width:clamp(56px,4.6vw,84px);aspect-ratio:1;object-fit:cover;border:2px solid #fff;border-radius:12px}
-.no{font-weight:700;color:var(--yellow)}
-.name h3{margin:2px 0 10px;font-size:clamp(21px,1.5vw,27px);line-height:1.3;font-weight:700;letter-spacing:-.04em}
-.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;padding-right:var(--pad)}
-.info ul{align-self:start}
-.row li{position:relative;padding-left:16px;font-weight:600}.row li+li{margin-top:4px}
-.row li::before{content:'';position:absolute;left:0;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--yellow)}
-.wait,.open{display:inline-block;padding:3px 12px;border:0;border-radius:99px;background:#3b2d47;color:#fff;font:500 14px/1.6 'IBM Plex Sans KR',sans-serif}
-.open{padding:6px 16px;background:var(--yellow);color:var(--ink);font-weight:700;cursor:pointer}.open:hover{background:#fff}
-/* 그림판에서 고른 주차 */
-#weeks>[aria-current] .row{background:var(--coral);color:var(--ink);border-color:var(--coral)}
-#weeks>[aria-current] .no{color:var(--ink)}
-#weeks>[aria-current] .row li::before{background:var(--ink)}
-#weeks>[aria-current] .wait{background:var(--ink)}
-.lesson :focus-visible{outline-color:#fff}
-.lesson iframe{display:block;width:100%;height:85vh;border:0;background:#fff}
-
-footer{display:flex;flex-wrap:wrap;gap:0 18px;padding:12px var(--pad);background:var(--pink);font-size:14px;line-height:23px}footer small{margin-left:auto;font-size:13px}
+footer{display:flex;flex-wrap:wrap;gap:0 18px;padding:12px var(--pad);background:var(--foot);font-size:14px;line-height:23px}footer small{margin-left:auto;font-size:13px}
 
 /* 플로팅 TOP 버튼 */
-.totop{position:fixed;right:20px;bottom:64px;z-index:5;width:56px;height:56px;padding:0;border:2px solid #fff;border-radius:50%;background:var(--coral);color:var(--ink);font:700 15px/1 'IBM Plex Sans KR',sans-serif;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.totop{position:fixed;right:20px;bottom:64px;z-index:5;width:56px;height:56px;padding:0;border:2px solid #fff;border-radius:50%;background:var(--main);color:var(--ink);font:700 15px/1 'IBM Plex Sans KR',sans-serif;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .totop.on{opacity:1;visibility:visible}.totop:hover{background:var(--ink);color:#fff}
 
 @media(max-width:1000px){
-  .hero,.notice,.row{grid-template-columns:minmax(0,1fr)}
-  .hero{aspect-ratio:auto}.intro{padding:20px var(--pad) 22px;font-size:17px}.board img{position:static;height:auto;aspect-ratio:1.91}h1{font-size:clamp(33px,10.4vw,80px)}
-  .notice{gap:20px}.row{gap:12px;padding-block:22px}.name{padding-right:var(--pad)}.notice ul,.info{padding-left:var(--pad)}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero{height:auto}.intro{padding:20px var(--pad) 22px;font-size:17px}.board{grid-template:repeat(2,auto)/repeat(8,minmax(0,1fr))}.board img{position:static;height:auto;aspect-ratio:1}h1{font-size:clamp(33px,10.4vw,80px)}
+  #weeks{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:560px){
-  .notice ul,.info{grid-template-columns:minmax(0,1fr);gap:14px}
-  .board a[aria-current]::after{box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 6px #fff}
-  .board img{width:125%;max-width:none;aspect-ratio:1.78}
-  .board span{left:5px;top:5px;padding:2px 7px;font-size:13px}.board a[aria-current] span{left:9px;top:9px}
+  #weeks{grid-template-columns:minmax(0,1fr)}.sum{min-height:0}
+  .board img{aspect-ratio:.9}
   .totop{right:16px;bottom:84px}
   footer small{width:100%;margin-left:0;font-size:12px}
 }
